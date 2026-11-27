@@ -1,6 +1,9 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
+import { pages } from "./data/tradeFair2027";
+
 export default [
+  ...pages.map(({ path }) => route(path.slice(1), "routes/exhibition-2027.tsx", { id: "exhibition2027/" + path.slice(1) })),
   index("routes/home.tsx"),
   route("contact", "routes/contact.tsx"),
   route("terms", "routes/terms.tsx"),

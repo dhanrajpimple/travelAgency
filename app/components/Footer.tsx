@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-react'
 import { CONFIG } from '~/config/constants'
+import { exhibitions, eventPath, hub } from '~/data/tradeFair2027'
 import logoImage from '~/assets/Navlog.png'
 
 export default function Footer() {
@@ -99,10 +100,8 @@ export default function Footer() {
                 { name: 'About Us', link: '/about' },
                 { name: 'Holiday Packages', link: '/#destinations' },
                 { name: 'Trade Fairs', link: '/trade-fair' },
-                { name: 'CPHI Milan 2026', link: '/cphi-tour-packages' },
-                { name: 'CPHI 2026', link: '/cphi-2026' },
-                { name: 'CPHI Milan', link: '/cphi-milan-tour-packages' },
-                { name: 'CPHI China Travel', link: '/trade-fair/cphi-china' },
+                { name: '2027 Exhibition Packages', link: hub },
+                ...exhibitions.map(event => ({ name: event.name, link: eventPath(event) })),
                 { name: 'Hotels', link: '/hotels' },
                 { name: 'Visa Services', link: '/visa' },
                 { name: 'Contact Us', link: '/contact' },

@@ -1,3 +1,4 @@
+import FairDirectory from "~/components/FairDirectory";
 import type { Route } from "./+types/blog";
 import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
@@ -31,6 +32,38 @@ export default function Blog() {
             </p>
           </div>
 
+          {/* 2027 Trade Fair Travel Hub */}
+          <div className="mb-16 rounded-3xl bg-gradient-to-br from-[#1A2B4A] to-[#0D1F38] p-8 text-white shadow-xl">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-3xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">2027 Trade Fair Travel Guides</p>
+                <h2 className="mt-3 text-3xl font-bold">International Trade Fair Tours from India — 2027</h2>
+                <p className="mt-4 text-sm leading-7 text-blue-100">
+                  Explore complete travel guides for Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages from any Indian city.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/trade-fair-tours-2027" className="rounded-full bg-[#D4AF37] px-5 py-3 font-semibold text-[#1A2B4A]">All 2027 Tours</Link>
+                <Link to="/trade-fair-tours/achema-gifa-2027-germany-combo" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">ACHEMA + GIFA Combo</Link>
+              </div>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {[
+                {to: "/trade-fair-tours/hannover-messe-2027-tour-from-india", label: "Hannover Messe 2027 · 5–8 Apr"},
+                {to: "/trade-fair-tours/canton-fair-2027-tour-from-india", label: "Canton Fair 2027 · 15 Apr–5 May"},
+                {to: "/trade-fair-tours/achema-2027-frankfurt-tour-from-india", label: "ACHEMA 2027 · 14–18 Jun"},
+                {to: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india", label: "GIFA 2027 · 21–25 Jun"},
+                {to: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india", label: "CPHI Frankfurt 2027 · 9–11 Nov"},
+                {to: "/visa/germany-schengen-business-visa-for-indians", label: "Germany Schengen Visa Guide"},
+              ].map((item) => (
+                <Link key={item.to} to={item.to} className="rounded-2xl bg-white/8 p-4 text-sm font-semibold text-white hover:bg-white/12 transition-colors">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* CPHI Milan cluster */}
           <div className="mb-16 rounded-3xl bg-[#1A2B4A] p-8 text-white shadow-xl">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
@@ -55,6 +88,7 @@ export default function Blog() {
             </div>
           </div>
 
+          <FairDirectory guides />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             {blogPosts.map((post, index) => (
               <article

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Send, User, Mail, Phone as PhoneIcon, MessageSquare } from "lucide-react";
 import { useFetcher } from "react-router";
 import Button from "~/components/ui/Button";
@@ -6,10 +6,14 @@ import type { ContactActionData } from "~/routes/contact";
 
 type TripEnquiryFormProps = {
   compact?: boolean;
+  action?: string;
+  tripName?: string;
+  initialMessage?: string;
   onSuccess?: () => void;
 };
 
-export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnquiryFormProps) {
+export default function TripEnquiryForm({ compact = false, action = "/contact", tripName = "CPHI", initialMessage, onSuccess }: TripEnquiryFormProps) {
+  const id = useId();
   const fetcher = useFetcher<ContactActionData>();
   const formRef = useRef<HTMLFormElement>(null);
   const isSubmitting = fetcher.state !== "idle";
@@ -29,7 +33,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
   }, [fetcher.data, onSuccess]);
 
   return (
-    <fetcher.Form ref={formRef} method="post" action="/contact" className={compact ? "space-y-4" : "space-y-6"}>
+    <fetcher.Form ref={formRef} method="post" action={action} className={compact ? "space-y-4" : "space-y-6"}>
       <div>
         {compact ? (
           <div className="text-center">
@@ -37,7 +41,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
               <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
               Quick Travel Enquiry
             </span>
-            <h3 className="mt-2 text-xl font-bold text-[#1A2B4A]">Plan Your CPHI Trip</h3>
+            <h3 className="mt-2 text-xl font-bold text-[#1A2B4A]">Plan Your {tripName} Trip</h3>
             <p className="mt-1 text-xs text-gray-500">
               Share details and get a focused quote in 24 business hours.
             </p>
@@ -52,10 +56,10 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
         )}
       </div>
 
-      <div className={`grid gap-3 ${compact ? "grid-cols-2" : "grid-cols-1 md:grid-cols-2 gap-4"}`}>
+      <div className={`grid gap-3 ${compact ? "grid-cols-1 min-[400px]:grid-cols-2" : "grid-cols-1 md:grid-cols-2 gap-4"}`}>
         {/* Name Field */}
         <div className={compact ? "col-span-1" : "col-span-1"}>
-          <label className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
+          <label htmlFor={id+"-name"} className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
             Name <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -63,7 +67,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
               <User size={15} />
             </div>
             <input
-              name="name"
+              id={id+"-name"} name="name"
               type="text"
               placeholder="Your name"
               required
@@ -79,7 +83,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
 
         {/* Phone Field */}
         <div className={compact ? "col-span-1" : "col-span-1"}>
-          <label className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
+          <label htmlFor={id+"-phone"} className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
             Phone <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -87,7 +91,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
               <PhoneIcon size={15} />
             </div>
             <input
-              name="phone"
+              id={id+"-phone"} name="phone"
               type="tel"
               placeholder="+91 98765 43210"
               required
@@ -102,8 +106,8 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
         </div>
 
         {/* Email Field */}
-        <div className={compact ? "col-span-2" : "col-span-1 md:col-span-2"}>
-          <label className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
+        <div className={compact ? "col-span-1 min-[400px]:col-span-2" : "col-span-1 md:col-span-2"}>
+          <label htmlFor={id+"-email"} className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
             Email <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -111,7 +115,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
               <Mail size={15} />
             </div>
             <input
-              name="email"
+              id={id+"-email"} name="email"
               type="email"
               placeholder="you@example.com"
               required
@@ -128,7 +132,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
 
       {/* Message Field */}
       <div>
-        <label className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
+        <label htmlFor={id+"-message"} className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">
           Message <span className="text-red-500">*</span>
         </label>
         <div className="relative">
@@ -136,7 +140,8 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
             <MessageSquare size={15} />
           </div>
           <textarea
-            name="message"
+            id={id+"-message"} name="message"
+            defaultValue={initialMessage}
             rows={compact ? 2 : 4}
             placeholder={compact ? "Travel details (e.g. city, dates, passengers)" : "Tell us how we can help with your travel plans."}
             required
@@ -151,7 +156,7 @@ export default function TripEnquiryForm({ compact = false, onSuccess }: TripEnqu
       </div>
 
       {fetcher.data?.message ? (
-        <p
+        <p role="status"
           className={`rounded-xl px-4 py-2.5 text-xs font-semibold ${
             fetcher.data.ok
               ? "bg-green-50 text-green-700 border border-green-150"

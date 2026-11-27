@@ -1,11 +1,47 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown, ChevronRight, MapPin, Globe } from 'lucide-react'
 import { Link } from 'react-router'
+import { exhibitions, eventPath } from '../data/tradeFair2027'
 import logo from '../assets/Navlog.png'
 
 // Helper function to convert package name to slug
 function nameToSlug(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '-')
+}
+
+function ExhibitionMenu({ mobile = false, open, onToggle, onClose, onSelect }: {
+  mobile?: boolean
+  open: boolean
+  onToggle: () => void
+  onClose: () => void
+  onSelect: () => void
+}) {
+  const menuId = mobile ? 'mobile-exhibitions' : 'desktop-exhibitions'
+  return (
+    <div className={mobile ? 'rounded-2xl border border-white/20 bg-white/10' : 'relative'}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) onClose() }}
+      onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          event.currentTarget.querySelector('button')?.focus()
+          onClose()
+        }
+      }}>
+      <button type="button" aria-expanded={open} aria-controls={menuId} onClick={onToggle}
+        className={mobile ? 'flex w-full items-center justify-between px-4 py-4 text-lg font-bold text-white' : 'flex items-center gap-2 font-medium hover:text-[#D4AF37]'}>
+        2027 Exhibitions <ChevronDown size={18} aria-hidden="true" className={open ? 'rotate-180' : ''}/>
+      </button>
+      <ul id={menuId} hidden={!open} className={mobile ? 'px-3 pb-3' : 'absolute left-0 top-full mt-2 w-64 rounded-xl border border-gray-100 bg-white p-3 shadow-2xl'}>
+        {exhibitions.map(event => (
+          <li key={event.slug}>
+            <Link to={eventPath(event)} onClick={onSelect}
+              className={mobile ? 'block rounded-lg px-3 py-3 text-gray-100 hover:bg-white/10' : 'block rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-[#1A2B4A]'}>
+              {event.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 }
 
 export default function Navigation() {
@@ -116,8 +152,10 @@ export default function Navigation() {
 
               <Link to="/about" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">About Us</Link>
               <Link to="/trade-fair" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">Trade Fair</Link>
-              <Link to="/cphi-tour-packages" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">CPHI Milan 2026</Link>
-              <Link to="/cphi-package-tour-from-india" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">CPHI Tour From India</Link>
+              <ExhibitionMenu open={openDropdown === 'exhibitions'}
+                onToggle={() => handleDesktopDropdown('exhibitions')}
+                onClose={() => setOpenDropdown(current => current === 'exhibitions' ? null : current)}
+                onSelect={() => setOpenDropdown(null)} />
               <Link to="/hotels" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">Hotels</Link>
 
               <Link to="/contact" className="hover:text-[#D4AF37] transition-colors duration-200 font-medium">Contact Us</Link>
@@ -250,20 +288,10 @@ export default function Navigation() {
             >
               Trade Fair
             </Link>
-            <Link 
-              to="/cphi-tour-packages" 
-              className="block text-white text-lg font-semibold py-3.5 px-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-[#D4AF37]/50 active:bg-white/25 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02]"
-              onClick={() => setIsOpen(false)}
-            >
-              CPHI Milan 2026
-            </Link>
-            <Link 
-              to="/cphi-package-tour-from-india" 
-              className="block text-white text-lg font-semibold py-3.5 px-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-[#D4AF37]/50 active:bg-white/25 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02]"
-              onClick={() => setIsOpen(false)}
-            >
-              CPHI Tour From India
-            </Link>
+            <ExhibitionMenu mobile open={openMobileMenu === 'exhibitions'}
+              onToggle={() => toggleMobileMenu('exhibitions')}
+              onClose={() => setOpenMobileMenu(current => current === 'exhibitions' ? null : current)}
+              onSelect={() => { setOpenMobileMenu(null); setIsOpen(false) }} />
             <Link 
               to="/hotels" 
               className="block text-white text-lg font-semibold py-3.5 px-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-[#D4AF37]/50 active:bg-white/25 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02]"

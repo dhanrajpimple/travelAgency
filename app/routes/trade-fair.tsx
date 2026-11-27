@@ -1,3 +1,4 @@
+import FairDirectory from "~/components/FairDirectory";
 import React from 'react';
 import Navigation from '~/componets/Navbar';
 import Footer from '~/components/Footer';
@@ -8,9 +9,9 @@ import { generateSEOTags } from "~/config/seo";
 
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
-    title: "Trade Fair Travel Packages - Global Trade Exhibitions 2025-2026 | Flexi Global Holidays",
-    description: "Book travel packages for global trade fairs and exhibitions including CPHI Milan, Hannover Messe, CHINAPLAS, Canton Fair, Gulfood, Interpack, ARABHEALTH, and more. Complete travel solutions with flights, hotels, visa assistance, and exhibition registration.",
-    keywords: "trade fair travel, exhibition travel, trade show packages, CPHI Milan 2026, Hannover Messe 2026, CHINAPLAS 2026, Canton Fair 2026, Gulfood 2026, Interpack 2026, ARABHEALTH 2026, trade fair booking, exhibition travel packages, business travel, trade fair tours",
+    title: "Trade Fair Travel Packages from India 2027 | Flexi Global Holidays",
+    description: "Explore 2027 travel packages from India for Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages. Request a quote.",
+    keywords: "trade fair travel packages from India, Hannover Messe 2027, Canton Fair 2027, ACHEMA Frankfurt 2027, GIFA Düsseldorf 2027, CPHI Frankfurt 2027, exhibition travel India, trade fair tour agent India, business trip Germany China from India",
     url: "/trade-fair",
     type: "website"
   });
@@ -127,7 +128,7 @@ export default function TradeFair() {
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
               Global Trade Fairs
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#FFD700] mt-2">
-                2025-2026
+                2025-2027
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed">
@@ -170,6 +171,37 @@ export default function TradeFair() {
             <span className="text-lg font-semibold text-gray-700">
               Showing {filteredFairs.length} {filteredFairs.length === 1 ? 'Event' : 'Events'}
             </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-gradient-to-br from-[#0D1F38] to-[#1A2B4A]">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4AF37]">Coming in 2027</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold text-white">2027 Trade Fair Tour Packages from India</h2>
+            <p className="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">Five major international exhibitions with complete travel packages — flights, hotels, visa support and fair registration from any Indian city.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {title: "Hannover Messe 2027", date: "5–8 April", city: "Hannover, Germany", sector: "Industrial automation, energy", href: "/trade-fair-tours/hannover-messe-2027-tour-from-india"},
+              {title: "Canton Fair 2027", date: "15 Apr–5 May", city: "Guangzhou, China", sector: "Sourcing, consumer goods", href: "/trade-fair-tours/canton-fair-2027-tour-from-india"},
+              {title: "ACHEMA 2027", date: "14–18 June", city: "Frankfurt, Germany", sector: "Chemical, pharma engineering", href: "/trade-fair-tours/achema-2027-frankfurt-tour-from-india"},
+              {title: "GIFA 2027", date: "21–25 June", city: "Düsseldorf, Germany", sector: "Foundry, metals, casting", href: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india"},
+              {title: "CPHI Frankfurt 2027", date: "9–11 November", city: "Frankfurt, Germany", sector: "Pharma supply chain", href: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india"},
+              {title: "ACHEMA + GIFA Combo", date: "June 2027", city: "Frankfurt → Düsseldorf", sector: "Two fairs, one trip", href: "/trade-fair-tours/achema-gifa-2027-germany-combo"},
+            ].map((fair) => (
+              <Link key={fair.href} to={fair.href} className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-all hover:scale-[1.02]">
+                <h3 className="text-xl font-bold text-white">{fair.title}</h3>
+                <p className="mt-1 text-sm font-semibold text-[#D4AF37]">{fair.date}</p>
+                <p className="mt-2 text-sm text-blue-200">{fair.city}</p>
+                <p className="mt-1 text-xs text-blue-300">{fair.sector}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#D4AF37]">View package →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link to="/trade-fair-tours-2027" className="rounded-full bg-gradient-to-r from-[#D4AF37] to-[#C9A634] px-8 py-4 font-bold text-[#1A2B4A] text-lg hover:shadow-lg transition-all">View All 2027 Trade Fair Tours →</Link>
           </div>
         </div>
       </section>
@@ -303,7 +335,8 @@ export default function TradeFair() {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
+      <FairDirectory />
+          {/* Why Choose Us Section */}
       <section className="py-20 bg-gradient-to-br from-[#1A2B4A] to-[#0066CC]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">

@@ -9,9 +9,9 @@ import { generateSEOTags } from "~/config/seo";
 
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
-    title: "Visa Services - Visa Application Assistance | Flexi Global Holidays",
-    description: "Get expert visa assistance for USA, UK, Europe, Canada, Australia, Dubai, Singapore, Thailand, and more. Fast visa processing with complete documentation support. Contact Flexi Global Holidays for visa services.",
-    keywords: "visa services, visa application, visa assistance, USA visa, UK visa, Europe visa, Schengen visa, Canada visa, Australia visa, Dubai visa, Singapore visa, Thailand visa, visa processing, visa documentation",
+    title: "Visa Services - Business & Tourist Visa Assistance India | Flexi Global Holidays",
+    description: "Get expert visa assistance for Germany Schengen Business Visa, China Business (M) Visa, USA, UK, Europe, Canada, Australia, Dubai, Singapore & Thailand. Complete documentation support in India.",
+    keywords: "visa services, visa application, visa assistance, Germany Schengen business visa for Indians, China business visa for Indians, Canton Fair visa, USA visa, UK visa, Europe visa, Schengen visa, Canada visa, Australia visa, Dubai visa, Singapore visa, Thailand visa, visa processing, visa documentation",
     url: "/visa",
     type: "website"
   });
@@ -70,6 +70,29 @@ export default function Visa() {
                 </Link>
               </div>
             ))}
+          </div>
+
+          <div className="mb-12 rounded-2xl border border-blue-100 bg-gradient-to-r from-[#1A2B4A] to-[#0066CC] p-8 text-white shadow-lg">
+            <h2 className="text-2xl font-bold mb-2">2027 Trade Fair Business Visa Guides (India)</h2>
+            <p className="text-blue-100 mb-6 text-sm md:text-base">
+              Attending Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf or CPHI Frankfurt? Review our dedicated business visa checklists and official embassy guidance.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Link
+                to="/visa/germany-schengen-business-visa-for-indians"
+                className="rounded-xl bg-white/10 hover:bg-white/20 transition-colors p-5 border border-white/20 block"
+              >
+                <h3 className="text-lg font-bold text-[#D4AF37]">Germany Schengen Business Visa for Indians →</h3>
+                <p className="mt-1 text-sm text-blue-100">Document checklist, VFS appointment tips & timelines for Hannover Messe, ACHEMA, GIFA and CPHI Frankfurt.</p>
+              </Link>
+              <Link
+                to="/visa/china-business-visa-for-indians"
+                className="rounded-xl bg-white/10 hover:bg-white/20 transition-colors p-5 border border-white/20 block"
+              >
+                <h3 className="text-lg font-bold text-[#D4AF37]">China Business (M) Visa for Indians →</h3>
+                <p className="mt-1 text-sm text-blue-100">Invitation requirements, consular fees and passport submission for Canton Fair 2027 buyers.</p>
+              </Link>
+            </div>
           </div>
 
           <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-8 max-w-4xl mx-auto">

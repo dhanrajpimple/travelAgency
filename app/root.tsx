@@ -6,6 +6,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useMatches,
 } from "react-router";
 
 // removed missing local type import; using inline types below
@@ -51,6 +52,7 @@ export const links = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const hasExhibitionForm = useMatches().some(match => match.id.startsWith("exhibition2027/"));
   const siteUrl = CONFIG.SITE_URL.replace(/\/+$/, "");
   const path = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
   const canonicalUrl = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
@@ -220,7 +222,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <TripEnquiryPopup pathname={location.pathname} />
+        {!hasExhibitionForm && <TripEnquiryPopup pathname={location.pathname} />}
         <ScrollRestoration />
         <Scripts />
       </body>

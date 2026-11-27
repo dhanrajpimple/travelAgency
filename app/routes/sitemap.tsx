@@ -5,6 +5,8 @@ import WhatsAppButton from "~/components/WhatsAppButton";
 import { Link } from "react-router";
 import { generateSEOTags } from "~/config/seo";
 import { packages } from "~/data/packages";
+import { pages } from "~/data/tradeFair2027";
+import { blogPosts } from "~/data/blogData";
 
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
@@ -34,6 +36,42 @@ export default function Sitemap() {
                 <li><Link to="/contact" className="text-blue-600 hover:text-blue-700">Contact</Link></li>
                 <li><Link to="/blog" className="text-blue-600 hover:text-blue-700">Blog</Link></li>
                 <li><Link to="/terms" className="text-blue-600 hover:text-blue-700">Terms of Use</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold mb-4 text-gray-800">2027 Trade Fair Tours &amp; Visa Guides</h2>
+              <ul className="space-y-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {pages.filter(p => p.kind !== "city").map(p => (
+                  <li key={p.path}>
+                    <Link to={p.path} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="text-lg font-semibold mt-6 mb-3 text-gray-700">Departure City Landing Pages</h3>
+              <ul className="space-y-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                {pages.filter(p => p.kind === "city").map(p => (
+                  <li key={p.path}>
+                    <Link to={p.path} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors text-sm">
+                      From {p.city}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold mb-4 text-gray-800">Blog Articles</h2>
+              <ul className="space-y-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {blogPosts.map(post => (
+                  <li key={post.slug}>
+                    <Link to={`/blog/${post.slug}`} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors text-sm">
+                      {post.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

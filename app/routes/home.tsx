@@ -554,6 +554,8 @@ export default function Home() {
           <div className="mb-6 sm:mb-8">
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-center mb-4 sm:mb-6 md:mb-8 text-gray-800 px-2">Upcoming Trade Fairs</h3>
 
+            <p className="mb-6 text-center"><Link to="/trade-fair-tours-2027" className="font-semibold text-[#0066CC] hover:underline">Explore 2027 exhibition packages from India →</Link></p>
+
             {/* Static Gallery Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
               {upcomingTradeFairImages.map((image, index) => (

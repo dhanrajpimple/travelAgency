@@ -5,30 +5,21 @@ export async function loader() {
 
   const robotsTxt = `User-agent: *
 Allow: /
-Allow: /__manifest*
-Allow: /*_data=*
-Disallow: /?*
-Disallow: /*?*
 
-# SEO Optimized: Specifically allow AI crawlers for better reach
-User-agent: GPTBot
-Allow: /
-
+# Search and user-requested retrieval
+User-agent: Googlebot
 User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: YouBot
 Allow: /
 
+# Keep the site's existing permissions for other agents
 User-agent: Google-Extended
-Allow: /
-
+User-agent: GPTBot
+User-agent: Claude-Web
 User-agent: FacebookBot
 Allow: /
 

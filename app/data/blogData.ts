@@ -353,5 +353,336 @@ export const blogPosts: BlogPost[] = [
         `,
         tags: ["CPHI Milan", "Pharma Exhibition", "Business Travel", "Italy"],
         seoKeywords: "CPHI Milan 2026, pharmaceutical exhibition, Milan travel packages, pharma events 2026",
+    },
+    {
+        slug: "hannover-messe-2027-guide-indian-visitors",
+        title: "Hannover Messe 2027: Complete Guide for Indian Visitors — Dates, Visa, Hotels and Packages",
+        excerpt: "Everything Indian business travellers need to know about visiting Hannover Messe 2027: dates (5–8 April), Schengen visa, hotel booking tips, automation halls and how to plan a productive fair visit from India.",
+        content: `Hannover Messe 2027 runs from 5 to 8 April at the Hannover Exhibition Grounds in Germany. It is one of the world's largest industrial technology fairs, attracting around 3,000 exhibitors and 130,000 visitors from over 150 countries. Spain is the partner country for 2027.
+
+For Indian manufacturers, automation buyers, robotics engineers and energy companies, Hannover Messe offers direct access to global suppliers of industrial automation, digital manufacturing, energy technology, hydrogen fuel cells and AI-driven production systems.
+
+Key dates and logistics:
+• Fair dates: 5–8 April 2027, Monday to Thursday, 9:00–18:00 daily
+• Venue: Hannover Fairground (Messegelände), 30521 Hannover, Germany
+• Visa: Indian passport holders need a Schengen visa for Germany — apply 4–6 weeks before travel
+• Hotels: Hannover hotel prices rise sharply during fair week. Book 3–4 months ahead for best rates
+• Getting there: Fly into Hannover Airport (HAJ) or Frankfurt Airport (FRA) and take an ICE train
+
+What to see:
+Hannover Messe covers industrial automation, digitalisation, energy systems, hydrogen technology, robotics, Industry 4.0 and research. AI is a cross-cutting theme in 2027. The fair runs alongside Hydrogen + Fuel Cells Europe.
+
+Preparing for your visit:
+1. Register as a visitor on hannovermesse.de
+2. Build a shortlist of exhibitors by hall and product category
+3. Book appointments with priority suppliers — walk-up meetings can be difficult with 130,000 visitors
+4. Plan hotel and flights early to avoid fair-week premium pricing
+
+Flexi Global Holidays offers 4N/5D Fair Express, 6N/7D Fair + Germany extension, and Corporate Delegation packages for Hannover Messe 2027. We handle flights, hotels, visa support and transfers from any Indian city.
+
+The next Hannover Messe after 2027 is scheduled for 24–27 April 2028.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/hannover.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "Book Hannover hotels at least 3 months before the fair. Prices can double during Messe week. Compare Laatzen (near grounds) with central Hannover for your team size.",
+        relatedRoute: "/trade-fair-tours/hannover-messe-2027-tour-from-india",
+        relatedLabel: "Hannover Messe 2027 Tour Package",
+        tags: ["Hannover Messe", "Trade Fair", "Germany", "Industrial Automation", "2027"],
+        seoKeywords: "Hannover Messe 2027 guide for Indians, Hannover Messe dates 2027, Hannover Messe visa India, Hannover Messe hotels, automation trade fair Germany 2027, Hannover Messe tour from India"
+    },
+    {
+        slug: "canton-fair-2027-phase-guide-indian-buyers",
+        title: "Canton Fair 2027 Phase Guide: Which Phase for Which Product — A Complete Guide for Indian Buyers",
+        excerpt: "Understand Canton Fair 2027 phases, product categories, China visa requirements, Guangzhou hotels and sourcing tips for Indian importers and buyers attending the 141st session.",
+        content: `Canton Fair 2027 (141st session, spring) runs from 15 April to 5 May in three phases at the China Import and Export Fair Complex in Pazhou, Guangzhou. It is one of the world's largest trade fairs and a key sourcing destination for Indian importers, traders and manufacturers.
+
+Spring phase planning windows (check your supplier’s listing before booking):
+• Phase 1 (15–19 April): Electronics, machinery, vehicles, hardware, lighting
+• Phase 2 (23–27 April): Consumer goods, home décor, gifts, ceramics, kitchenware, garden products
+• Phase 3 (1–5 May): Textiles, garments, shoes, bags, food, medical devices, health products
+
+Check the official 141st-session directory for your supplier’s product category and stand before choosing flights.
+
+China visa for Indians:
+For a sourcing visit, Indian buyers can apply for an M visa. For Canton Fair, apply for an M (business) visa with an invitation letter, company documents and bank statements. Submit the application online for review before presenting documents at the responsible Chinese mission.
+
+Guangzhou hotel tips:
+• Hotels near Pazhou fill up fast during Canton Fair. Book 2–3 months ahead.
+• Look for hotels on metro lines connected to Pazhou station.
+• Many hotels offer fair shuttle services — ask about pickup points and schedules.
+• Consider staying in Tianhe district if you want better dining and nightlife options.
+
+Sourcing tips for Indian buyers:
+1. Register as an overseas buyer on cantonfair.org.cn before travelling
+2. Prepare a specification sheet with target quantities, quality standards and delivery terms
+3. Record supplier stand numbers and contact details for follow-up comparison
+4. Allow time for factory visits outside Guangzhou if shortlisting suppliers
+5. Carry business cards in English and Chinese if possible
+
+Flexi Global Holidays offers Single-Phase (5N/6D), Two-Phase (8N/9D), Sourcing + Factory Visit, and Group Delegation packages. We coordinate China visa, Guangzhou hotels, airport transfers and interpreter services from any Indian city.
+
+The autumn 2027 session (142nd) dates are expected around October–November but not yet confirmed.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/guangzhou.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "Most Indian buyers attend Phase 1 (electronics, machinery) or Phase 3 (textiles). Check the product directory carefully — attending the wrong phase wastes your entire trip budget.",
+        relatedRoute: "/trade-fair-tours/canton-fair-2027-tour-from-india",
+        relatedLabel: "Canton Fair 2027 Tour Package",
+        tags: ["Canton Fair", "Trade Fair", "China", "Sourcing", "2027", "Guangzhou"],
+        seoKeywords: "Canton Fair 2027 phase guide, Canton Fair product categories, Canton Fair visa India, Canton Fair hotels Guangzhou, China sourcing trip from India, Canton Fair buyer guide"
+    },
+    {
+        slug: "germany-schengen-visa-trade-fair-checklist",
+        title: "Germany Schengen Visa for Trade Fair Visitors from India: Complete Document Checklist 2027",
+        excerpt: "Step-by-step Schengen visa guide for Indian business travellers attending Hannover Messe, ACHEMA, GIFA or CPHI in Germany. Document checklist, appointment tips and common rejection reasons.",
+        content: `If you are attending a trade fair in Germany in 2027 — Hannover Messe, ACHEMA, GIFA Düsseldorf or CPHI Frankfurt — you need a Schengen short-stay visa. Here is a practical guide for Indian passport holders.
+
+Document checklist for a Germany Schengen business visa:
+1. Valid passport (minimum 6 months validity beyond return date, at least 2 blank pages)
+2. Completed Schengen visa application form (signed)
+3. Two recent passport-size photographs (Schengen specifications: 35×45mm, white background)
+4. Trade fair registration confirmation or official invitation letter
+5. Company cover letter on letterhead stating purpose of visit, dates and financial guarantee
+6. Business registration documents (GST certificate, company PAN, incorporation certificate)
+7. Personal bank statements for the last 6 months (showing sufficient funds)
+8. Company bank statements (if the company is sponsoring the trip)
+9. Income tax returns for the last 2–3 years
+10. Travel medical insurance (minimum €30,000 coverage, valid for all Schengen countries)
+11. Flight reservation (do not buy confirmed tickets before visa approval)
+12. Hotel booking confirmation
+13. Day-by-day travel itinerary
+14. Previous Schengen visa copies (if any)
+
+Important tips:
+• Apply at least 4–6 weeks before your travel date. During trade fair season (March–June), appointments fill up fast.
+• Book your VFS Global appointment early — walk-in slots are limited.
+• One Schengen visa covers travel to multiple German cities (Hannover, Frankfurt, Düsseldorf) in one trip.
+• If attending ACHEMA + GIFA combo, include both fair registrations in your application.
+• Build in time for VFS to forward your documents and return your passport. The visa section starts processing when it receives the application.
+
+Common rejection reasons:
+• Insufficient financial proof
+• Missing or unclear invitation/registration letter
+• Travel dates not matching the fair schedule
+• Incomplete application form
+• Previous immigration violations
+
+We never promise visa approval — the embassy has sole discretion. We assist with documentation preparation, appointment guidance and itinerary planning to give your application the best chance.
+
+Use the German Missions in India trade-fair checklist for the applicable fee and supporting documents.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/achema.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Visa & Travel Tips",
+        aiInsight: "Start your Schengen visa application 6 weeks before travel. If attending ACHEMA + GIFA combo in June, one visa covers both — but include both fair registrations in your file.",
+        relatedRoute: "/visa/germany-schengen-business-visa-for-indians",
+        relatedLabel: "Germany Visa Guide",
+        tags: ["Schengen Visa", "Germany", "Trade Fair", "Visa Checklist", "2027"],
+        seoKeywords: "Germany Schengen visa for Indians, Schengen visa trade fair, Germany business visa checklist, Schengen visa for Hannover Messe, Germany visa documents India, VFS Global Germany visa"
+    },
+    {
+        slug: "achema-gifa-2027-germany-combo-trip",
+        title: "ACHEMA + GIFA 2027: How to Plan a Two-Fair Germany Trip in June from India",
+        excerpt: "ACHEMA (14–18 June, Frankfurt) and GIFA (21–25 June, Düsseldorf) are in consecutive weeks. Here is how to plan a combo trip with one Schengen visa, weekend sightseeing and smart hotel bookings.",
+        content: `June 2027 offers a rare opportunity for Indian business travellers: two major trade fairs in consecutive weeks in Germany. ACHEMA runs 14–18 June in Frankfurt (chemical and process engineering), and GIFA runs 21–25 June in Düsseldorf (foundry and metals). The two cities are just 1.5 hours apart by ICE train.
+
+Why this combo makes sense:
+• One Schengen visa covers both cities
+• One international flight (arrive Frankfurt, depart Düsseldorf — or vice versa)
+• Weekend between fairs for sightseeing or business preparation
+• Cost-effective for companies with both process engineering and metals/foundry interests
+
+Suggested 13-night itinerary:
+Day 1 (13 June): Arrive Frankfurt, hotel check-in
+Days 2–6 (14–18 June): ACHEMA exhibition at Messe Frankfurt
+Day 7 (19 June): Travel day — review quotes, prepare GIFA agenda
+Day 8 (20 June): ICE train to Düsseldorf (1.5 hrs), hotel check-in. Optional: Rhine valley day trip or Cologne visit
+Days 9–13 (21–25 June): GIFA exhibition at Messe Düsseldorf
+Day 14 (26 June): Depart from Düsseldorf Airport (DUS)
+
+Shorter options:
+• 9N/10D example: arrive on 15 June for the final ACHEMA days and leave on 24 June after three full GIFA days.
+• Split delegation: Process engineers attend ACHEMA, foundry buyers join for GIFA only
+• We can arrange separate hotel check-ins for team members arriving at different dates
+
+Weekend between fairs:
+The Rhine valley between Frankfurt and Düsseldorf is a UNESCO World Heritage Site. Take a Rhine cruise, visit Cologne Cathedral, or explore the Mosel wine region. We arrange day tours for delegations.
+
+Important: Some third-party sources incorrectly list both fairs in the same week. ACHEMA is 14–18 June in Frankfurt. GIFA is 21–25 June in Düsseldorf. They are in consecutive weeks, not overlapping.
+
+Flexi Global Holidays offers a 7N/8D and 13N/14D ACHEMA + GIFA combo package with flights, both-city hotels, weekend rail transfer and sightseeing from any Indian city.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/gifa.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "One Schengen visa, one flight, two fairs. Book the Frankfurt-Düsseldorf ICE train in advance during fair season — seats fill up.",
+        relatedRoute: "/trade-fair-tours/achema-gifa-2027-germany-combo",
+        relatedLabel: "ACHEMA + GIFA Combo Package",
+        tags: ["ACHEMA", "GIFA", "Germany", "Combo Tour", "Frankfurt", "Düsseldorf", "2027"],
+        seoKeywords: "ACHEMA GIFA combo tour 2027, Germany June trade fairs, ACHEMA Frankfurt GIFA Düsseldorf, two fair Germany trip, process engineering foundry fair, Germany business trip June 2027"
+    },
+    {
+        slug: "cphi-frankfurt-2027-guide-indian-pharma",
+        title: "CPHI Frankfurt 2027: Guide for Indian Pharma Companies — Dates, Visa, Hotels and New Zones",
+        excerpt: "CPHI returns to Frankfurt on 9–11 November 2027. Guide for Indian API makers, CDMOs, pharma exporters covering new nutraceutical zones, Schengen visa and hotel booking strategy.",
+        content: `CPHI Frankfurt 2027 runs from 9 to 11 November (Tuesday to Thursday) at Messe Frankfurt. It is the 37th edition of CPHI and returns to Frankfurt after CPHI Milan 2026. About 62,000 pharmaceutical professionals are expected.
+
+What is new at CPHI Frankfurt 2027:
+• New focus zones: nutraceuticals, laboratory and analytical equipment, cosmeceuticals
+• Expanded conference programme alongside the exhibition
+• Enhanced networking and matchmaking services
+
+Why this matters for Indian pharma:
+India is one of the world's largest pharmaceutical suppliers. CPHI is where Indian API manufacturers, formulation companies, CDMOs, packaging suppliers and machinery makers meet global buyers. Key Indian departure cities for CPHI include Hyderabad (bulk drugs hub), Ahmedabad and Vadodara (formulations), Mumbai and Pune (pharma HQs), and Baddi (manufacturing).
+
+Practical planning:
+• Visa: Schengen visa for Germany — apply 4–6 weeks ahead
+• Hotels: Book near Messe Frankfurt or Frankfurt Hauptbahnhof. Fair-week prices are significantly higher. We recommend booking 3+ months ahead.
+• Weather: November Frankfurt is cool (5–10°C). Pack warm layers and a waterproof jacket.
+• Getting there: Frankfurt Airport (FRA) is 15–20 minutes from Messe Frankfurt by S-Bahn
+
+Flexi Global Holidays offers 4N/5D CPHI Express, 6N/7D CPHI + Germany Extension, and Pharma Delegation packages. We handle flights, hotels, visa support, airport transfers and meeting room coordination from any Indian city.
+
+Bonus: If staying through the weekend, Frankfurt's famous Christmas markets typically open in late November — excellent for team building.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/cphi.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "Indian pharma companies: CPHI Frankfurt 2027 adds nutraceutical zones. If your company is diversifying beyond APIs, allocate extra time for the new zones.",
+        relatedRoute: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india",
+        relatedLabel: "CPHI Frankfurt 2027 Tour Package",
+        tags: ["CPHI", "Frankfurt", "Pharma", "Trade Fair", "2027", "Nutraceuticals"],
+        seoKeywords: "CPHI Frankfurt 2027 guide, CPHI 2027 dates, CPHI Frankfurt pharma India, CPHI nutraceuticals zone, pharmaceutical fair Frankfurt 2027, CPHI tour from India"
+    },
+    {
+        slug: "china-business-visa-indians-canton-fair",
+        title: "China Business Visa for Indians: Canton Fair 2027 Application Guide — Fees, Documents, Process",
+        excerpt: "Step-by-step guide for Indian passport holders applying for a China business (M) visa for Canton Fair 2027. Covers business invitations, fees, online review and passport submission.",
+        content: `Indian citizens attending Canton Fair 2027 in Guangzhou need a Chinese visa. Here is a practical guide.
+
+Visa type for Canton Fair:
+Apply for an M (business/trade) visa. This covers trade fair visits, supplier meetings and business activities in China.
+
+Visa fees for Indian passports:
+Choose the number of entries your itinerary requires, then consult the Chinese Embassy’s consular fee schedule for the applicable rate.
+
+Document checklist:
+1. Valid passport (minimum 6 months validity, at least 2 blank pages)
+2. Completed Chinese visa application form (online-first since October 2026 process change)
+3. Recent passport-size photograph (Chinese visa specifications)
+4. Invitation letter from Chinese business partner, supplier or the fair organiser
+5. Company letter on letterhead stating purpose and dates
+6. Business registration documents (GST, PAN, incorporation)
+7. Personal bank statements (last 6 months)
+8. Flight reservation
+9. Hotel booking in Guangzhou
+10. Previous Chinese visas (if any)
+
+Application process:
+• China changed its application process in October 2026 — the form is now completed online first
+• After online review, take the requested documents to the Chinese mission responsible for your place of residence.
+• Use the expected collection date on your passport pickup slip when planning onward travel.
+
+Important for Canton Fair:
+• Complete Canton Fair overseas buyer pre-registration on cantonfair.org.cn before applying
+• Request a business invitation from the fair organiser or your supplier
+• If visiting factories after the fair, mention the factory cities in your itinerary
+
+We never promise visa approval — the Chinese embassy has sole discretion. We assist with documentation preparation and application guidance.
+
+The linked China visa guide includes the Chinese Embassy’s current application instructions and fee notices.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/guangzhou.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Visa & Travel Tips",
+        aiInsight: "Request your invitation early and check that the visit dates and host details match your application.",
+        relatedRoute: "/visa/china-business-visa-for-indians",
+        relatedLabel: "China Visa Guide",
+        tags: ["China Visa", "Canton Fair", "Business Visa", "India", "2027"],
+        seoKeywords: "China visa for Indians, China business visa Canton Fair, M visa India China, Chinese visa fees India, Canton Fair buyer registration, China visa application process India"
+    },
+    {
+        slug: "gifa-2027-guide-indian-foundry-owners",
+        title: "GIFA 2027 Guide for Indian Foundry Owners: Dates, Halls, Equipment and Group Travel from India",
+        excerpt: "GIFA, METEC, THERMPROCESS and NEWCAST return to Düsseldorf on 21–25 June 2027. A guide for Indian foundry clusters in Kolhapur, Coimbatore, Rajkot, Belgaum, Howrah and Pune.",
+        content: `GIFA 2027 — The Bright World of Metals — runs from 21 to 25 June at Messe Düsseldorf. It brings together four co-located fairs: GIFA (foundry technology), METEC (metallurgy), THERMPROCESS (thermal processing) and NEWCAST (cast products). The 2023 edition drew about 63,300 visitors from 114 countries.
+
+Why Indian foundry owners should attend:
+India has one of the world's largest foundry industries, with major clusters in:
+• Kolhapur (Maharashtra) — automotive castings
+• Coimbatore (Tamil Nadu) — pump and motor castings
+• Rajkot (Gujarat) — engineering and industrial castings
+• Belgaum (Karnataka) — precision castings
+• Howrah (West Bengal) — traditional foundry cluster
+• Pune (Maharashtra) — automotive and industrial castings
+
+GIFA offers these clusters access to the latest foundry equipment, moulding systems, melting furnaces, sand processing, automation, 3D printing for moulds and green foundry technology.
+
+Which fair is for what:
+• GIFA: Foundry machinery, casting processes, moulding and core-making
+• METEC: Metallurgical plant, steel production, continuous casting
+• THERMPROCESS: Industrial furnaces, heat treatment, thermal processing equipment
+• NEWCAST: Finished castings, cast components for automotive and industrial applications
+
+Important date correction:
+Some third-party websites list GIFA as 14–18 June. The official Messe Düsseldorf dates are 21–25 June 2027. ACHEMA runs 14–18 June in Frankfurt — the previous week. Do not confuse the two.
+
+Flexi Global Holidays offers special foundry-cluster group packages from Kolhapur, Coimbatore, Rajkot and other Indian foundry hubs. We coordinate group visas, shared flights via Mumbai or Delhi, block hotel bookings in Düsseldorf and fair registration for delegations.
+
+The ACHEMA + GIFA combo is particularly popular: attend ACHEMA in Frankfurt (14–18 June) then GIFA in Düsseldorf (21–25 June) with a weekend transfer.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/gifa.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "Indian foundry clusters should travel as a group to GIFA — ask for a group quote with room-sharing options and separate return dates for colleagues visiting suppliers.",
+        relatedRoute: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india",
+        relatedLabel: "GIFA 2027 Tour Package",
+        tags: ["GIFA", "Foundry", "Metals", "Düsseldorf", "2027", "METEC", "THERMPROCESS"],
+        seoKeywords: "GIFA 2027 guide India, GIFA Düsseldorf 2027, foundry trade fair Germany, METEC THERMPROCESS NEWCAST, Indian foundry cluster GIFA, Bright World of Metals 2027, foundry equipment fair"
+    },
+    {
+        slug: "2027-trade-fair-calendar-indian-business",
+        title: "2027 Trade Fair Calendar for Indian Business Travellers: 5 Must-Attend Exhibitions",
+        excerpt: "A complete calendar of 2027's most important trade fairs for Indian businesses: Hannover Messe, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt. Dates, sectors, visa and travel planning.",
+        content: `2027 brings five major international trade fairs that Indian manufacturers, importers, engineers and pharma companies should consider. Here is a month-by-month calendar with practical planning advice.
+
+APRIL 2027:
+Hannover Messe — 5–8 April, Hannover, Germany
+Industrial automation, robotics, energy, hydrogen, digital manufacturing. Partner country: Spain. Around 3,000 exhibitors, 130,000 visitors. Best for: manufacturers, automation buyers, EPC contractors.
+
+Canton Fair (141st Session) — 15 April to 5 May, Guangzhou, China
+Three phases covering electronics, consumer goods, textiles and more. World's largest sourcing fair. Best for: importers, traders, e-commerce sellers, component sourcing.
+
+JUNE 2027:
+ACHEMA — 14–18 June, Frankfurt, Germany
+Chemical, pharmaceutical and process engineering. Held every 3 years. 11 halls, B2B only. Best for: chemical plant owners, process engineers, lab companies, pharma teams.
+
+GIFA / METEC / THERMPROCESS / NEWCAST — 21–25 June, Düsseldorf, Germany
+Foundry, metals, thermal processing, castings. Held every 4 years. Best for: foundry owners, steel producers, casting buyers, automotive component makers.
+
+NOVEMBER 2027:
+CPHI Frankfurt — 9–11 November, Frankfurt, Germany
+Pharma ingredients, manufacturing, packaging, life sciences. 37th edition. Best for: API makers, CDMOs, pharma exporters, packaging suppliers.
+
+Visa planning:
+• Germany (4 fairs): Schengen visa — apply 4–6 weeks ahead
+• China (Canton Fair): Chinese business (M) visa — apply after Canton Fair buyer registration
+
+Money-saving combos:
+• ACHEMA + GIFA: Same Schengen visa, consecutive weeks, one flight
+• Hannover Messe + Canton Fair: Different countries, overlapping dates — choose one
+
+Flexi Global Holidays is your single-window for all five fairs. We handle flights, hotels, visa, transfers and registration guidance from any Indian city. Request a free quote.`,
+        date: "November 24, 2026",
+        image: "/exhibitions/hannover.webp",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "If attending multiple fairs, plan visa applications in order: Schengen first (longer processing) then China. ACHEMA + GIFA combo saves the most per-fair cost.",
+        relatedRoute: "/trade-fair-tours-2027",
+        relatedLabel: "2027 Trade Fair Tours Hub",
+        tags: ["Trade Fair Calendar", "2027", "Germany", "China", "Business Travel", "India"],
+        seoKeywords: "2027 trade fair calendar India, trade fair travel from India 2027, Hannover Messe Canton Fair ACHEMA GIFA CPHI, international exhibition India, business trip Germany China 2027"
     }
 ];

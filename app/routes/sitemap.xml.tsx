@@ -1,3 +1,4 @@
+import { pages } from "~/data/tradeFair2027";
 import { CONFIG } from "~/config/constants";
 import { packages } from "~/data/packages";
 import { blogPosts } from "~/data/blogData";
@@ -5,7 +6,6 @@ import { mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
 
 export async function loader() {
   const siteUrl = CONFIG.SITE_URL.replace(/\/+$/, "");
-  const currentDate = new Date().toISOString().split('T')[0];
 
   // Static routes with priorities
   const staticRoutes = [
@@ -60,6 +60,12 @@ export async function loader() {
   // Combine all routes
   const allRoutes = [
     ...staticRoutes,
+    ...pages.map(({ path, kind }) => ({
+      path,
+      priority: kind === "hub" || kind === "event" ? "0.95" : kind === "combo" || kind === "visa" ? "0.9" : "0.8",
+      changefreq: "weekly",
+      lastModified: "2026-11-27"
+    })),
     ...cphiLandingRoutes,
     ...packageRoutes,
     ...packageDetailRoutes,
@@ -78,8 +84,7 @@ export async function loader() {
 ${allRoutes.map(route => {
     const url = route.path === "/" ? `${siteUrl}/` : `${siteUrl}${route.path}`;
     return `  <url>
-    <loc>${url}</loc>
-    <lastmod>${currentDate}</lastmod>
+    <loc>${url}</loc>${"lastModified" in route ? "\n    <lastmod>" + route.lastModified + "</lastmod>" : ""}
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`;

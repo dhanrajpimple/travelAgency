@@ -1,7 +1,12 @@
 import { CONFIG } from "~/config/constants";
 
-export default function FloatingEnquiryWidget() {
-  const whatsappUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.WHATSAPP_MESSAGE)}`;
+type WidgetProps = {
+  onEnquire?: () => void;
+  whatsappMessage?: string;
+};
+
+export default function FloatingEnquiryWidget({ onEnquire, whatsappMessage = CONFIG.WHATSAPP_MESSAGE }: WidgetProps) {
+  const whatsappUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
   const phoneUrl = `tel:${CONFIG.PHONE_PRIMARY}`;
 
   const triggerPopup = (e: React.MouseEvent) => {
@@ -15,8 +20,8 @@ export default function FloatingEnquiryWidget() {
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[990] hidden md:flex flex-col items-end gap-1.5 select-none">
         
         {/* Book Now Tab */}
-        <button
-          onClick={triggerPopup}
+        <button type="button"
+          onClick={onEnquire ?? triggerPopup}
           className="bg-[#FD5E09] text-white p-3.5 rounded-l-2xl shadow-xl flex flex-col items-center border border-r-0 border-white/10 hover:bg-[#E05300] hover:-translate-x-1.5 transition-all duration-300 cursor-pointer w-12 hover:w-14"
           aria-label="Enquire Now"
         >
@@ -78,8 +83,8 @@ export default function FloatingEnquiryWidget() {
         </a>
 
         {/* Enquire Now Main Button */}
-        <button
-          onClick={triggerPopup}
+        <button type="button"
+          onClick={onEnquire ?? triggerPopup}
           className="flex-1 mx-4 py-2.5 px-6 rounded-full bg-white text-[#FD5E09] font-black text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md text-center uppercase tracking-wider border-2 border-white"
         >
           Enquire Now
