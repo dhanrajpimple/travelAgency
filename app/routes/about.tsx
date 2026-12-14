@@ -37,6 +37,17 @@ import f25 from "~/assets/g11.webp";
 import f26 from "~/assets/g12.webp";
 import f28 from "~/assets/g13.webp";
 import f27 from "~/assets/g14.webp";
+import f29 from "~/assets/g15.webp";
+import f30 from "~/assets/g16.webp";
+import f31 from "~/assets/g17.webp";
+import f32 from "~/assets/g18.webp";
+import f33 from "~/assets/g19.webp";
+import f34 from "~/assets/g20.webp";
+import f35 from "~/assets/g21.webp";
+
+
+
+
 export function meta({ }: Route.MetaArgs) {
   return generateSEOTags({
     title: "About Us - Flexi Global Holidays | Leading Travel Agency Since 2016",
@@ -75,6 +86,14 @@ export default function About() {
     { src: f26, name: "Gallery 34" },
     { src: f28, name: "Gallery 35" },
     { src: f27, name: "Gallery 36" },
+    { src: f29, name: "Gallery 37" },
+{ src: f30, name: "Gallery 43" },
+    { src: f31, name: "Gallery 38" },
+    { src: f32, name: "Gallery 39" },
+    { src: f33, name: "Gallery 40" },
+    { src: f34, name: "Gallery 41" },
+    { src: f35, name: "Gallery 42" },
+
   ];
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
