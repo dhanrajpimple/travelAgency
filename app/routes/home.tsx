@@ -8,6 +8,8 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { CardSkeleton } from "~/components/LoadingSkeleton";
 import { CONFIG } from "~/config/constants";
 import { generateSEOTags } from "~/config/seo";
+import { findPackage, nameToSlug } from "~/data/packages";
+import PopularTourLinks from "~/components/PopularTourLinks";
 // Trade Fair Images
 import tradefair1 from "~/assets/upcomingtradefair (1).webp";
 import tradefair2 from "~/assets/upcomingtradefair (2).webp";
@@ -42,8 +44,8 @@ import corporateTravelImg from "~/assets/corporate-travel.webp";
 export function meta({ }: Route.MetaArgs) {
   return generateSEOTags({
     title: `${CONFIG.BUSINESS_NAME} - Best Travel Agency in Indore | Tour Packages India & International`,
-    description: `${CONFIG.BUSINESS_NAME}: Your top travel agency in Indore for domestic & international tour packages. Specializing in Dubai, Thailand, Europe & Bali tours. Best prices for hotel bookings, visa services, and MICE. Book your dream vacation today!`,
-    keywords: "best travel agency in Indore, tour packages from India, international holiday packages, domestic tours India, Dubai tour packages, Thailand holiday packages, Europe tour agent, Bali vacation packages, travel agency near me, hotel booking services, visa assistance, MICE travel solutions, Flexi Global Holidays",
+    description: `${CONFIG.BUSINESS_NAME}: Your top travel agency in Indore for domestic & international tour packages. Plan Bali, Singapore, Vietnam, Malaysia, Dubai, Thailand & Goa trips from Indore, Bhopal, Delhi & Mumbai.`,
+    keywords: "best travel agency in Indore, tour packages from India, international holiday packages, domestic tours India, Dubai tour packages, Thailand holiday packages, Europe tour agent, Bali vacation packages, Singapore tour packages, Vietnam tour packages, Malaysia tour packages, Goa tour packages, best travel agency in MP, travel agency in Bhopal, tour packages from Delhi, tour packages from Mumbai, travel agency near me, hotel booking services, visa assistance, MICE travel solutions, Flexi Global Holidays",
     url: "/",
     type: "website"
   });
@@ -60,43 +62,46 @@ export default function Home() {
   const internationalDestinations = [
     {
       name: "Europe",
-      price: "₹88,490",
       image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&q=80",
       route: "Paris → Rome → Barcelona → Amsterdam"
     },
     {
       name: "Dubai",
-      price: "₹23,999",
       image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80",
       route: "Burj Khalifa → Palm Jumeirah → Desert Safari → Dubai Mall"
     },
     {
       name: "Australia",
-      price: "₹71,000",
       image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
       route: "Sydney → Melbourne → Gold Coast → Great Barrier Reef"
     },
     {
       name: "Singapore",
-      price: "₹22,900",
       image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=80",
       route: "Marina Bay → Sentosa → Universal Studios → Gardens by the Bay"
     },
     {
       name: "Bali",
-      price: "₹16,490",
-      image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80",
       route: "Ubud → Seminyak → Tanah Lot → Mount Batur"
     },
     {
+      name: "Vietnam",
+      image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=1200&q=80",
+      route: "Hanoi → Ha Long Bay → Da Nang → Ho Chi Minh City"
+    },
+    {
+      name: "Malaysia",
+      image: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=80",
+      route: "Kuala Lumpur → Batu Caves → Genting Highlands → Langkawi"
+    },
+    {
       name: "USA",
-      price: "₹63,500",
       image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&q=80",
       route: "New York → Los Angeles → Las Vegas → Grand Canyon"
     },
     {
       name: "Thailand",
-      price: "₹7,499",
       image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80",
       route: "Bangkok → Pattaya → Phuket → Phi Phi Islands"
     },
@@ -105,17 +110,14 @@ export default function Home() {
   const domesticPackages = [
     {
       name: "Goa Tour Packages",
-      price: "₹5,990/- P.P",
       image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80"
     },
     {
       name: "Kerala Tour Packages",
-      price: "₹9,999/- P.P",
       image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
     },
     {
       name: "Kashmir Tour Packages",
-      price: "₹10,999/- P.P",
       image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
     },
   ];
@@ -204,28 +206,24 @@ export default function Home() {
     {
       name: "Singapore",
       duration: "03 Nights / 04 Days",
-      price: "₹22,900/-",
       minPax: "Min 2 pax",
       image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80"
     },
     {
       name: "Thailand",
       duration: "03 Nights / 04 Days",
-      price: "₹7,499/-",
       minPax: "Min 2 pax",
       image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80"
     },
     {
       name: "Goa",
       duration: "03 Nights / 04 Days",
-      price: "₹5,990/-",
       minPax: "Min 2 pax",
       image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80"
     },
     {
       name: "Europe",
       duration: "06 Nights / 07 Days",
-      price: "₹72,999/-",
       minPax: "Min 2 pax",
       image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80"
     },
@@ -342,7 +340,7 @@ export default function Home() {
                 </p>
 
                 <Link
-                  to="/contact"
+                  to={findPackage(nameToSlug(internationalDestinations[currentSlide].name + " Tour Packages")) ? `/packages/${nameToSlug(internationalDestinations[currentSlide].name + " Tour Packages")}` : "/contact"}
                   className="inline-block bg-gradient-to-r from-[#D4AF37] to-[#C9A634] text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:scale-105 active:scale-95 transition-transform text-sm sm:text-base shadow-lg hover:shadow-xl"
                 >
                   Explore Package
@@ -368,6 +366,8 @@ export default function Home() {
         </div>
 
       </section>
+
+      <PopularTourLinks />
 
       {/* Domestic Destinations */}
       <section className="py-6 sm:py-8 md:py-12 lg:py-16">

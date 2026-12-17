@@ -75,7 +75,7 @@ export default function Visa() {
           <div className="mb-12 rounded-2xl border border-blue-100 bg-gradient-to-r from-[#1A2B4A] to-[#0066CC] p-8 text-white shadow-lg">
             <h2 className="text-2xl font-bold mb-2">2027 Trade Fair Business Visa Guides (India)</h2>
             <p className="text-blue-100 mb-6 text-sm md:text-base">
-              Attending Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf or CPHI Frankfurt? Review our dedicated business visa checklists and official embassy guidance.
+              Attending Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA Düsseldorf or CPHI Frankfurt? Review our dedicated business visa checklists and official embassy guidance.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Link
@@ -90,7 +90,7 @@ export default function Visa() {
                 className="rounded-xl bg-white/10 hover:bg-white/20 transition-colors p-5 border border-white/20 block"
               >
                 <h3 className="text-lg font-bold text-[#D4AF37]">China Business (M) Visa for Indians →</h3>
-                <p className="mt-1 text-sm text-blue-100">Invitation requirements, consular fees and passport submission for Canton Fair 2027 buyers.</p>
+                <p className="mt-1 text-sm text-blue-100">Invitation requirements, consular fees and passport submission for Canton Fair and CHINAPLAS 2027 visitors.</p>
               </Link>
             </div>
           </div>

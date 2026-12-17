@@ -10,8 +10,8 @@ import { generateSEOTags } from "~/config/seo";
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
     title: "Trade Fair Travel Packages from India 2027 | Flexi Global Holidays",
-    description: "Explore 2027 travel packages from India for Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages. Request a quote.",
-    keywords: "trade fair travel packages from India, Hannover Messe 2027, Canton Fair 2027, ACHEMA Frankfurt 2027, GIFA Düsseldorf 2027, CPHI Frankfurt 2027, exhibition travel India, trade fair tour agent India, business trip Germany China from India",
+    description: "Explore 2027 travel packages from India for Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages. Request a quote.",
+    keywords: "trade fair travel packages from India, Hannover Messe 2027, CHINAPLAS 2027, CHINAPLAS tour package from India, Canton Fair 2027, ACHEMA Frankfurt 2027, GIFA Düsseldorf 2027, CPHI Frankfurt 2027, exhibition travel India, trade fair tour agent India, business trip Germany China from India",
     url: "/trade-fair",
     type: "website"
   });
@@ -180,11 +180,12 @@ export default function TradeFair() {
           <div className="text-center mb-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4AF37]">Coming in 2027</p>
             <h2 className="mt-3 text-3xl md:text-4xl font-bold text-white">2027 Trade Fair Tour Packages from India</h2>
-            <p className="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">Five major international exhibitions with complete travel packages — flights, hotels, visa support and fair registration from any Indian city.</p>
+            <p className="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">Six major international exhibitions with complete travel packages — flights, hotels, visa support and fair registration from any Indian city.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
               {title: "Hannover Messe 2027", date: "5–8 April", city: "Hannover, Germany", sector: "Industrial automation, energy", href: "/trade-fair-tours/hannover-messe-2027-tour-from-india"},
+              {title: "CHINAPLAS 2027", date: "13–16 April", city: "Shenzhen, China", sector: "Plastics, rubber, packaging", href: "/trade-fair-tours/chinaplas-2027-shenzhen-tour-from-india"},
               {title: "Canton Fair 2027", date: "15 Apr–5 May", city: "Guangzhou, China", sector: "Sourcing, consumer goods", href: "/trade-fair-tours/canton-fair-2027-tour-from-india"},
               {title: "ACHEMA 2027", date: "14–18 June", city: "Frankfurt, Germany", sector: "Chemical, pharma engineering", href: "/trade-fair-tours/achema-2027-frankfurt-tour-from-india"},
               {title: "GIFA 2027", date: "21–25 June", city: "Düsseldorf, Germany", sector: "Foundry, metals, casting", href: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india"},

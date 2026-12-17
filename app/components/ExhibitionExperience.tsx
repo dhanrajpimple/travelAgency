@@ -52,6 +52,7 @@ export default function ExhibitionExperience({event, path, title, article, plann
             <a className="rounded-full border border-white px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors" href={"https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>WhatsApp now</a>
           </div>
         </div>
+        {event.heroCredit && <a href={event.heroCredit.url} rel="noopener noreferrer" className="absolute bottom-16 left-4 text-xs text-white/80 underline md:bottom-3">{event.heroCredit.text}</a>}
       </header>
 
       {/* Breadcrumb */}

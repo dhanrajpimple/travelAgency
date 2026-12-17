@@ -3,54 +3,25 @@ import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import ImageLightbox from "~/components/ImageLightbox";
-import { useParams, Link } from "react-router";
-import { getPackageBySlug, type Package } from "~/data/packages";
+import { redirect, useParams, Link } from "react-router";
+import { findPackage } from "~/data/packages";
 import { useState } from "react";
 import { generateSEOTags } from "~/config/seo";
+import { holidayGuides } from "~/data/holidayGuides";
 
-function createDefaultPackage(slug: string): Package {
-  const name = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  const isInternational = ['europe', 'usa', 'bali', 'mauritius', 'hong-kong', 'turkey', 'vietnam', 'dubai', 'thailand', 'singapore', 'maldives', 'sri-lanka'].some(s => slug.includes(s));
-  
-  return {
-    id: slug,
-    name: name + ' Tour Packages',
-    slug: slug,
-    category: isInternational ? 'international' : 'india',
-    price: isInternational ? '₹25,000' : '₹15,000',
-    duration: '4N / 5D',
-    minPax: 'Min 2 pax',
-    images: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
-      'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800',
-      'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800'
-    ],
-    shortDescription: `Experience the beauty and culture of ${name}. This carefully curated package offers the best of what this destination has to offer.`,
-    fullDescription: `${name} is a beautiful destination offering a perfect blend of natural beauty, rich culture, and memorable experiences. Our package includes carefully selected accommodations, guided tours, and authentic local experiences. Whether you're seeking adventure, relaxation, or cultural immersion, this package has something for everyone.`,
-    highlights: [
-      'Visit top attractions and landmarks',
-      'Experience local culture and traditions',
-      'Enjoy comfortable accommodations',
-      'Guided tours with expert local guides',
-      'Authentic local cuisine experiences'
-    ],
-    itinerary: [
-      { day: 1, title: 'Arrival', description: `Arrive at ${name}, transfer to hotel. Evening at leisure to explore the local area.` },
-      { day: 2, title: 'City Tour', description: `Full day city tour covering major attractions, historical sites, and cultural landmarks.` },
-      { day: 3, title: 'Sightseeing', description: 'Visit popular tourist spots, enjoy local experiences, and immerse in the culture.' },
-      { day: 4, title: 'Adventure & Activities', description: 'Enjoy adventure activities, shopping, or relax at leisure. Optional tours available.' },
-      { day: 5, title: 'Departure', description: 'After breakfast, transfer to airport/station for departure with beautiful memories.' }
-    ],
-    includes: ['Hotel accommodation', 'Breakfast', 'All transfers', 'Sightseeing', 'Entry tickets'],
-    excludes: ['Airfare', 'Lunch & Dinner', 'Personal expenses', 'Optional activities'],
-    location: name,
-    bestTime: 'Year-round'
-  };
+export function loader({ params }: Route.LoaderArgs) {
+  const slug = params.slug.toLowerCase();
+  const pkg = findPackage(slug);
+  const target = pkg ? slug : `${slug}-tour-packages`;
+  if (!pkg && !findPackage(target)) throw new Response("Package not found", { status: 404 });
+  if (holidayGuides[target]) throw redirect(`/packages/${target}`, 301);
+  if (target !== params.slug) throw redirect(`/packages/${target}/details`, 301);
+  return null;
 }
 
 export function meta({ params }: Route.MetaArgs) {
   const slug = params.slug || '';
-  const pkg = slug ? (getPackageBySlug(slug) || null) : null;
+  const pkg = slug ? (findPackage(slug) ?? null) : null;
   
   if (pkg) {
     const category = pkg.category === 'international' ? 'International' : 'India';
@@ -64,20 +35,12 @@ export function meta({ params }: Route.MetaArgs) {
     });
   }
   
-  // Default SEO for unknown packages
-  const name = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  return generateSEOTags({
-    title: `${name} Tour Package - Complete Details | Flexi Global Holidays`,
-    description: `Complete details and itinerary for ${name} tour package. Includes full day-by-day itinerary, highlights, inclusions, and booking information.`,
-    keywords: `${name.toLowerCase()} tour package details, ${name.toLowerCase()} itinerary, ${name.toLowerCase()} travel details`,
-    url: `/packages/${slug}/details`,
-    type: "website"
-  });
+  return [];
 }
 
 export default function PackageDetails() {
   const { slug } = useParams();
-  const pkg = slug ? (getPackageBySlug(slug) || createDefaultPackage(slug)) : null;
+  const pkg = slug ? (findPackage(slug) ?? null) : null;
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -103,7 +66,7 @@ export default function PackageDetails() {
     <div className="min-h-screen bg-white">
       <Navigation />
       
-      <section className="py-8">
+      <section className="pt-24 lg:pt-28 pb-8">
         <div className="max-w-7xl mx-auto px-4">
           {/* Breadcrumb */}
           <nav className="mb-6 text-sm">

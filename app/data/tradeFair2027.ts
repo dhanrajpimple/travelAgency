@@ -48,8 +48,8 @@ export const pages: FairPage[] = [
     path: hub,
     kind: "hub",
     title: "2027 Trade Fair Tour Packages from India",
-    description: "Compare five 2027 trade fair exhibitions in Germany and China. Explore show dates, delegate itineraries and business travel packages from any Indian city. Hannover Messe, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt.",
-    keywords: "trade fair tours 2027 from India, exhibition travel packages India 2027, Germany trade fair 2027, China trade fair 2027, business trip abroad from India, trade fair travel agent India, Hannover Messe Canton Fair ACHEMA GIFA CPHI"
+    description: "Compare six 2027 trade fair exhibitions in Germany and China. Explore show dates, delegate itineraries and business travel packages from any Indian city. Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt.",
+    keywords: "trade fair tours 2027 from India, exhibition travel packages India 2027, Germany trade fair 2027, China trade fair 2027, business trip abroad from India, trade fair travel agent India, Hannover Messe CHINAPLAS Canton Fair ACHEMA GIFA CPHI, CHINAPLAS 2027 tour package"
   },
   ...exhibitions.flatMap((event): FairPage[] => [
     {
@@ -91,13 +91,13 @@ export const pages: FairPage[] = [
     path: visaPath(country),
     title: country === "Germany"
       ? "Germany Schengen Business Visa for Indian Trade Fair Visitors"
-      : "China Business Visa for Indian Trade Fair & Canton Fair Visitors",
+      : "China Business Visa for Indian Canton Fair & CHINAPLAS Visitors",
     description: country === "Germany"
       ? "Complete guide to Germany Schengen visa for Indian business travellers attending trade fairs. Document checklist, appointment booking, fees and processing time for Hannover Messe, ACHEMA, GIFA and CPHI visitors."
-      : "Complete guide to China business visa (M visa) for Indian travellers attending Canton Fair in Guangzhou. Document checklist, consular fee guidance, application process and travel tips.",
+      : "Complete guide to China business visa (M visa) for Indian travellers attending the Canton Fair in Guangzhou or CHINAPLAS in Shenzhen. Document checklist, consular fee guidance, application process and travel tips.",
     keywords: country === "Germany"
       ? "Germany Schengen visa for Indians, Germany business visa trade fair, Schengen visa for Hannover Messe, Germany visa documents checklist India, German embassy visa appointment India, Schengen visa for ACHEMA GIFA CPHI"
-      : "China visa for Indians, China business visa Canton Fair, China M visa for Indians, Canton Fair visa documents, China visa fee for Indian passport, Chinese embassy visa India"
+      : "China visa for Indians, China business visa Canton Fair, CHINAPLAS 2027 visa for Indians, China visa for Shenzhen exhibition, China M visa for Indians, Canton Fair visa documents, China visa fee for Indian passport, Chinese embassy visa India"
   })),
   ...cities.map(([city, description, departurePlan]): FairPage => ({
     kind: "city",
@@ -106,7 +106,7 @@ export const pages: FairPage[] = [
     path: "/trade-fair-tours/from/" + city.toLowerCase().replace(/ ncr$/, ""),
     title: "2027 Trade Fair Tour Packages from " + city,
     description,
-    keywords: "trade fair travel from " + city + ", " + city + " to Germany business trip, " + city + " to China business trip, exhibition tour from " + city + " 2027, Hannover Messe from " + city + ", Canton Fair from " + city + ", ACHEMA from " + city + ", GIFA from " + city + ", CPHI from " + city
+    keywords: "trade fair travel from " + city + ", " + city + " to Germany business trip, " + city + " to China business trip, exhibition tour from " + city + " 2027, Hannover Messe from " + city + ", CHINAPLAS from " + city + ", Canton Fair from " + city + ", ACHEMA from " + city + ", GIFA from " + city + ", CPHI from " + city
   }))
 ];
 

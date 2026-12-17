@@ -1,3 +1,4 @@
+import { cityPages } from "~/data/holidayGuides";
 import type { Route } from "./+types/sitemap";
 import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
@@ -83,6 +84,13 @@ export default function Sitemap() {
                 <li><Link to="/trade-fair" className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Trade Fair Packages</Link></li>
                 <li><Link to="/mice" className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">MICE Services</Link></li>
                 <li><Link to="/pay-online" className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Pay Online</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold mb-4 text-gray-800">Tour Packages by City</h2>
+              <ul className="space-y-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {cityPages.map(page => <li key={page.path}><Link to={page.path} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Tour packages from {page.city}</Link></li>)}
               </ul>
             </div>
 

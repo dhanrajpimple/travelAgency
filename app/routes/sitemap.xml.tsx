@@ -1,6 +1,7 @@
 import { pages } from "~/data/tradeFair2027";
 import { CONFIG } from "~/config/constants";
 import { packages } from "~/data/packages";
+import { cityPages, holidayGuides } from "~/data/holidayGuides";
 import { blogPosts } from "~/data/blogData";
 import { mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
 
@@ -27,12 +28,13 @@ export async function loader() {
   // Package routes
   const packageRoutes = packages.map(pkg => ({
     path: `/packages/${pkg.slug}`,
-    priority: "0.8",
+    ...(holidayGuides[pkg.slug] && { lastModified: "2026-12-17" }),
+    priority: holidayGuides[pkg.slug] ? "0.95" : "0.8",
     changefreq: "weekly"
   }));
 
   // Package detail routes
-  const packageDetailRoutes = packages.map(pkg => ({
+  const packageDetailRoutes = packages.filter(pkg => !holidayGuides[pkg.slug]).map(pkg => ({
     path: `/packages/${pkg.slug}/details`,
     priority: "0.7",
     changefreq: "weekly"
@@ -60,12 +62,13 @@ export async function loader() {
   // Combine all routes
   const allRoutes = [
     ...staticRoutes,
-    ...pages.map(({ path, kind }) => ({
+    ...pages.map(({ path, kind, event }) => ({
       path,
       priority: kind === "hub" || kind === "event" ? "0.95" : kind === "combo" || kind === "visa" ? "0.9" : "0.8",
       changefreq: "weekly",
-      lastModified: "2026-11-27"
+      lastModified: event?.published ?? (event || kind === "combo" ? "2026-11-27" : "2026-12-17")
     })),
+    ...cityPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-17" })),
     ...cphiLandingRoutes,
     ...packageRoutes,
     ...packageDetailRoutes,
@@ -84,7 +87,7 @@ export async function loader() {
 ${allRoutes.map(route => {
     const url = route.path === "/" ? `${siteUrl}/` : `${siteUrl}${route.path}`;
     return `  <url>
-    <loc>${url}</loc>${"lastModified" in route ? "\n    <lastmod>" + route.lastModified + "</lastmod>" : ""}
+    <loc>${url}</loc>${"lastModified" in route && route.lastModified ? "\n    <lastmod>" + route.lastModified + "</lastmod>" : ""}
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`;

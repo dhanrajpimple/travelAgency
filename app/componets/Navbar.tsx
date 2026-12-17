@@ -2,12 +2,8 @@ import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown, ChevronRight, MapPin, Globe } from 'lucide-react'
 import { Link } from 'react-router'
 import { exhibitions, eventPath } from '../data/tradeFair2027'
+import { domesticDestinations, internationalDestinations, nameToSlug } from '../data/packages'
 import logo from '../assets/Navlog.png'
-
-// Helper function to convert package name to slug
-function nameToSlug(name: string): string {
-  return name.toLowerCase().replace(/\s+/g, '-')
-}
 
 function ExhibitionMenu({ mobile = false, open, onToggle, onClose, onSelect }: {
   mobile?: boolean
@@ -50,18 +46,6 @@ export default function Navigation() {
   const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null)
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
-
-  const domesticDestinations = [
-    'Andaman Tour Packages','Kerala Tour Packages','Rajasthan Tour Packages','Gujarat Tour Packages',
-    'Himachal Pradesh Tour Packages','Uttarakhand Tour Packages','Ladakh Tour Packages',
-    'Sikkim & West Bengal Tour Packages','Kashmir Tour Packages','Goa Tour Packages'
-  ]
-
-  const internationalDestinations = [
-    'Sri Lanka Tour Packages','Europe Tour Packages','USA Tour Packages','Bali Tour Packages',
-    'Mauritius Tour Packages','Hong Kong Tour Packages','Turkey Tour Packages','Vietnam Tour Packages',
-    'Dubai Tour Packages','Thailand Tour Packages','Singapore Tour Packages','Maldives Tour Packages'
-  ]
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)

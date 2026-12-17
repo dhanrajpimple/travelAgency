@@ -71,7 +71,7 @@ export default function TripEnquiryPopup({ pathname }: TripEnquiryPopupProps) {
         </button>
         
         <div className="pt-2">
-          <TripEnquiryForm compact onSuccess={handleClose} />
+          <TripEnquiryForm compact tripName={pathname.includes("cphi") ? "CPHI" : "Next"} onSuccess={handleClose} />
         </div>
       </div>
     </div>

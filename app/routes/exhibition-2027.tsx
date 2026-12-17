@@ -56,7 +56,7 @@ function PageSchema({page}: {page: FairPage}) {
       {"@type":"FAQPage",mainEntity:(e.faqs || questions(page)).map(([name,text]: string[])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))}
     );
   }
-  if (page.kind==="guide") graph.push({"@type":"BlogPosting",headline:page.title,description:page.description,mainEntityOfPage:url,image:new URL(e?.heroImage || expo,base).href,author:{"@type":"Organization",name:CONFIG.BUSINESS_NAME},datePublished:"2026-11-24",dateModified:"2026-11-24"});
+  if (page.kind==="guide") graph.push({"@type":"BlogPosting",headline:page.title,description:page.description,mainEntityOfPage:url,image:new URL(e?.heroImage || expo,base).href,author:{"@type":"Organization",name:CONFIG.BUSINESS_NAME},datePublished:e?.published || "2026-11-24",dateModified:e?.published || "2026-11-24"});
   if (page.kind==="hub") {
     graph.push({"@type":"ItemList",name:"2027 Trade Fair Tour Packages from India",itemListElement:exhibitions.map((ev,i)=>({"@type":"ListItem",position:i+1,name:ev.name+" Tour from India",url:new URL(eventPath(ev),base).href}))});
   }
@@ -112,10 +112,10 @@ function TravelPlanning({page}: {page: FairPage}) {
         <strong>Compliance note:</strong> We assist with documentation and appointments. Visa approval is decided by the embassy. We never promise visa approval.
       </div>
     </> : <>
-      <p className="leading-8 text-gray-700">For a sourcing trip to Guangzhou, Indian buyers can apply for an <strong>M visa</strong>. Ask the fair organiser or your supplier for an invitation covering your business visit.</p>
+      <p className="leading-8 text-gray-700">For a trade visit to Guangzhou or Shenzhen, Indian buyers can apply for an <strong>M visa</strong>. Ask the fair organiser or your supplier for an invitation covering your business visit.</p>
       <h3 className="mt-6 text-lg font-bold">Visa Types</h3>
       <ul className="mt-3 space-y-2 text-gray-700">
-        <li><strong>M (Business) Visa:</strong> For trade fair visits, supplier meetings and business activities. This is the recommended visa for Canton Fair buyers.</li>
+        <li><strong>M (Business) Visa:</strong> For trade fair visits, supplier meetings and business activities. This is the recommended visa for Canton Fair and CHINAPLAS visitors.</li>
         <li><strong>L (Tourist) Visa:</strong> For general tourism. Not suitable for trade fair business activities.</li>
       </ul>
       <h3 className="mt-6 text-lg font-bold">Visa fees for your trip</h3>
@@ -130,7 +130,7 @@ function TravelPlanning({page}: {page: FairPage}) {
       <ul className="mt-3 space-y-2 text-gray-700">
         <li>• Complete the online visa application and upload the documents for review.</li>
         <li>• After online review, submit your passport and supporting documents at the mission. Your pickup slip gives the expected collection date.</li>
-        <li>• Complete Canton Fair buyer pre-registration before applying for visa</li>
+        <li>• Complete your Canton Fair buyer or CHINAPLAS visitor pre-registration before applying for a visa</li>
         <li>• Use the embassy’s residence-based jurisdiction instructions to select New Delhi or Mumbai.</li>
       </ul>
       <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
@@ -168,7 +168,7 @@ function TravelPlanning({page}: {page: FairPage}) {
 
   if (page.kind==="hub") return <section className={card}>
     <h2 className={heading}>2027 Trade Fair Calendar</h2>
-    <p className="mb-6 text-gray-600">Five major international exhibitions for Indian business travellers in 2027. Click any event for full details, packages and a quote.</p>
+    <p className="mb-6 text-gray-600">Six major international exhibitions for Indian business travellers in 2027. Click any event for full details, packages and a quote.</p>
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead><tr className="border-b border-gray-200 text-[#1A2B4A]">
@@ -218,13 +218,13 @@ export default function ExhibitionPage() {
         {/* SEO content block for hub page */}
         <section className={card}>
           <h2 className={heading}>Why Travel to International Trade Fairs in 2027?</h2>
-          <p className="leading-8 text-gray-700">International trade fairs give Indian businesses direct access to global suppliers, buyers and technology partners. In 2027, five major exhibitions across Germany and China offer opportunities for manufacturers, importers, pharma companies, foundry owners and engineering teams to source equipment, build relationships and explore new markets.</p>
+          <p className="leading-8 text-gray-700">International trade fairs give Indian businesses direct access to global suppliers, buyers and technology partners. In 2027, six major exhibitions across Germany and China offer opportunities for manufacturers, importers, pharma companies, plastics processors, foundry owners and engineering teams to source equipment, build relationships and explore new markets.</p>
           <p className="mt-4 leading-8 text-gray-700">Flexi Global Holidays is your single point of contact for flights, hotels, visa support, airport transfers and fair registration guidance — from any Indian city. Whether you are sending a solo buyer or a 50-person delegation, we tailor the itinerary to your exhibition schedule and budget.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {icon: "✈️", label: "Flights + Hotels", text: "Bundled packages from all Indian cities"},
               {icon: "📋", label: "Visa Support", text: "Germany Schengen & China visa guidance"},
-              {icon: "🏭", label: "5 Major Fairs", text: "Hannover, Guangzhou, Frankfurt, Düsseldorf"},
+              {icon: "🏭", label: "6 Major Fairs", text: "Hannover, Shenzhen, Guangzhou, Frankfurt, Düsseldorf"},
               {icon: "👥", label: "Group Travel", text: "Corporate delegations from 2 to 100+ people"}
             ].map(item => (
               <div key={item.label} className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">

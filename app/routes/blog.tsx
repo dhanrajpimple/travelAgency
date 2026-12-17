@@ -39,7 +39,7 @@ export default function Blog() {
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">2027 Trade Fair Travel Guides</p>
                 <h2 className="mt-3 text-3xl font-bold">International Trade Fair Tours from India — 2027</h2>
                 <p className="mt-4 text-sm leading-7 text-blue-100">
-                  Explore complete travel guides for Hannover Messe, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages from any Indian city.
+                  Explore complete travel guides for Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages from any Indian city.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -50,6 +50,7 @@ export default function Blog() {
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {[
                 {to: "/trade-fair-tours/hannover-messe-2027-tour-from-india", label: "Hannover Messe 2027 · 5–8 Apr"},
+                {to: "/trade-fair-tours/chinaplas-2027-shenzhen-tour-from-india", label: "CHINAPLAS 2027 · 13–16 Apr"},
                 {to: "/trade-fair-tours/canton-fair-2027-tour-from-india", label: "Canton Fair 2027 · 15 Apr–5 May"},
                 {to: "/trade-fair-tours/achema-2027-frankfurt-tour-from-india", label: "ACHEMA 2027 · 14–18 Jun"},
                 {to: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india", label: "GIFA 2027 · 21–25 Jun"},

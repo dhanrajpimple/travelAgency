@@ -3,55 +3,38 @@ import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import ImageLightbox from "~/components/ImageLightbox";
-import { useParams, Link } from "react-router";
-import { getPackageBySlug, type Package } from "~/data/packages";
+import { redirect, useParams, Link } from "react-router";
+import { findPackage } from "~/data/packages";
 import { useState } from "react";
 import { generateSEOTags } from "~/config/seo";
+import { holidayGuides } from "~/data/holidayGuides";
+import HolidayGuideSections from "~/components/HolidayGuideSections";
 
-function createDefaultPackage(slug: string): Package {
-  const name = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  const isInternational = ['europe', 'usa', 'bali', 'mauritius', 'hong-kong', 'turkey', 'vietnam', 'dubai', 'thailand', 'singapore', 'maldives', 'sri-lanka'].some(s => slug.includes(s));
-  
-  return {
-    id: slug,
-    name: name + ' Tour Packages',
-    slug: slug,
-    category: isInternational ? 'international' : 'india',
-    price: isInternational ? '₹25,000' : '₹15,000',
-    duration: '4N / 5D',
-    minPax: 'Min 2 pax',
-    images: [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
-      'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800',
-      'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800'
-    ],
-    shortDescription: `Experience the beauty and culture of ${name}. This carefully curated package offers the best of what this destination has to offer.`,
-    fullDescription: `${name} is a beautiful destination offering a perfect blend of natural beauty, rich culture, and memorable experiences. Our package includes carefully selected accommodations, guided tours, and authentic local experiences. Whether you're seeking adventure, relaxation, or cultural immersion, this package has something for everyone.`,
-    highlights: [
-      'Visit top attractions and landmarks',
-      'Experience local culture and traditions',
-      'Enjoy comfortable accommodations',
-      'Guided tours with expert local guides',
-      'Authentic local cuisine experiences'
-    ],
-    itinerary: [
-      { day: 1, title: 'Arrival', description: `Arrive at ${name}, transfer to hotel. Evening at leisure to explore the local area.` },
-      { day: 2, title: 'City Tour', description: `Full day city tour covering major attractions, historical sites, and cultural landmarks.` },
-      { day: 3, title: 'Sightseeing', description: 'Visit popular tourist spots, enjoy local experiences, and immerse in the culture.' },
-      { day: 4, title: 'Adventure & Activities', description: 'Enjoy adventure activities, shopping, or relax at leisure. Optional tours available.' },
-      { day: 5, title: 'Departure', description: 'After breakfast, transfer to airport/station for departure with beautiful memories.' }
-    ],
-    includes: ['Hotel accommodation', 'Breakfast', 'All transfers', 'Sightseeing', 'Entry tickets'],
-    excludes: ['Airfare', 'Lunch & Dinner', 'Personal expenses', 'Optional activities'],
-    location: name,
-    bestTime: 'Year-round'
-  };
+export function loader({ params }: Route.LoaderArgs) {
+  const slug = params.slug.toLowerCase();
+  const pkg = findPackage(slug);
+  const target = pkg ? slug : `${slug}-tour-packages`;
+  if (!pkg && !findPackage(target)) throw new Response("Package not found", { status: 404 });
+  if (target !== params.slug) throw redirect(`/packages/${target}`, 301);
+  return null;
 }
 
 export function meta({ params }: Route.MetaArgs) {
   const slug = params.slug || '';
-  const pkg = slug ? (getPackageBySlug(slug) || null) : null;
+  const pkg = slug ? (findPackage(slug) ?? null) : null;
   
+  const guide = holidayGuides[slug];
+  if (pkg && guide) {
+    return generateSEOTags({
+      title: `${guide.place} Tour Packages from Indore, Bhopal, Delhi & Mumbai`,
+      description: guide.description,
+      keywords: guide.keywords,
+      url: `/packages/${slug}`,
+      type: "website",
+      image: pkg.images[0],
+      imageAlt: `${guide.place} tour packages`
+    });
+  }
   if (pkg) {
     const category = pkg.category === 'international' ? 'International' : 'India';
     return generateSEOTags({
@@ -64,20 +47,14 @@ export function meta({ params }: Route.MetaArgs) {
     });
   }
   
-  // Default SEO for unknown packages
-  const name = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  return generateSEOTags({
-    title: `${name} Tour Package - Book Now | Flexi Global Holidays`,
-    description: `Book ${name} tour package with Flexi Global Holidays. Best deals on ${name} travel packages with hotel, sightseeing, and transfers included.`,
-    keywords: `${name.toLowerCase()} tour package, ${name.toLowerCase()} travel, ${name.toLowerCase()} holiday package`,
-    url: `/packages/${slug}`,
-    type: "website"
-  });
+  return [];
 }
 
 export default function PackageDetail() {
   const { slug } = useParams();
-  const pkg = slug ? (getPackageBySlug(slug) || createDefaultPackage(slug)) : null;
+  const pkg = slug ? (findPackage(slug) ?? null) : null;
+  const guide = slug ? holidayGuides[slug] : undefined;
+  const bookingLink = guide ? "#enquiry" : "/contact";
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -103,7 +80,7 @@ export default function PackageDetail() {
     <div className="min-h-screen bg-white">
       <Navigation />
       
-      <section className="py-8">
+      <section className="pt-24 lg:pt-28 pb-8">
         <div className="max-w-7xl mx-auto px-4">
           {/* Breadcrumb */}
           <nav className="mb-6 text-sm">
@@ -179,7 +156,7 @@ export default function PackageDetail() {
               
               {/* Package Info */}
               <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
-                <h1 className="text-3xl font-bold mb-4 text-gray-800">{pkg.name}</h1>
+                <h1 className="text-3xl font-bold mb-4 text-gray-800">{guide ? `${guide.place} Tour Packages from Indore, Bhopal, Delhi and Mumbai` : pkg.name}</h1>
                 <div className="flex flex-wrap gap-4 mb-6 text-sm text-gray-600">
                   <span className="flex items-center gap-2">
                     <span className="font-semibold">Duration:</span> {pkg.duration}
@@ -193,6 +170,7 @@ export default function PackageDetail() {
                 </div>
                 
                 <p className="text-gray-700 mb-6 leading-relaxed">{pkg.shortDescription}</p>
+                {guide && <p className="text-gray-700 mb-6 leading-relaxed">{guide.intro}</p>}
                 
                 <div className="mb-6">
                   <h2 className="text-2xl font-bold mb-4 text-gray-800">Highlights</h2>
@@ -232,29 +210,29 @@ export default function PackageDetail() {
 
                 {/* Read More Button */}
                 <Link
-                  to={`/packages/${pkg.slug}/details`}
+                  to={guide ? "#enquiry" : `/packages/${pkg.slug}/details`}
                   className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
                 >
-                  Read More Details →
+                  {guide ? "Request a custom quote →" : "Read More Details →"}
                 </Link>
               </div>
 
               {/* Quick Itinerary Preview */}
               <div className="bg-white rounded-lg shadow-lg p-8">
-                <h2 className="text-2xl font-bold mb-4 text-gray-800">Quick Itinerary Preview</h2>
+                <h2 className="text-2xl font-bold mb-4 text-gray-800">{guide ? `Sample ${guide.place} itinerary (${pkg.duration})` : "Quick Itinerary Preview"}</h2>
                 <div className="space-y-4">
-                  {pkg.itinerary.slice(0, 3).map((day, idx) => (
+                  {(guide ? pkg.itinerary : pkg.itinerary.slice(0, 3)).map((day, idx) => (
                     <div key={idx} className="border-l-4 border-blue-600 pl-4">
                       <h3 className="font-semibold text-gray-800">Day {day.day}: {day.title}</h3>
                       <p className="text-gray-600 text-sm mt-1">{day.description}</p>
                     </div>
                   ))}
-                  <Link
+                  {!guide && <Link
                     to={`/packages/${pkg.slug}/details`}
                     className="text-blue-600 hover:text-blue-700 font-semibold"
                   >
                     View Full Itinerary →
-                  </Link>
+                  </Link>}
                 </div>
               </div>
             </div>
@@ -283,31 +261,33 @@ export default function PackageDetail() {
                   </div>
 
                   <Link
-                    to="/contact"
+                    to={bookingLink}
                     className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
                   >
                     Book Now
                   </Link>
                   
                   <Link
-                    to="/contact"
+                    to={bookingLink}
                     className="block w-full bg-gray-200 text-gray-800 text-center py-3 rounded-lg hover:bg-gray-300 transition-colors font-semibold"
                   >
                     Get Quote
                   </Link>
 
-                  <Link
+                  {!guide && <Link
                     to={`/packages/${pkg.slug}/details`}
                     className="block w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white text-center py-3 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-colors font-semibold"
                   >
                     View Full Details
-                  </Link>
+                  </Link>}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {guide && <HolidayGuideSections pkg={pkg} guide={guide} />}
 
       <ImageLightbox
         images={pkg.images}

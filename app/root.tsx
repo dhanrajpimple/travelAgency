@@ -127,7 +127,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       foundingDate: "2016",
       telephone: CONFIG.PHONE_PRIMARY,
       email: CONFIG.EMAIL,
-      areaServed: ["India", "China", "United Arab Emirates", "Thailand", "Europe", "Singapore", "Bali"],
+      areaServed: ["Indore", "Bhopal", "Madhya Pradesh", "Delhi", "Mumbai", "India", "China", "Vietnam", "Malaysia", "United Arab Emirates", "Thailand", "Europe", "Singapore", "Bali"],
       sameAs: [
         "https://www.instagram.com/flexiglobalholidays?igsh=dXUxZmh1MmphMjh0",
         "https://www.facebook.com/people/Flexi-Global-Holidays/61576773903048/",

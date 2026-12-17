@@ -392,6 +392,50 @@ The next Hannover Messe after 2027 is scheduled for 24–27 April 2028.`,
         seoKeywords: "Hannover Messe 2027 guide for Indians, Hannover Messe dates 2027, Hannover Messe visa India, Hannover Messe hotels, automation trade fair Germany 2027, Hannover Messe tour from India"
     },
     {
+        slug: "chinaplas-2027-guide-indian-plastics-industry",
+        title: "CHINAPLAS 2027 Guide for Indian Plastics Companies: Dates, Visa, Hotels and Travel Plan",
+        excerpt: "CHINAPLAS returns to Shenzhen on 13–16 April 2027. A guide for Indian plastics, rubber, packaging and recycling companies covering theme zones, registration, China visa and hotels.",
+        content: `CHINAPLAS 2027 runs from 13 to 16 April (Tuesday to Friday) at the Shenzhen World Exhibition & Convention Center in Bao'an. It is the 39th International Exhibition on Plastics and Rubber Industries. The organiser expects more than 4,700 exhibitors.
+
+Key details:
+• Opening hours: 9:30–17:00 daily
+• Venue: Shenzhen World Exhibition & Convention Center, Bao'an District, Shenzhen, China
+• Admission: trade visitors aged 18 and over
+• Location: Shenzhen in 2027; the 2026 show was in Shanghai
+
+What you can compare at the show:
+• Injection moulding and smart manufacturing solutions
+• Extrusion, blow moulding and thermoforming machinery
+• Film technology and flexible packaging machinery
+• Rubber machinery and recycling technology
+• Raw materials, additives, masterbatch, composites, bioplastics and recycled plastics
+
+Visitor registration:
+Pre-register on the official CHINAPLAS website. The online pre-registration offer closes on 8 April 2027 at 17:00 China time. Use the same name and passport details as your travel booking.
+
+China visa for Indian visitors:
+Indian passport holders need a Chinese visa. For a trade visit, apply for an M (business) visa with an invitation from the organiser or a Chinese supplier. The embassy decides every application.
+
+Shenzhen hotels and transport:
+• Stay in Bao'an for a shorter journey to the venue
+• Shenzhen World Station on Metro Lines 12 and 20 serves the venue
+• Shenzhen Bao'an International Airport is about 20 minutes away by taxi
+
+Combine CHINAPLAS with the Canton Fair:
+The spring Canton Fair opens in Guangzhou on 15 April, one day before CHINAPLAS closes. Check your product phase, then plan the move from Shenzhen to Guangzhou after your last supplier meeting.
+
+Flexi Global Holidays plans CHINAPLAS travel for individual buyers and groups, including flights, Shenzhen hotels, transfers, visa document support, interpreters and factory visits. Send us your departure city and group size for a quote.`,
+        date: "December 17, 2026",
+        image: "/exhibitions/shenzhen.jpg",
+        author: "Flexi Global Holidays Team",
+        category: "Trade Fair Travel",
+        aiInsight: "Split your team by hall: machinery is planned for Halls 1–13 and raw materials for Halls 13–20.",
+        relatedRoute: "/trade-fair-tours/chinaplas-2027-shenzhen-tour-from-india",
+        relatedLabel: "CHINAPLAS 2027 Tour Package",
+        tags: ["CHINAPLAS", "Plastics", "Rubber", "Shenzhen", "China", "Trade Fair", "2027"],
+        seoKeywords: "CHINAPLAS 2027 guide India, CHINAPLAS 2027 dates, CHINAPLAS Shenzhen 2027, plastic exhibition China 2027, CHINAPLAS visa for Indians, CHINAPLAS hotels Shenzhen, CHINAPLAS tour from India, plastics machinery exhibition China, CHINAPLAS visitor registration, CHINAPLAS Canton Fair tour"
+    },
+    {
         slug: "canton-fair-2027-phase-guide-indian-buyers",
         title: "Canton Fair 2027 Phase Guide: Which Phase for Which Product — A Complete Guide for Indian Buyers",
         excerpt: "Understand Canton Fair 2027 phases, product categories, China visa requirements, Guangzhou hotels and sourcing tips for Indian importers and buyers attending the 141st session.",
@@ -644,13 +688,16 @@ The ACHEMA + GIFA combo is particularly popular: attend ACHEMA in Frankfurt (14�
     },
     {
         slug: "2027-trade-fair-calendar-indian-business",
-        title: "2027 Trade Fair Calendar for Indian Business Travellers: 5 Must-Attend Exhibitions",
-        excerpt: "A complete calendar of 2027's most important trade fairs for Indian businesses: Hannover Messe, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt. Dates, sectors, visa and travel planning.",
-        content: `2027 brings five major international trade fairs that Indian manufacturers, importers, engineers and pharma companies should consider. Here is a month-by-month calendar with practical planning advice.
+        title: "2027 Trade Fair Calendar for Indian Business Travellers: 6 Must-Attend Exhibitions",
+        excerpt: "A complete calendar of 2027's most important trade fairs for Indian businesses: Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt. Dates, sectors, visa and travel planning.",
+        content: `2027 brings six major international trade fairs that Indian manufacturers, importers, engineers and pharma companies should consider. Here is a month-by-month calendar with practical planning advice.
 
 APRIL 2027:
 Hannover Messe — 5–8 April, Hannover, Germany
 Industrial automation, robotics, energy, hydrogen, digital manufacturing. Partner country: Spain. Around 3,000 exhibitors, 130,000 visitors. Best for: manufacturers, automation buyers, EPC contractors.
+
+CHINAPLAS — 13–16 April, Shenzhen, China
+Plastics and rubber machinery, raw materials, packaging and recycling. 39th edition. Best for: plastics processors, packaging converters, recyclers, raw material buyers.
 
 Canton Fair (141st Session) — 15 April to 5 May, Guangzhou, China
 Three phases covering electronics, consumer goods, textiles and more. World's largest sourcing fair. Best for: importers, traders, e-commerce sellers, component sourcing.
@@ -668,13 +715,14 @@ Pharma ingredients, manufacturing, packaging, life sciences. 37th edition. Best 
 
 Visa planning:
 • Germany (4 fairs): Schengen visa — apply 4–6 weeks ahead
-• China (Canton Fair): Chinese business (M) visa — apply after Canton Fair buyer registration
+• China (CHINAPLAS and Canton Fair): Chinese business (M) visa — apply after completing your fair registration
 
 Money-saving combos:
 • ACHEMA + GIFA: Same Schengen visa, consecutive weeks, one flight
+• CHINAPLAS + Canton Fair: Shenzhen and Guangzhou in one April trip
 • Hannover Messe + Canton Fair: Different countries, overlapping dates — choose one
 
-Flexi Global Holidays is your single-window for all five fairs. We handle flights, hotels, visa, transfers and registration guidance from any Indian city. Request a free quote.`,
+Flexi Global Holidays is your single-window for all six fairs. We handle flights, hotels, visa, transfers and registration guidance from any Indian city. Request a free quote.`,
         date: "November 24, 2026",
         image: "/exhibitions/hannover.webp",
         author: "Flexi Global Holidays Team",
@@ -683,6 +731,6 @@ Flexi Global Holidays is your single-window for all five fairs. We handle flight
         relatedRoute: "/trade-fair-tours-2027",
         relatedLabel: "2027 Trade Fair Tours Hub",
         tags: ["Trade Fair Calendar", "2027", "Germany", "China", "Business Travel", "India"],
-        seoKeywords: "2027 trade fair calendar India, trade fair travel from India 2027, Hannover Messe Canton Fair ACHEMA GIFA CPHI, international exhibition India, business trip Germany China 2027"
+        seoKeywords: "2027 trade fair calendar India, trade fair travel from India 2027, Hannover Messe CHINAPLAS Canton Fair ACHEMA GIFA CPHI, international exhibition India, business trip Germany China 2027"
     }
 ];
