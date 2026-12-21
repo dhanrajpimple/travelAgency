@@ -110,22 +110,22 @@ export function buildMainPageSchema(page: MainSeoPage) {
 
   const schemas: Record<string, unknown>[] = [faqSchema, tripSchema];
 
-  if (page.slug === "/cphi-2026" || page.slug === "/cphi-milan-tour-packages") {
+  if (page.slug === "/cphi-2027" || page.slug === "/cphi-milan-tour-packages") {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Event",
-      name: "CPHI Milan 2026",
-      startDate: "2026-10-06",
-      endDate: "2026-10-08",
+      name: "CPHI Frankfurt 2027",
+      startDate: "2027-11-09",
+      endDate: "2027-11-11",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       location: {
         "@type": "Place",
-        name: "Fiera Milano",
+        name: "Messe Frankfurt",
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Milan",
-          addressCountry: "IT",
+          addressLocality: "Frankfurt",
+          addressCountry: "DE",
         },
       },
       organizer: {
@@ -134,7 +134,7 @@ export function buildMainPageSchema(page: MainSeoPage) {
         url: "https://www.cphi.com/europe/en/home.html/",
       },
       description:
-        "CPHI Milan 2026 is scheduled for 6-8 October 2026 at Fiera Milano, Italy.",
+        "CPHI Frankfurt 2027 is scheduled for 9-11 November 2027 at Messe Frankfurt, Germany.",
       url: `${CONFIG.SITE_URL}${page.slug}`,
     });
   }
@@ -190,7 +190,7 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
                 Get Custom Quote
               </Link>
               <a
-                href={`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I need details for CPHI Milan 2026.`)}`}
+                href={`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I need details for CPHI 2027.`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full px-8 py-4 text-lg font-bold bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-[#1A2B4A] transition-all"
@@ -219,9 +219,9 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
                   tag: "Most Popular"
                 },
                 {
-                  title: "Budget & Planning 2026",
-                  desc: "Early-bird roadmap for CPHI 2026 with realistic budget bands and long-term accommodation strategy.",
-                  link: "/cphi-2026",
+                  title: "Budget & Planning 2027",
+                  desc: "Early-bird roadmap for CPHI 2027 with realistic budget bands and long-term accommodation strategy.",
+                  link: "/cphi-2027",
                   image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
                   tag: "Best Value"
                 },
@@ -321,7 +321,7 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
           <div className="max-w-5xl mx-auto px-4">
             <div className="bg-gradient-to-r from-[#1A2B4A] to-[#243B61] rounded-[40px] p-12 text-center text-white shadow-2xl relative overflow-hidden">
               <div className="relative z-10">
-                <h2 className="text-3xl text-white sm:text-4xl font-bold mb-6">Ready to secure your CPHI Milan 2026 travel?</h2>
+                <h2 className="text-3xl text-white sm:text-4xl font-bold mb-6">Ready to secure your CPHI 2027 travel?</h2>
                 <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
                   Share your team size and preferred dates. We reply with a focused cost range within 24 business hours.
                 </p>
@@ -422,7 +422,7 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
             {page.visitorIndustries.length > 0 && (
               <section className="mt-12">
                 <h2 className="text-3xl font-bold text-gray-900">Visitor Industries</h2>
-                <p className="mt-4 text-gray-700">At CPHI Milan, visitors typically come from a variety of industries and roles such as:</p>
+                <p className="mt-4 text-gray-700">At CPHI Frankfurt, visitors typically come from a variety of industries and roles such as:</p>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   {page.visitorIndustries.map((industry) => (
                     <div key={industry} className="flex items-center gap-3 rounded-2xl bg-gray-50 p-4 border border-gray-100">
@@ -570,7 +570,7 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
           <aside className="space-y-6">
             <div className="rounded-[28px] bg-white p-6 shadow-sm ring-1 ring-black/5">
               <h2 className="text-2xl font-bold text-gray-900">Quick enquiry</h2>
-              <p className="mt-3 text-sm leading-7 text-gray-600">Get a focused quotation for your pharma exhibition travel in Milan.</p>
+              <p className="mt-3 text-sm leading-7 text-gray-600">Get a focused quotation for your pharma exhibition travel in Frankfurt.</p>
               <div className="mt-5 space-y-3 text-sm text-gray-700">
                 <p><strong>Phone:</strong> {CONFIG.PHONE_PRIMARY}</p>
                 <p><strong>Email:</strong> {CONFIG.EMAIL}</p>

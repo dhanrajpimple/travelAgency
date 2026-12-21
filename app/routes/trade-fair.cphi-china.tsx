@@ -12,7 +12,7 @@ const faqItems = [
   {
     question: "What support do you provide for CPHI China travel from India?",
     answer:
-      "We help with flights, hotel options near SNIEC, visa guidance, travel planning, business-friendly itineraries, and coordination support for individual delegates or company teams.",
+      "We help with flights, hotel options near NECC, visa guidance, travel planning, business-friendly itineraries, and coordination support for individual delegates or company teams.",
   },
   {
     question: "Who should use a CPHI China travel package?",
@@ -20,7 +20,7 @@ const faqItems = [
       "Our CPHI China packages are suitable for pharma manufacturers, API suppliers, biotech companies, packaging vendors, machinery exhibitors, sourcing teams, and first-time business travelers to China.",
   },
   {
-    question: "Why is staying near SNIEC important during CPHI China?",
+    question: "Why is staying near NECC important during CPHI China?",
     answer:
       "A nearby hotel reduces commute time, helps your team reach the venue early, and makes it easier to manage multiple supplier meetings across busy exhibition days.",
   },
@@ -33,7 +33,7 @@ const faqItems = [
 
 const packageInclusions = [
   "Return flight planning from major Indian departure cities",
-  "Hotel shortlisting near Shanghai New International Expo Center",
+  "Hotel shortlisting near the National Exhibition and Convention Center (NECC)",
   "Visa documentation guidance and travel checklist support",
   "Airport transfer and local movement planning",
   "Business-focused arrival and departure scheduling",
@@ -49,11 +49,11 @@ const attendeeProfiles = [
 
 export function meta() {
   return generateSEOTags({
-    title: "CPHI China 2026 Travel Package from India | Flights, Hotels, Visa Support",
+    title: "CPHI China 2027 Travel Package from India | Flights, Hotels, Visa Support",
     description:
-      "Book a CPHI China 2026 travel package from India with Flexi Global Holidays. Get business travel support for flights, hotels near SNIEC Shanghai, visa guidance, transfers, and custom pharma trade fair itineraries.",
+      "Book a CPHI China 2027 travel package from India with Flexi Global Holidays. Get business travel support for flights, hotels near NECC Shanghai, visa guidance, transfers, and custom pharma trade fair itineraries.",
     keywords:
-      "cphi china, cphi china 2026, cphi china travel package, cphi china travel from India, cphi shanghai hotel booking, pharma trade fair travel, pmec china travel, trade fair travel agency India, business travel china",
+      "cphi china, cphi china 2027, cphi china travel package, cphi china travel from India, cphi shanghai hotel booking, pharma trade fair travel, pmec china travel, trade fair travel agency India, business travel china",
     url: "/trade-fair/cphi-china",
     type: "website",
     image: `${CONFIG.SITE_URL}/logo.png`,
@@ -90,14 +90,14 @@ export default function CphiChinaPage() {
     {
       "@context": "https://schema.org",
       "@type": "Event",
-      name: "CPHI & PMEC China 2026",
-      startDate: "2026-06-16",
-      endDate: "2026-06-18",
+      name: "CPHI & PMEC China 2027",
+      startDate: "2027-06-16",
+      endDate: "2027-06-18",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       location: {
         "@type": "Place",
-        name: "Shanghai New International Expo Center (SNIEC)",
+        name: "National Exhibition and Convention Center (NECC)",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Shanghai",
@@ -106,7 +106,7 @@ export default function CphiChinaPage() {
       },
       image: [`${CONFIG.SITE_URL}/logo.png`],
       description:
-        "CPHI & PMEC China 2026 is a major pharmaceutical and manufacturing trade fair in Shanghai. Flexi Global Holidays supports Indian delegates with travel planning for the event.",
+        "CPHI & PMEC China 2027 is a major pharmaceutical and manufacturing trade fair in Shanghai. Flexi Global Holidays supports Indian delegates with travel planning for the event.",
       organizer: {
         "@type": "Organization",
         name: "CPHI China",
@@ -175,21 +175,21 @@ export default function CphiChinaPage() {
                 Pharma Trade Fair Travel
               </p>
               <h1 className="mb-6 text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
-                CPHI China 2026 Travel Package from India
+                CPHI China 2027 Travel Package from India
               </h1>
               <p className="max-w-3xl text-lg leading-relaxed text-gray-200 md:text-xl">
                 Business-focused travel planning for delegates attending CPHI &
                 PMEC China in Shanghai. We help Indian pharma teams with
-                flights, hotels near SNIEC, visa guidance, and itinerary
+                flights, hotels near NECC, visa guidance, and itinerary
                 coordination built around exhibition days.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3 text-sm text-white">
                 <span className="rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
-                  16-18 June 2026
+                  16–18 June 2027
                 </span>
                 <span className="rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
-                  SNIEC, Shanghai
+                  NECC, Shanghai
                 </span>
                 <span className="rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
                   Flights, Hotels, Visa Guidance
@@ -246,8 +246,8 @@ export default function CphiChinaPage() {
 
             <div className="grid gap-4">
               {[
-                { label: "Event", value: "CPHI & PMEC China 2026" },
-                { label: "Venue", value: "SNIEC, Shanghai" },
+                { label: "Event", value: "CPHI & PMEC China 2027" },
+                { label: "Venue", value: "NECC, Shanghai" },
                 { label: "Support", value: "Flight + Hotel + Visa Guidance" },
               ].map((item) => (
                 <div

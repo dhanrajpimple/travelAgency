@@ -10,9 +10,9 @@ import { CONFIG } from "~/config/constants";
 
 export function meta() {
   return generateSEOTags({
-    title: "CPHI Milan 2026 Tour Packages from India | Flexi Global Holidays",
-    description: "Book premium travel packages for CPHI Milan 2026. Custom business trips with Schengen visa assistance, luxury hotels, Duomo tours, and transfers.",
-    keywords: "CPHI Milan 2026, CPHI India packages, CPHI exhibition travel, pharma tour packages, Milan business travel, Flexi Global Holidays",
+    title: "CPHI 2027 Tour Packages from India | Flexi Global Holidays",
+    description: "Book premium travel packages for CPHI Frankfurt 2027. Custom business trips with Schengen visa assistance, luxury hotels, city tours, and transfers.",
+    keywords: "CPHI 2027, CPHI Frankfurt 2027, CPHI India packages, CPHI exhibition travel, pharma tour packages, Europe business travel, Flexi Global Holidays",
     url: "/cphi-package-tour-from-india",
     type: "website"
   });
@@ -37,7 +37,7 @@ export default function CphiPackageTourFromIndia() {
     "Return Airport – Hotel – Airport transfers (as per group flight)",
     "Fairground transfers as per itinerary",
     "Indian Dinners in the comfort of hotel + 1 Networking night",
-    "Milan City tour with Duomo shopping drop",
+    "Frankfurt City tour with shopping drop",
     "Daily 2 (500 ml) water bottles per person",
     "Schengen Visa support",
     "Overseas Travelers Mediclaim Policy till age 60 years",
@@ -55,50 +55,50 @@ export default function CphiPackageTourFromIndia() {
   const itinerary = [
     {
       day: "DAY 1",
-      date: "05 October - Monday",
-      bullets: ["Arrive in Milan International Airport", "Meet and greet by your tour coordinator", "Private transfer to hotel for check-in", "Evening at leisure / welcome dinner"]
+      date: "08 November - Monday",
+      bullets: ["Arrive in Frankfurt International Airport", "Meet and greet by your tour coordinator", "Private transfer to hotel for check-in", "Evening at leisure / welcome dinner"]
     },
     {
       day: "DAY 2",
-      date: "06 October - Tuesday",
-      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Fiera Milano exhibition center", "Full day attending CPHI Milan 2026 exhibition", "Evening transfer back to hotel & Indian dinner"]
+      date: "09 November - Tuesday",
+      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Messe Frankfurt exhibition center", "Full day attending CPHI Frankfurt 2027 exhibition", "Evening transfer back to hotel & Indian dinner"]
     },
     {
       day: "DAY 3",
-      date: "07 October - Wednesday",
-      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Fiera Milano exhibition center", "Full day attending CPHI Milan 2026 exhibition", "Special 1-night business networking dinner"]
+      date: "10 November - Wednesday",
+      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Messe Frankfurt exhibition center", "Full day attending CPHI Frankfurt 2027 exhibition", "Special 1-night business networking dinner"]
     },
     {
       day: "DAY 4",
-      date: "08 October - Thursday",
-      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Fiera Milano exhibition center", "CPHI Milan 2026 exhibition meetings", "Afternoon Milan City tour with Duomo shopping drop", "Indian dinner at local restaurant"]
+      date: "11 November - Thursday",
+      bullets: ["Daily Buffet breakfast at hotel", "Morning transfer to Messe Frankfurt exhibition center", "CPHI Frankfurt 2027 exhibition meetings", "Afternoon Frankfurt City tour with shopping drop", "Indian dinner at local restaurant"]
     },
     {
       day: "DAY 5",
-      date: "09 October - Friday",
+      date: "12 November - Friday",
       bullets: ["Daily Buffet breakfast at hotel", "Morning check-out from hotel", "Private airport transfer", "Depart back to India"]
     }
   ];
 
   const faqs = [
     {
-      question: "Do you offer CPHI Milan packages from all major Indian cities?",
+      question: "Do you offer CPHI Frankfurt packages from all major Indian cities?",
       answer: "Yes, we coordinate flights, group departures, and travel support from all primary Indian hubs including Mumbai, Delhi, Bengaluru, Chennai, Hyderabad, and Ahmedabad."
     },
     {
-      question: "Can you recommend hotels near Fiera Milano?",
-      answer: "Yes. We curate a selection of hand-picked business-class hotels near metro lines and transport hubs connecting directly to Fiera Milano."
+      question: "Can you recommend hotels near Messe Frankfurt?",
+      answer: "Yes. We curate a selection of hand-picked business-class hotels near metro lines and transport hubs connecting directly to Messe Frankfurt."
     },
     {
       question: "Is the package only for exhibitors?",
       answer: "No, our packages are fully customized for visitors, procurement executives, trade delegates, buyers, and exhibitor teams."
     },
     {
-      question: "Can you add an Italy visa support service?",
+      question: "Can you add a Germany visa support service?",
       answer: "Yes, complete Schengen visa guidance, documentation checklists, VFS appointments, and travel insurance support are included."
     },
     {
-      question: "Do you include airport transfers in Milan?",
+      question: "Do you include airport transfers in Frankfurt?",
       answer: "Yes, private and coordinated airport transfers are fully integrated into our package plans for your convenience."
     },
     {
@@ -106,7 +106,7 @@ export default function CphiPackageTourFromIndia() {
       answer: "Absolutely. We specialize in post-exhibition extensions across Switzerland, France, Germany, and other Schengen countries."
     },
     {
-      question: "How many nights do you recommend in Milan for CPHI?",
+      question: "How many nights do you recommend in Frankfurt for CPHI?",
       answer: "We recommend a minimum of 5 nights: 1 arrival recovery day, 3 full exhibition days, and 1 departure day."
     },
     {
@@ -115,7 +115,7 @@ export default function CphiPackageTourFromIndia() {
     },
     {
       question: "Will prices go up closer to the event?",
-      answer: "Yes. Due to high global demand during CPHI exhibition weeks, flight and hotel prices in Milan escalate significantly closer to October."
+      answer: "Yes. Due to high global demand during CPHI exhibition weeks, flight and hotel prices in Frankfurt escalate significantly closer to November."
     },
     {
       question: "How do we request a customized proposal?",
@@ -147,10 +147,10 @@ export default function CphiPackageTourFromIndia() {
             EXCLUSIVE TOUR PACKAGES FROM INDIA
           </p>
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6">
-            CPHI Milan 2026
+            CPHI Frankfurt 2027
           </h1>
           <p className="mt-4 max-w-3xl mx-auto text-sm sm:text-base md:text-lg text-blue-100 leading-relaxed font-light">
-            Explore <strong className="font-bold text-white">CPHI Milan 2026</strong>, Europe's leading pharmaceutical exhibition in Italy. It brings together global pharma leaders showcasing APIs, excipients, finished formulations, contract manufacturing, and packaging innovations.
+            Explore <strong className="font-bold text-white">CPHI Frankfurt 2027</strong>, Europe's leading pharmaceutical exhibition in Germany. It brings together global pharma leaders showcasing APIs, excipients, finished formulations, contract manufacturing, and packaging innovations.
           </p>
 
           {/* Details floating panel */}
@@ -159,14 +159,14 @@ export default function CphiPackageTourFromIndia() {
               <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37] shrink-0" />
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-black">Event Dates</p>
-                <p className="text-xs sm:text-sm font-bold">6 – 8 October, 2026</p>
+                <p className="text-xs sm:text-sm font-bold">9 – 11 November, 2027</p>
               </div>
             </div>
             <div className="flex items-center gap-4 text-slate-100">
               <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37] shrink-0" />
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-black">Fairground Venue</p>
-                <p className="text-xs sm:text-sm font-bold">Fiera Milano, Milan, Italy</p>
+                <p className="text-xs sm:text-sm font-bold">Messe Frankfurt, Frankfurt, Germany</p>
               </div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function CphiPackageTourFromIndia() {
                 <div className="space-y-6 animate-fadeIn">
                   <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2 mb-6">
                     <span className="h-6 w-1 bg-[#D4AF37] rounded-full" />
-                    CPHI Milan Exhibition Itinerary
+                    CPHI Frankfurt Exhibition Itinerary
                   </h2>
                   
                   <div className="space-y-4">
@@ -300,7 +300,7 @@ export default function CphiPackageTourFromIndia() {
                     Schengen Visa Assistance
                   </h2>
                   <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                    Flexi Global Holidays provides end-to-end guidance and documentation support for obtaining your Schengen Visa to attend CPHI Milan 2026.
+                    Flexi Global Holidays provides end-to-end guidance and documentation support for obtaining your Schengen Visa to attend CPHI Frankfurt 2027.
                   </p>
                   
                   <div className="bg-[#fffaf0] rounded-[24px] p-6 border border-[#D4AF37]/20 space-y-4">
@@ -310,7 +310,7 @@ export default function CphiPackageTourFromIndia() {
                     </h3>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-600 pl-2">
                       <li className="flex items-center gap-2">✓ Valid Indian Passport (6 months validity)</li>
-                      <li className="flex items-center gap-2">✓ CPHI Milan Official Invitation</li>
+                      <li className="flex items-center gap-2">✓ CPHI Frankfurt Official Invitation</li>
                       <li className="flex items-center gap-2">✓ Official Company NOC / Covering Letter</li>
                       <li className="flex items-center gap-2">✓ Personal & Company ITR for last 3 years</li>
                       <li className="flex items-center gap-2">✓ Bank statements (last 6 months)</li>
@@ -335,7 +335,7 @@ export default function CphiPackageTourFromIndia() {
                     Booking & Payment Policy
                   </h2>
                   <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                    Secure delegate spots early to lock in flight routes and preferred accommodations near the Fiera Milano district.
+                    Secure delegate spots early to lock in flight routes and preferred accommodations near the Messe Frankfurt district.
                   </p>
                   
                   <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
@@ -487,9 +487,9 @@ export default function CphiPackageTourFromIndia() {
               </h2>
               <div className="space-y-3">
                 {[
-                  { title: "CPHI Milan 2026 Home", slug: "/cphi-tour-packages" },
-                  { title: "CPHI 2026 Travel Planning", slug: "/cphi-2026" },
-                  { title: "CPHI Milan Tour Packages", slug: "/cphi-milan-tour-packages" }
+                  { title: "CPHI 2027 Home", slug: "/cphi-tour-packages" },
+                  { title: "CPHI 2027 Travel Planning", slug: "/cphi-2027" },
+                  { title: "CPHI Frankfurt 2027 Tour", slug: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india" }
                 ].map((item) => (
                   <Link 
                     key={item.slug} 
@@ -511,11 +511,11 @@ export default function CphiPackageTourFromIndia() {
               </h2>
               <div className="space-y-3">
                 {[
-                  { title: "CPHI Milan Travel Cost Guide", slug: "/guides/cphi-milan-travel-cost-from-india" },
-                  { title: "CPHI Italy Packages Info", slug: "/guides/cphi-exhibition-italy-packages" },
-                  { title: "Best Hotels Near Fiera Milano", slug: "/guides/pharma-expo-milan-hotels" },
-                  { title: "Business Visa for Italy Guide", slug: "/guides/business-visa-for-italy-from-india" },
-                  { title: "CPHI Milan Transfer Guide", slug: "/guides/cphi-milan-airport-transfer-guide" }
+                  { title: "CPHI Frankfurt Travel Cost Guide", slug: "/guides/cphi-milan-travel-cost-from-india" },
+                  { title: "CPHI Germany Packages Info", slug: "/guides/cphi-exhibition-italy-packages" },
+                  { title: "Best Hotels Near Messe Frankfurt", slug: "/guides/pharma-expo-milan-hotels" },
+                  { title: "Business Visa for Germany Guide", slug: "/guides/business-visa-for-italy-from-india" },
+                  { title: "CPHI Frankfurt Transfer Guide", slug: "/guides/cphi-milan-airport-transfer-guide" }
                 ].map((item) => (
                   <Link 
                     key={item.slug} 

@@ -20,9 +20,9 @@ export function meta({}: Route.MetaArgs) {
 export default function TradeFair() {
   const tradeFairs = [
     {
-      title: "CPHI Milan 2026",
-      date: "October 6-8, 2026",
-      location: "Fiera Milano, Milan, Italy",
+      title: "CPHI Frankfurt 2027",
+      date: "November 9-11, 2027",
+      location: "Messe Frankfurt, Frankfurt, Germany",
       description: "The world's leading pharmaceutical and biopharmaceutical trade fair featuring APIs, excipients, finished dosages, machinery, drug-delivery systems, packaging, and contract services. Connect with global pharma industry leaders.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80",
@@ -30,8 +30,8 @@ export default function TradeFair() {
       featured: true
     },
     {
-      title: "HANNOVER MESSE 2026",
-      date: "April 20-24, 2026",
+      title: "HANNOVER MESSE 2027",
+      date: "April 5-8, 2027",
       location: "Hannover Exhibition Grounds, Hanover, Germany",
       description: "The world's leading industrial technology trade fair showcasing Industry 4.0, automation, industrial transformation, AI in industry, engineering innovations, and digital manufacturing solutions.",
       price: "Contact for pricing",
@@ -40,26 +40,26 @@ export default function TradeFair() {
       featured: true
     },
     {
-      title: "CHINAPLAS 2026",
-      date: "April 21-24, 2026",
-      location: "National Exhibition and Convention Center (NECC), Hongqiao, Shanghai, China",
+      title: "CHINAPLAS 2027",
+      date: "April 13-16, 2027",
+      location: "Shenzhen World Exhibition & Convention Center, Shenzhen, China",
       description: "Asia's premier plastics and rubber industries trade fair featuring machinery, raw materials, processing technologies, recycling solutions, packaging innovations, and smart manufacturing for plastics and rubber industries.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
       category: "Plastics & Rubber"
     },
     {
-      title: "CPHI & PMEC China 2026",
-      date: "June 16-18, 2026",
-      location: "Shanghai New International Expo Center (SNIEC), Shanghai, China",
+      title: "CPHI & PMEC China 2027",
+      date: "June 16-18, 2027",
+      location: "National Exhibition and Convention Center (NECC), Shanghai, China",
       description: "China's premier pharmaceutical and biotech trade show bringing together pharma supply-chain stakeholders, APIs, manufacturing equipment, packaging solutions, and pharmaceutical machinery from across the globe.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
       category: "Pharmaceutical"
     },
     {
-      title: "Canton Fair 2026",
-      date: "Phase 1: April 15-19; Phase 2: April 23-27; Phase 3: May 1-5, 2026",
+      title: "Canton Fair 2027",
+      date: "141st Session: April 15 – May 5, 2027 (Three Phases)",
       location: "China Import & Export Fair Complex (Pazhou), Guangzhou, China",
       description: "The world's largest multi-industry trade fair showcasing electronics, machinery, home goods, furniture, textiles, clothing, consumer goods, toys, medical supplies, and more. Connect with global manufacturers and suppliers.",
       price: "Contact for pricing",
@@ -68,31 +68,31 @@ export default function TradeFair() {
       featured: true
     },
     {
-      title: "Gulfood 2026",
-      date: "January 26-30, 2026",
-      location: "Dubai World Trade Centre / Dubai Exhibition Centre / Expo City, Dubai, UAE",
+      title: "Gulfood 2027",
+      date: "March 15-19, 2027",
+      location: "Dubai World Trade Centre & Dubai Exhibition Centre (Expo City), Dubai, UAE",
       description: "The world's largest annual food and beverage sourcing event featuring global food trade, hospitality supplies, F&B innovations, distributors, importers, and networking opportunities for the food industry.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
       category: "Food & Beverage"
     },
     {
-      title: "Interpack 2026",
-      date: "May 2026",
-      location: "Düsseldorf, Germany",
-      description: "The world's leading trade fair for packaging machinery, materials, and packaging solutions. Discover innovations in packaging for food, pharma, consumer goods, and industrial applications.",
+      title: "ACHEMA 2027",
+      date: "June 14-18, 2027",
+      location: "Messe Frankfurt, Frankfurt, Germany",
+      description: "The world forum for chemical engineering, process engineering, biotechnology, and pharmaceutical production. Held every three years in Frankfurt.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80",
-      category: "Packaging"
+      category: "Pharmaceutical"
     },
     {
-      title: "ARABHEALTH 2026",
-      date: "February 9-12, 2026",
-      location: "Dubai, UAE",
-      description: "The Middle East's largest healthcare and medical industry expo featuring medical equipment, healthcare technology, pharmaceuticals, hospital supplies, and healthcare innovations from leading global manufacturers.",
+      title: "GIFA Düsseldorf 2027",
+      date: "June 21-25, 2027",
+      location: "Messe Düsseldorf, Düsseldorf, Germany",
+      description: "The Bright World of Metals: GIFA, METEC, THERMPROCESS, and NEWCAST bringing together global foundry, metallurgy, thermal processing, and casting technology.",
       price: "Contact for pricing",
       image: "https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGVhbHRofGVufDB8fDB8fHww",
-      category: "Healthcare"
+      category: "Industrial"
     }
   ];
 
@@ -128,7 +128,7 @@ export default function TradeFair() {
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
               Global Trade Fairs
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#FFD700] mt-2">
-                2025-2027
+                2027
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed">
@@ -210,27 +210,27 @@ export default function TradeFair() {
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">CPHI Milan travel pages built for Indian pharma teams</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">CPHI 2027 travel pages built for Indian pharma teams</h2>
             <p className="mt-4 text-lg leading-8 text-gray-600">
-              If your focus is CPHI Milan 2026, use our dedicated pages for packages, dates, visa guidance, Milan travel packages, business travel planning, and pharma conference travel support.
+              If your focus is CPHI 2027, use our dedicated pages for Frankfurt &amp; Europe packages, dates, visa guidance, hotel zones, business travel planning, and pharma conference travel support.
             </p>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               {
                 title: "CPHI Tour Packages",
-                copy: "Package-first planning with flights, hotels, Italy visa support, transfers, and CTA-led enquiry flow.",
+                copy: "Package-first planning with flights, hotels, Schengen visa support, transfers, and CTA-led enquiry flow.",
                 href: "/cphi-tour-packages",
               },
               {
-                title: "CPHI 2026",
-                copy: "Confirmed date-driven planning around the 6-8 October 2026 Milan event window and business travel budgeting.",
-                href: "/cphi-2026",
+                title: "CPHI Frankfurt 2027",
+                copy: "Confirmed date-driven planning around the 9-11 November 2027 Frankfurt event window and business travel budgeting.",
+                href: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india",
               },
               {
-                title: "CPHI Milan",
-                copy: "Milan-specific hotel zones, airport routing, venue access, and pharma exhibition travel guidance.",
-                href: "/cphi-milan-tour-packages",
+                title: "CPHI Travel Planning",
+                copy: "Dedicated hotel zones, airport routing, venue access, and pharma exhibition travel guidance for 2027.",
+                href: "/cphi-2027",
               },
             ].map((item) => (
               <Link key={item.href} to={item.href} className="rounded-3xl border border-gray-100 bg-gray-50 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">

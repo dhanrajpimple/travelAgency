@@ -9,7 +9,7 @@ export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: `${page.keyword}, pharma exhibition, Milan travel packages, Italy visa, business travel, pharma conference travel`,
+    keywords: `${page.keyword}, pharma exhibition, Frankfurt travel packages, Germany visa, business travel, pharma conference travel`,
     url: page.slug,
     type: "website",
   });

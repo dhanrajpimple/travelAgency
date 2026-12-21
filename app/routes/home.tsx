@@ -166,9 +166,9 @@ export default function Home() {
   ];
 
   const tradeFairs = [
-    { title: "Canton Fair 2025", description: "The 138th Canton Fair is going to be held from 14 - 19 Oct 2025 at China Import & Export Fair Pazhou Complex,Guangzhou..." },
-    { title: "ProPak China 2019", description: "ProPak China 2019, will take place in a new venue, National Exhibition and Convention Center, from 19 to 21 June, 2019...." },
-    { title: "Wire and cable 2019", description: "Wire and Cable taking place in Guangzhou is the largest technical fair dealing with wiring and cabling in South China and...." },
+    { title: "Hannover Messe 2027", description: "5–8 April 2027 at Hannover Exhibition Grounds, Germany. World's leading industrial automation & energy fair." },
+    { title: "Canton Fair 2027", description: "141st Session (15 April – 5 May 2027) at Pazhou Complex, Guangzhou, China. Global product sourcing in three phases." },
+    { title: "ACHEMA & GIFA 2027", description: "14–25 June 2027 in Frankfurt & Düsseldorf, Germany. Chemical, process engineering, and foundry technology fairs." },
   ];
 
   // Upcoming Trade Fair Images

@@ -2,10 +2,17 @@ import type { Route } from "./+types/blog.$slug";
 import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
-import { useParams, Link } from "react-router";
+import { useParams, Link, redirect } from "react-router";
 import { generateSEOTags } from "~/config/seo";
 import { blogPosts } from "~/data/blogData";
 import { CONFIG } from "~/config/constants";
+import { blogRedirects } from "~/data/yearRedirects";
+
+export function loader({ params }: Route.LoaderArgs) {
+  const target = blogRedirects[params.slug];
+  if (target) throw redirect(`/blog/${target}`, 301);
+  return null;
+}
 
 export function meta({ params }: Route.MetaArgs) {
   const slug = params.slug || '';

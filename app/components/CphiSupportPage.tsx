@@ -75,7 +75,7 @@ export default function CphiSupportPage({ page }: { page: SupportSeoPage }) {
             <article className="space-y-10">
               <section className="space-y-5 text-base leading-8 text-gray-700">
                 <p><strong>{page.primaryQuestion}</strong> In most cases, the right answer begins with the trip objective. Some delegates only need a clean visitor package. Others need exhibitor support, multiple meetings, or an onward Europe extension. That is why the right travel answer is rarely just a price tag. It is a planning framework.</p>
-                <p>{page.whyItMatters} Indian business travellers attending a pharma exhibition in Italy usually care about four things at once: hotel practicality, flight timing, Italy visa confidence, and a predictable daily rhythm once they arrive. A weak plan in any one of those areas can affect the value of the entire trip.</p>
+                <p>{page.whyItMatters} Indian business travellers attending a pharma exhibition in Germany usually care about four things at once: hotel practicality, flight timing, Germany visa confidence, and a predictable daily rhythm once they arrive. A weak plan in any one of those areas can affect the value of the entire trip.</p>
                 <p>When teams search for terms like <em>{page.keyword}</em>, they are often trying to reduce uncertainty fast. They want to understand what is normal, what is risky, and how to avoid common booking mistakes. The safest approach is to treat the travel plan as part of the event strategy. That means building around confirmed dates, meeting priorities, and realistic commute patterns instead of chasing the cheapest visible option in isolation.</p>
               </section>
 
@@ -118,7 +118,7 @@ export default function CphiSupportPage({ page }: { page: SupportSeoPage }) {
                   ))}
                 </div>
                 <div className="mt-6 space-y-5 text-base leading-8 text-gray-700">
-                  <p>Use the checklist above before you request a quote or approve the trip. It keeps the conversation grounded in the real moving parts of CPHI travel: flights, hotel proximity, visa readiness, local logistics, and overall business purpose. This is especially useful for first-time travellers who may not yet know how quickly event-week hotel dynamics can change in Milan.</p>
+                  <p>Use the checklist above before you request a quote or approve the trip. It keeps the conversation grounded in the real moving parts of CPHI travel: flights, hotel proximity, visa readiness, local logistics, and overall business purpose. This is especially useful for first-time travellers who may not yet know how quickly event-week hotel dynamics can change in Frankfurt.</p>
                   <p>A checklist also improves communication between travellers and finance teams. When the travel desk receives clear information on city of departure, room preference, and whether the trip includes only the pharma exhibition or also post-event meetings, the package can be shaped more accurately. That reduces revisions and helps everyone move with more confidence.</p>
                   <p>If your company is still deciding who will attend, it is still worth opening the planning discussion. Early structure does not force immediate payment. It simply gives your team a more stable decision frame before the market becomes less forgiving.</p>
                 </div>

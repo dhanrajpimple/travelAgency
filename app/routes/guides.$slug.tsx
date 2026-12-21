@@ -1,10 +1,17 @@
 import type { Route } from "./+types/guides.$slug";
-import { Link, useParams } from "react-router";
+import { Link, useParams, redirect } from "react-router";
 import CphiSupportPage, { buildSupportPageSchema } from "~/components/CphiSupportPage";
 import Footer from "~/components/Footer";
 import Navigation from "~/componets/Navbar";
 import { generateSEOTags } from "~/config/seo";
 import { getSupportSeoPageBySlug } from "~/data/cphiSeo";
+import { guideRedirects } from "~/data/yearRedirects";
+
+export function loader({ params }: Route.LoaderArgs) {
+  const target = guideRedirects[params.slug];
+  if (target) throw redirect(`/guides/${target}`, 301);
+  return null;
+}
 
 export function meta({ params }: Route.MetaArgs) {
   const page = getSupportSeoPageBySlug(params.slug || "");
@@ -21,7 +28,7 @@ export function meta({ params }: Route.MetaArgs) {
   return generateSEOTags({
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: `${page.keyword}, pharma exhibition, Milan travel packages, Italy visa, business travel`,
+    keywords: `${page.keyword}, pharma exhibition, Frankfurt travel packages, Germany visa, business travel`,
     url: `/guides/${page.slug}`,
     type: "article",
   });

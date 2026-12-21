@@ -64,20 +64,20 @@ export default function Blog() {
             </div>
           </div>
 
-          {/* CPHI Milan cluster */}
+          {/* CPHI Frankfurt cluster */}
           <div className="mb-16 rounded-3xl bg-[#1A2B4A] p-8 text-white shadow-xl">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Featured SEO cluster</p>
-                <h2 className="mt-3 text-3xl font-bold">CPHI Milan travel guides for Indian business travellers</h2>
+                <h2 className="mt-3 text-3xl font-bold">CPHI 2027 travel guides for Indian business travellers</h2>
                 <p className="mt-4 text-sm leading-7 text-blue-100">
-                  Explore our dedicated CPHI tour packages, CPHI 2026, CPHI Milan, Italy visa, hotel, and business travel content built for pharma exhibition planning.
+                  Explore our dedicated CPHI tour packages, CPHI 2027, Schengen visa, hotel, and business travel content built for pharma exhibition planning.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link to="/cphi-tour-packages" className="rounded-full bg-[#D4AF37] px-5 py-3 font-semibold text-[#1A2B4A]">CPHI Tour Packages</Link>
-                <Link to="/cphi-2026" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CPHI 2026</Link>
-                <Link to="/cphi-milan-tour-packages" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CPHI Milan</Link>
+                <Link to="/cphi-2027" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CPHI 2027</Link>
+                <Link to="/trade-fair-tours/cphi-frankfurt-2027-tour-from-india" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CPHI Frankfurt 2027</Link>
               </div>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
