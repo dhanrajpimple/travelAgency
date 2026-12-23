@@ -90,7 +90,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       sameAs: [
         "https://www.instagram.com/flexiglobalholidays?igsh=dXUxZmh1MmphMjh0",
         "https://www.facebook.com/people/Flexi-Global-Holidays/61576773903048/",
-        "https://www.linkedin.com/company/31339407/admin/page-posts/published",
+        "https://www.linkedin.com/company/31339407/",
       ],
       contactPoint: [
         {
@@ -123,7 +123,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       url: homeUrl,
       logo: `${siteUrl}/logo.png`,
       image: `${siteUrl}/logo.png`,
-      priceRange: "$$",
       foundingDate: "2016",
       telephone: CONFIG.PHONE_PRIMARY,
       email: CONFIG.EMAIL,
@@ -131,11 +130,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       sameAs: [
         "https://www.instagram.com/flexiglobalholidays?igsh=dXUxZmh1MmphMjh0",
         "https://www.facebook.com/people/Flexi-Global-Holidays/61576773903048/",
-        "https://www.linkedin.com/company/31339407/admin/page-posts/published",
+        "https://www.linkedin.com/company/31339407/",
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ho- 9 floor,919 Shekhar Central , Palasia",
+        streetAddress: "919, 9th Floor, Shekhar Central, Palasia",
         addressLocality: "Indore",
         addressRegion: "Madhya Pradesh",
         postalCode: "452001",
@@ -173,7 +172,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -204,7 +203,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
-                  gtag('config', '${gaMeasurementId}', { page_path: '${path}' });
+                  gtag('config', '${gaMeasurementId}');
                 `,
               }}
             />
@@ -220,7 +219,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           />
         ))}
       </head>
-      <body>
+      <body onClickCapture={event => {
+        const link = event.target instanceof Element && event.target.closest("a");
+        if (!link) return;
+        const method = link.protocol === "tel:" ? "phone"
+          : link.protocol === "mailto:" ? "email"
+          : link.hostname === "wa.me" || link.hostname === "api.whatsapp.com" ? "whatsapp" : null;
+        if (method) {
+          const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+          analytics.gtag?.("event", "contact_click", { method });
+        }
+      }}>
         {children}
         {!hasExhibitionForm && <TripEnquiryPopup pathname={location.pathname} />}
         <ScrollRestoration />

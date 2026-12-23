@@ -1,3 +1,5 @@
+import { mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
+import { chinaplasMainSeoPages, chinaplasSupportSeoPages } from "~/data/chinaplasSeo";
 import { cityPages } from "~/data/holidayGuides";
 import type { Route } from "./+types/sitemap";
 import Navigation from "~/componets/Navbar";
@@ -6,7 +8,7 @@ import WhatsAppButton from "~/components/WhatsAppButton";
 import { Link } from "react-router";
 import { generateSEOTags } from "~/config/seo";
 import { packages } from "~/data/packages";
-import { pages } from "~/data/tradeFair2027";
+import { gulfood, pages } from "~/data/tradeFair2027";
 import { blogPosts } from "~/data/blogData";
 
 export function meta({}: Route.MetaArgs) {
@@ -51,7 +53,19 @@ export default function Sitemap() {
                   </li>
                 ))}
               </ul>
-              <h3 className="text-lg font-semibold mt-6 mb-3 text-gray-700">Departure City Landing Pages</h3>
+              <h3 className="text-lg font-semibold mt-6 mb-3 text-gray-700">CPHI and CHINAPLAS travel guides</h3>
+              <ul className="grid gap-3 sm:grid-cols-2 text-blue-700">
+                <li><Link to="/cphi-package-tour-from-india">CPHI package tour from India</Link></li>
+                <li><Link to={gulfood.path}>Gulfood Dubai 2027</Link></li>
+                <li><Link to="/trade-fair/cphi-china">CPHI and PMEC China in Shanghai</Link></li>
+                {[...mainSeoPages, ...chinaplasMainSeoPages].map(page =>
+                  <li key={page.slug}><Link to={page.slug}>{page.title}</Link></li>
+                )}
+                {[...supportSeoPages, ...chinaplasSupportSeoPages].map(page =>
+                  <li key={page.slug}><Link to={`/guides/${page.slug}`}>{page.title}</Link></li>
+                )}
+              </ul>
+              <h3 className="text-lg font-semibold mt-6 mb-3 text-gray-700">Tours by departure city</h3>
               <ul className="space-y-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                 {pages.filter(p => p.kind === "city").map(p => (
                   <li key={p.path}>

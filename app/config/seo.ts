@@ -20,7 +20,7 @@ export function generateSEOTags(data: SEOData) {
   const defaultImage = `${siteUrl}/logo.png`;
   const path = data.url ? (data.url.startsWith("/") ? data.url : `/${data.url}`) : "/";
   const fullUrl = path === "/" ? `${siteUrl}/` : `${siteUrl}${path.replace(/\/+$/, "")}`;
-  const imageUrl = data.image || defaultImage;
+  const imageUrl = data.image ? new URL(data.image, siteUrl).href : defaultImage;
 
   return [
     // Basic Meta Tags
@@ -54,11 +54,6 @@ export function generateSEOTags(data: SEOData) {
     { name: "twitter:site", content: "@flexiglobalholidays" },
     { name: "twitter:creator", content: "@flexiglobalholidays" },
     
-    // Additional Meta Tags
-    { name: "geo.region", content: "IN-MP" },
-    { name: "geo.placename", content: "Indore" },
-    { name: "geo.position", content: "22.7196;75.8577" },
-    { name: "ICBM", content: "22.7196, 75.8577" },
     
     // Article specific (if type is article)
     ...(data.type === "article" && data.publishedTime ? [

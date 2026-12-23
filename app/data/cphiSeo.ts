@@ -282,13 +282,13 @@ export const mainSeoPages: MainSeoPage[] = [
     ],
     pricingItems: [
       {
-        label: "Planning Range for Solo Delegate",
-        value: "INR 1.50 lakh to 2.10 lakh",
-        description: "Typical range including flights and hotel, depending on city of departure, booking lead time, and room class.",
+        label: "Solo delegate",
+        value: "Flight and hotel package",
+        description: "Choose your departure city, travel dates and room type for a personalised itinerary.",
       },
       {
-        label: "Manager or Director Comfort Range",
-        value: "INR 1.95 lakh to 2.65 lakh",
+        label: "Executive stay",
+        value: "Flexible flights and a venue-area hotel",
         description: "Usually chosen when flexibility, stronger hotel quality, and reduced commute time matter more than chasing the lowest fare.",
       },
       {
@@ -501,13 +501,13 @@ export const supportSeoPages: SupportSeoPage[] = [
     targetPage: "/cphi-milan-tour-packages",
     category: "Cost Planning",
     primaryQuestion: "How much should an Indian delegate budget for CPHI Frankfurt travel?",
-    quickAnswer: "A realistic range for CPHI Frankfurt travel from India usually starts around INR 1.50 lakh and climbs based on hotel zone, booking window, and flexibility needs.",
+    quickAnswer: "Ask for flights and accommodation together, then compare the commute from each hotel and the ticket change conditions.",
     whyItMatters: "Budget clarity helps companies approve travel earlier and avoid last-minute hotel inflation around Messe Frankfurt.",
     checklist: ["Compare practical flight timings, not only lowest fares.", "Budget city tax, visa fees, and local transport.", "Choose hotel zones based on commute quality.", "Plan a buffer day if meetings start early."],
-    costRange: "INR 1.50 lakh to 2.60 lakh depending on package style",
+    costRange: "Send your dates, room preferences and departure city for an itemised quote.",
     internalLinks: ["/cphi-milan-tour-packages", "/cphi-tour-packages"],
     faq: [
-      { question: "Does this estimate include hotel and flights?", answer: "Yes, the range assumes a combined travel package approach with hotel and airfare as the major cost drivers." },
+      { question: "Does this estimate include hotel and flights?", answer: "You can request a combined quote or book flights separately. Check the inclusions on your itinerary." },
       { question: "Why do prices rise closer to the event?", answer: "Venue-near hotel demand increases quickly once exhibitor and visitor plans are finalized." },
       { question: "Can group travel reduce cost?", answer: "Yes. Group coordination can improve room rates, transfer efficiency, and invoice management." },
       { question: "Is Frankfurt more expensive than other Europe trade fair cities?", answer: "It can be during large event weeks, especially for practical business hotels." },

@@ -9,12 +9,12 @@ export const CONFIG = {
   
   // Office Addresses
   CORPORATE_OFFICE: {
-    address: "Ho- 9 floor,919 Shekhar Central , Palasia, Indore",
+    address: "919, 9th Floor, Shekhar Central, Palasia, Indore",
     phone: "+91 9599476155",
     email: "info@flexiglobalholiday.in"
   },
   BRANCH_OFFICE: {
-    address: "Bo- A,704,Sai Shraddha CHS Phase 1,Daisar East Mumbai"
+    address: "A-704, Sai Shraddha CHS Phase 1, Dahisar East, Mumbai"
   },
   THAILAND_OFFICE: {
     address: "บ้าน, มบ.วรรณทิพย์ 1, เลขที่ 67/33 Noen Plubwan Rd, Bang Lamung District, Chon Buri 20150, Thailand"

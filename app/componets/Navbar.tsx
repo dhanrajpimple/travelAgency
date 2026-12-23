@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, ChevronDown, ChevronRight, MapPin, Globe } from 'lucide-react'
 import { Link } from 'react-router'
-import { exhibitions, eventPath } from '../data/tradeFair2027'
+import { calendar } from '../data/tradeFair2027'
 import { domesticDestinations, internationalDestinations, nameToSlug } from '../data/packages'
 import logo from '../assets/Navlog.png'
 
@@ -27,9 +27,9 @@ function ExhibitionMenu({ mobile = false, open, onToggle, onClose, onSelect }: {
         2027 Exhibitions <ChevronDown size={18} aria-hidden="true" className={open ? 'rotate-180' : ''}/>
       </button>
       <ul id={menuId} hidden={!open} className={mobile ? 'px-3 pb-3' : 'absolute left-0 top-full mt-2 w-64 rounded-xl border border-gray-100 bg-white p-3 shadow-2xl'}>
-        {exhibitions.map(event => (
+        {calendar.map(event => (
           <li key={event.slug}>
-            <Link to={eventPath(event)} onClick={onSelect}
+            <Link to={event.path} onClick={onSelect}
               className={mobile ? 'block rounded-lg px-3 py-3 text-gray-100 hover:bg-white/10' : 'block rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-[#1A2B4A]'}>
               {event.name}
             </Link>

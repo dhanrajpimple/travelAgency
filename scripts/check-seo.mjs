@@ -1,0 +1,93 @@
+// Run after npm run build. Exercise the same server-rendered pages crawlers receive.
+import { createRequestHandler } from "react-router";
+import * as build from "../build/server/index.js";
+import { existsSync } from "node:fs";
+const handle = createRequestHandler(build, "production");
+const get = url => handle(new Request(url, {headers: {"user-agent": "Googlebot"}}));
+const xml = await (await get("https://localhost/sitemap.xml")).text();
+const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+if (!urls.length) throw Error("No sitemap URLs");
+const origin = new URL(urls[0]).origin;
+const descriptions = new Map(), titles = new Set(), links = new Set(), events = new Map();
+function check(condition, ...details) {
+  if (!condition) {
+    console.error(...details);
+    process.exitCode = 1;
+  }
+}
+check(new Set(urls).size === urls.length, "Duplicate URLs in sitemap");
+check((await (await get(origin+"/robots.txt")).text()).includes("Sitemap: "+origin+"/sitemap.xml"), "Missing sitemap declaration");
+const packages = ["bali", "dubai", "vietnam", "sri-lanka", "goa", "thailand"];
+const mpHub = "/tour-packages-from-madhya-pradesh";
+const mpCities = ["/travel-agency-in-indore", "/travel-agency-for-bhopal"];
+for (const path of [mpHub, ...mpCities, "/trade-fair-tours/from/indore", "/trade-fair-tours/from/bhopal"]) {
+  check(urls.includes(origin+path), "Missing regional page", path);
+}
+for (const place of packages) {
+  const path = "/packages/"+place+"-tour-packages";
+  check(urls.includes(origin+path), "Missing package", path);
+  for (const alias of [path+"/details", "/packages/"+place]) {
+    const redirect = await get(origin+alias);
+    check(redirect.status === 301 && redirect.headers.get("location") === path, "Check redirect", alias);
+  }
+}
+for (const url of urls) {
+  const response = await get(url);
+  check(response.status === 200, response.status, url);
+  const html = await response.text();
+  if (url === origin+"/") {
+    check(!html.includes("All MP departures") && !html.includes("Popular tour packages from Madhya Pradesh"), "Regional homepage content");
+  }
+  if (url === origin+mpHub) {
+    for (const city of mpCities) check(html.includes('href="'+city+'"'), "Missing city link", city);
+    check(html.match(/<title>.*Madhya Pradesh.*<\/title>/), "Regional title", url);
+  }
+  if (packages.some(place => url.endsWith("/packages/"+place+"-tour-packages"))) {
+    const content = html.replace(/<script[^>]*>.*?<\/script>/gs, "");
+    check(content.includes(mpHub+"#departures") && /<title>.*Indore.*Bhopal.*Madhya Pradesh/.test(content), "MP package targeting", url);
+    check(!/₹|(?:INR|Rs\.?|USD|\$)\s*\d/i.test(content), "Check displayed price", url);
+    for (const city of ["indore", "bhopal", "mumbai"]) {
+      check(content.includes('id="from-'+city+'"'), "Missing departure", city, url);
+    }
+  }
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  check(description && !descriptions.has(description), "Missing or duplicate description", url, descriptions.get(description));
+  descriptions.set(description, url);
+  const visible = html.replace(/<script[^>]*>.*?<\/script>/gs, "");
+  if (/\/(trade-fair|guides|cphi|chinaplas|blog)/.test(new URL(url).pathname)) {
+    check(!/₹|INR\s*\d|\d+\.\d+ lakh/i.test(visible), "Check package estimate", url);
+  }
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+  check(title && !titles.has(title), "Missing or repeated title", url, title);
+  titles.add(title);
+  check(html.match(/<h1[ >]/g)?.length === 1, "Expected one h1", url);
+  check(html.includes('<meta name="description" content="') && !html.includes('content="noindex'), "Check indexing", url);
+  check(html.match(/rel="canonical"/g)?.length === 1 && html.includes('rel="canonical" href="'+url+'"'), "Canonical", url);
+  check(html.includes('property="og:url" content="'+url+'"'), "Open Graph URL", url);
+  for (const [,href] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) links.add(new URL(href, origin).pathname);
+  for (const [,json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+    const data = JSON.parse(json);
+    for (const item of [data["@graph"] ?? data].flat()) {
+      if (item["@type"] !== "Event") continue;
+      check(item.startDate && item.endDate >= item.startDate && [item.location].flat().every(place => place?.name && place.address?.addressCountry), "Event dates or location", url);
+      check(title?.includes("India"), "India-wide exhibition title", url);
+      check(item.url === url, "Event URL", url);
+      const key = item.startDate + item.name;
+      check(!events.has(key), "Repeated event", events.get(key), url);
+      events.set(key,url);
+    }
+  }
+}
+check(events.size === 8, "Expected eight event pages");
+for (const path of ["/trade-fair", "/trade-fair-tours-2027", "/trade-fair-tours/from/indore", "/trade-fair-tours/from/bhopal"]) {
+  const page = (await (await get(origin+path)).text()).replace(/<nav\b.*?<\/nav>/gs, "");
+  for (const url of events.values()) check(page.includes('href="'+new URL(url).pathname+'"'), "Missing event link", path, url);
+}
+for (const url of urls) check(links.has(new URL(url).pathname), "No internal link", url);
+for (const path of links) {
+  if (urls.includes(origin+path) || existsSync("build/client"+path)) continue;
+  const res = await get(origin+path);
+  check(res.status === 200, "Internal link", res.status, path);
+  await res.text();
+}
+console.log(urls.length, "sitemap URLs,", links.size, "internal paths,", events.size, "unique events");

@@ -341,8 +341,8 @@ export default function CphiPackageTourFromIndia() {
                   <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
                     <div className="bg-gray-50 border border-gray-100 rounded-3xl p-6 text-center">
                       <p className="text-xs text-gray-500 uppercase font-black tracking-wider">Initial Booking Deposit</p>
-                      <p className="text-3xl font-extrabold text-[#1a2b4a] mt-2">₹50,000 /-</p>
-                      <p className="text-xs text-gray-500 mt-1">Per delegate to block room & visa slots</p>
+                      <p className="text-3xl font-extrabold text-[#1a2b4a] mt-2">Request booking terms</p>
+                      <p className="text-xs text-gray-500 mt-1">Confirm the deposit and deadlines before reserving rooms.</p>
                     </div>
                   
                   </div>

@@ -1,4 +1,4 @@
-import FairDirectory from "~/components/FairDirectory";
+import { calendar, combo } from "~/data/tradeFair2027";
 import React from 'react';
 import Navigation from '~/componets/Navbar';
 import Footer from '~/components/Footer';
@@ -10,7 +10,7 @@ import { generateSEOTags } from "~/config/seo";
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
     title: "Trade Fair Travel Packages from India 2027 | Flexi Global Holidays",
-    description: "Explore 2027 travel packages from India for Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA Düsseldorf and CPHI Frankfurt. Flights, hotels, visa support and delegate packages. Request a quote.",
+    description: "Search 2027 trade fairs by city, sector or month. Compare Gulfood, CPHI, Canton Fair, CHINAPLAS and German exhibition packages from across India.",
     keywords: "trade fair travel packages from India, Hannover Messe 2027, CHINAPLAS 2027, CHINAPLAS tour package from India, Canton Fair 2027, ACHEMA Frankfurt 2027, GIFA Düsseldorf 2027, CPHI Frankfurt 2027, exhibition travel India, trade fair tour agent India, business trip Germany China from India",
     url: "/trade-fair",
     type: "website"
@@ -18,94 +18,10 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function TradeFair() {
-  const tradeFairs = [
-    {
-      title: "CPHI Frankfurt 2027",
-      date: "November 9-11, 2027",
-      location: "Messe Frankfurt, Frankfurt, Germany",
-      description: "The world's leading pharmaceutical and biopharmaceutical trade fair featuring APIs, excipients, finished dosages, machinery, drug-delivery systems, packaging, and contract services. Connect with global pharma industry leaders.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80",
-      category: "Pharmaceutical",
-      featured: true
-    },
-    {
-      title: "HANNOVER MESSE 2027",
-      date: "April 5-8, 2027",
-      location: "Hannover Exhibition Grounds, Hanover, Germany",
-      description: "The world's leading industrial technology trade fair showcasing Industry 4.0, automation, industrial transformation, AI in industry, engineering innovations, and digital manufacturing solutions.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
-      category: "Industrial",
-      featured: true
-    },
-    {
-      title: "CHINAPLAS 2027",
-      date: "April 13-16, 2027",
-      location: "Shenzhen World Exhibition & Convention Center, Shenzhen, China",
-      description: "Asia's premier plastics and rubber industries trade fair featuring machinery, raw materials, processing technologies, recycling solutions, packaging innovations, and smart manufacturing for plastics and rubber industries.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
-      category: "Plastics & Rubber"
-    },
-    {
-      title: "CPHI & PMEC China 2027",
-      date: "June 16-18, 2027",
-      location: "National Exhibition and Convention Center (NECC), Shanghai, China",
-      description: "China's premier pharmaceutical and biotech trade show bringing together pharma supply-chain stakeholders, APIs, manufacturing equipment, packaging solutions, and pharmaceutical machinery from across the globe.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
-      category: "Pharmaceutical"
-    },
-    {
-      title: "Canton Fair 2027",
-      date: "141st Session: April 15 – May 5, 2027 (Three Phases)",
-      location: "China Import & Export Fair Complex (Pazhou), Guangzhou, China",
-      description: "The world's largest multi-industry trade fair showcasing electronics, machinery, home goods, furniture, textiles, clothing, consumer goods, toys, medical supplies, and more. Connect with global manufacturers and suppliers.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80",
-      category: "General Trade",
-      featured: true
-    },
-    {
-      title: "Gulfood 2027",
-      date: "March 15-19, 2027",
-      location: "Dubai World Trade Centre & Dubai Exhibition Centre (Expo City), Dubai, UAE",
-      description: "The world's largest annual food and beverage sourcing event featuring global food trade, hospitality supplies, F&B innovations, distributors, importers, and networking opportunities for the food industry.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
-      category: "Food & Beverage"
-    },
-    {
-      title: "ACHEMA 2027",
-      date: "June 14-18, 2027",
-      location: "Messe Frankfurt, Frankfurt, Germany",
-      description: "The world forum for chemical engineering, process engineering, biotechnology, and pharmaceutical production. Held every three years in Frankfurt.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80",
-      category: "Pharmaceutical"
-    },
-    {
-      title: "GIFA Düsseldorf 2027",
-      date: "June 21-25, 2027",
-      location: "Messe Düsseldorf, Düsseldorf, Germany",
-      description: "The Bright World of Metals: GIFA, METEC, THERMPROCESS, and NEWCAST bringing together global foundry, metallurgy, thermal processing, and casting technology.",
-      price: "Contact for pricing",
-      image: "https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGVhbHRofGVufDB8fDB8fHww",
-      category: "Industrial"
-    }
-  ];
-
-  const categories = ["All", "Pharmaceutical", "Industrial", "Plastics & Rubber", "Food & Beverage", "General Trade", "Packaging", "Healthcare"];
-  const [activeCategory, setActiveCategory] = React.useState("All");
-  const [searchTerm, setSearchTerm] = React.useState("");
-
-  const filteredFairs = tradeFairs.filter(fair => {
-    const matchesCategory = activeCategory === "All" || fair.category === activeCategory;
-    const matchesSearch = fair.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                         fair.location.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const [query, setQuery] = React.useState("");
+  const filteredFairs = calendar.filter(fair =>
+    [fair.name, fair.city, fair.country, fair.sector, fair.dates].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   return (
     <>
@@ -126,26 +42,26 @@ export default function TradeFair() {
         <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col items-center justify-center text-center">
           <div className="animate-fade-in">
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-              Global Trade Fairs
+              Trade Fair Tours from India
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#FFD700] mt-2">
                 2027
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed">
-              Connect with industry leaders at the world's most prestigious trade exhibitions
+              Plan exhibition travel from anywhere in India
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <div className="flex items-center gap-2 text-white bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
                 <svg className="w-5 h-5 text-[#D4AF37]" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
                 </svg>
-                <span className="font-semibold">50+ Events</span>
+                <span className="font-semibold">{calendar.length} events</span>
               </div>
               <div className="flex items-center gap-2 text-white bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
                 <svg className="w-5 h-5 text-[#D4AF37]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
                 </svg>
-                <span className="font-semibold">Global Destinations</span>
+                <span className="font-semibold">Dubai, China and Germany</span>
               </div>
             </div>
           </div>
@@ -159,48 +75,33 @@ export default function TradeFair() {
         </div>
       </section>
 
-      {/* Search and Filter Section */}
-  
-      {/* Featured Events Banner */}
-      <section className="py-8 bg-gradient-to-r from-[#0066CC]/5 to-[#D4AF37]/5">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-3 justify-center">
-            <svg className="w-6 h-6 text-[#D4AF37]" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-            </svg>
-            <span className="text-lg font-semibold text-gray-700">
-              Showing {filteredFairs.length} {filteredFairs.length === 1 ? 'Event' : 'Events'}
-            </span>
-          </div>
-        </div>
-      </section>
-
       <section className="py-12 bg-gradient-to-br from-[#0D1F38] to-[#1A2B4A]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4AF37]">Coming in 2027</p>
             <h2 className="mt-3 text-3xl md:text-4xl font-bold text-white">2027 Trade Fair Tour Packages from India</h2>
-            <p className="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">Six major international exhibitions with complete travel packages — flights, hotels, visa support and fair registration from any Indian city.</p>
+            <label className="mx-auto mt-6 block max-w-lg text-left text-blue-100">
+              Search by event, city, industry or month
+              <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+                className="mt-2 w-full rounded-xl bg-white px-4 py-3 text-gray-900" placeholder="Try Dubai, pharma or June" />
+            </label>
+            <p role="status" className="mt-3 text-blue-100">{filteredFairs.length ? filteredFairs.length + " of " + calendar.length + " exhibitions" : "No matches. Try another city or clear the search."}</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {title: "Hannover Messe 2027", date: "5–8 April", city: "Hannover, Germany", sector: "Industrial automation, energy", href: "/trade-fair-tours/hannover-messe-2027-tour-from-india"},
-              {title: "CHINAPLAS 2027", date: "13–16 April", city: "Shenzhen, China", sector: "Plastics, rubber, packaging", href: "/trade-fair-tours/chinaplas-2027-shenzhen-tour-from-india"},
-              {title: "Canton Fair 2027", date: "15 Apr–5 May", city: "Guangzhou, China", sector: "Sourcing, consumer goods", href: "/trade-fair-tours/canton-fair-2027-tour-from-india"},
-              {title: "ACHEMA 2027", date: "14–18 June", city: "Frankfurt, Germany", sector: "Chemical, pharma engineering", href: "/trade-fair-tours/achema-2027-frankfurt-tour-from-india"},
-              {title: "GIFA 2027", date: "21–25 June", city: "Düsseldorf, Germany", sector: "Foundry, metals, casting", href: "/trade-fair-tours/gifa-2027-dusseldorf-tour-from-india"},
-              {title: "CPHI Frankfurt 2027", date: "9–11 November", city: "Frankfurt, Germany", sector: "Pharma supply chain", href: "/trade-fair-tours/cphi-frankfurt-2027-tour-from-india"},
-              {title: "ACHEMA + GIFA Combo", date: "June 2027", city: "Frankfurt → Düsseldorf", sector: "Two fairs, one trip", href: "/trade-fair-tours/achema-gifa-2027-germany-combo"},
-            ].map((fair) => (
-              <Link key={fair.href} to={fair.href} className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-all hover:scale-[1.02]">
-                <h3 className="text-xl font-bold text-white">{fair.title}</h3>
-                <p className="mt-1 text-sm font-semibold text-[#D4AF37]">{fair.date}</p>
-                <p className="mt-2 text-sm text-blue-200">{fair.city}</p>
+            {filteredFairs.map(fair => (
+              <Link key={fair.path} to={fair.path} className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-all hover:scale-[1.02]">
+                <h3 className="text-xl font-bold text-white">{fair.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-[#D4AF37]">{fair.dates}</p>
+                <p className="mt-2 text-sm text-blue-200">{fair.city}, {fair.country}</p>
                 <p className="mt-1 text-xs text-blue-300">{fair.sector}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#D4AF37]">View package →</span>
               </Link>
             ))}
           </div>
+          <nav aria-label="Exhibition itineraries" className="mt-8 flex flex-wrap justify-center gap-5 font-semibold text-amber-200 underline">
+            <Link to="/trade-fair-tours-2027#departure-cities">Choose your departure city in India</Link>
+            <Link to={combo}>Combine ACHEMA and GIFA</Link>
+          </nav>
           <div className="mt-10 text-center">
             <Link to="/trade-fair-tours-2027" className="rounded-full bg-gradient-to-r from-[#D4AF37] to-[#C9A634] px-8 py-4 font-bold text-[#1A2B4A] text-lg hover:shadow-lg transition-all">View All 2027 Trade Fair Tours →</Link>
           </div>
@@ -242,102 +143,44 @@ export default function TradeFair() {
           </div>
         </div>
       </section>
-      
-      {/* Trade Fairs Grid */}
-      <section className="py-16">
+
+      <section className="py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
-          {filteredFairs.length === 0 ? (
-            <div className="text-center py-20">
-              <svg className="w-20 h-20 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p className="text-xl text-gray-500">No trade fairs found matching your criteria</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredFairs.map((fair, index) => (
-                <div
-                  key={index}
-                  className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
-                >
-                  {/* Image Container */}
-                  <div className="relative h-64 overflow-hidden">
-                    <img 
-                      src={fair.image} 
-                      alt={fair.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                    
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-white/90 backdrop-blur-sm text-[#0066CC] px-4 py-1.5 rounded-full text-sm font-bold">
-                        {fair.category}
-                      </span>
-                    </div>
-
-                    {/* Featured Badge */}
-                    {fair.featured && (
-                      <div className="absolute top-4 right-4">
-                        <span className="bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-white px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1">
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                          </svg>
-                          Featured
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="text-2xl font-bold mb-3 text-gray-800 group-hover:text-[#0066CC] transition-colors">
-                      {fair.title}
-                    </h3>
-                    
-                    <div className="space-y-2 mb-4">
-                      <div className="flex items-start gap-2 text-[#0066CC]">
-                        <svg className="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        <span className="font-semibold">{fair.date}</span>
-                      </div>
-                      
-                      <div className="flex items-start gap-2 text-gray-600">
-                        <svg className="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        <span className="text-sm leading-relaxed">{fair.location}</span>
-                      </div>
-                    </div>
-
-                    <p className="text-gray-600 mb-6 leading-relaxed line-clamp-3">
-                      {fair.description}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                    
-                      <Link
-                        to="/contact"
-                        className="bg-gradient-to-r from-[#D4AF37] to-[#C9A634] text-white px-6 py-3 rounded-xl hover:shadow-lg transform hover:scale-105 transition-all font-semibold flex items-center gap-2"
-                      >
-                        Book Now
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="max-w-3xl">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">CHINAPLAS 2027 travel pages built for Indian plastics teams</h2>
+            <p className="mt-4 text-lg leading-8 text-gray-600">
+              Attending CHINAPLAS 2027 (13–16 April 2027) in Shenzhen? Explore our dedicated pages for Bao&apos;an hotels, China M visa guidance, Canton Fair extensions, and plastics industry travel planning.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "CHINAPLAS Tour Packages",
+                copy: "Package-first planning with Bao'an hotels, China M visa support, airport transfers, and Canton Fair add-ons.",
+                href: "/chinaplas-tour-packages",
+              },
+              {
+                title: "CHINAPLAS Shenzhen Packages",
+                copy: "Venue-focused Shenzhen stays along Metro Lines 12 & 20 with daily fairground transfers and Indian meals.",
+                href: "/chinaplas-shenzhen-tour-packages",
+              },
+              {
+                title: "CHINAPLAS 2027 Travel Planning",
+                copy: "Confirmed 13–16 April 2027 roadmap covering Halls 1–20, budget bands, and 8 April pre-registration.",
+                href: "/chinaplas-2027",
+              },
+            ].map((item) => (
+              <Link key={item.href} to={item.href} className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <h3 className="text-2xl font-bold text-gray-900">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-gray-700">{item.copy}</p>
+                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[#0066CC]">Open page <span>→</span></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <FairDirectory />
-          {/* Why Choose Us Section */}
+      {/* Why Choose Us Section */}
       <section className="py-20 bg-gradient-to-br from-[#1A2B4A] to-[#0066CC]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">

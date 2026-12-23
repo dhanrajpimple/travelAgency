@@ -7,7 +7,7 @@ import TripEnquiryForm from "~/components/TripEnquiryForm";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import { CONFIG } from "~/config/constants";
 import { generateSEOTags } from "~/config/seo";
-import { cityPages, holidayGuides } from "~/data/holidayGuides";
+import { cityPages, holidayGuides, mpDepartures } from "~/data/holidayGuides";
 
 export function loader({ request }: LoaderFunctionArgs) {
   const path = new URL(request.url).pathname.replace(/\/$/, "");
@@ -26,13 +26,30 @@ const heading = "text-2xl font-bold mb-4 text-gray-800";
 export default function TravelAgencyPage() {
   const page = useLoaderData<typeof loader>();
   const { city, guideCity } = page;
+  const isMP = page.id === "madhya-pradesh";
   const siteUrl = CONFIG.SITE_URL.replace(/\/+$/, "");
   const message = `Hello, I would like a tour quote from ${city}.`;
   return <div className="min-h-screen bg-gray-50">
     <Navigation />
     <PageGraph graph={[
       breadcrumbSchema(siteUrl, `Tour packages from ${city}`, page.path),
-      { "@type": "Service", name: `Tour packages from ${city}`, serviceType: "Travel agency", description: page.description, url: siteUrl + page.path, areaServed: city, provider: { "@id": `${siteUrl}/#travel-agency` } },
+      { "@type": "Service", name: `Tour packages from ${city}`, serviceType: "Travel agency", description: page.description, url: siteUrl + page.path, areaServed: isMP ? { "@type": "State", name: city, containedInPlace: { "@type": "Country", name: "India" } } : city, provider: { "@id": `${siteUrl}/#travel-agency` } },
+      ...(guideCity === "mumbai" ? [{
+        "@type": "TravelAgency",
+        "@id": siteUrl + page.path + "#branch",
+        name: CONFIG.BUSINESS_NAME,
+        url: siteUrl + page.path,
+        parentOrganization: { "@id": siteUrl + "/#organization" },
+        telephone: CONFIG.PHONE_PRIMARY,
+        image: siteUrl + "/logo.png",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: CONFIG.BRANCH_OFFICE.address.replace(/, Mumbai$/, ""),
+          addressLocality: "Mumbai",
+          addressRegion: "Maharashtra",
+          addressCountry: "IN"
+        }
+      }] : []),
       faqSchema(page.faqs)
     ]} />
     <main className="pt-16 lg:pt-20">
@@ -48,6 +65,20 @@ export default function TravelAgencyPage() {
         </div>
       </header>
 
+      {isMP && <section id="departures" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10">
+        <h2 className={heading}>Where in Madhya Pradesh are you starting?</h2>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {mpDepartures.map(({ city: start, advice, path }) => (
+            <article key={start} className="flex flex-col rounded-xl border border-gray-200 bg-white p-5">
+              <h3 className="text-lg font-bold text-[#1A2B4A]">Tours from {start}</h3>
+              <p className="my-3 flex-1 leading-relaxed text-gray-700">{advice}</p>
+              {path ? <Link className="font-semibold text-blue-700 hover:underline" to={path}>Compare trips from {start} →</Link>
+                : <a className="font-semibold text-blue-700 hover:underline" href={`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello, I would like to plan a holiday from " + start + ", Madhya Pradesh.")}`}>Ask about {start} on WhatsApp →</a>}
+            </article>
+          ))}
+        </div>
+      </section>}
+
       <PopularTourLinks heading={`Tour packages from ${city}`} city={city} />
 
       <div className="max-w-7xl mx-auto px-4 pb-12 space-y-6">
@@ -62,7 +93,7 @@ export default function TravelAgencyPage() {
         </section>}
 
         <section className={card}>
-          <h2 className={heading}>Planning your trip from {city}</h2>
+          <h2 className={heading}>{isMP ? "Which trip fits your time off?" : `Planning your trip from ${city}`}</h2>
           <div className="grid gap-5 md:grid-cols-3">
             {page.planning.map(([title, text]) => <div key={title}><h3 className="font-bold text-gray-800">{title}</h3><p className="mt-2 leading-relaxed text-gray-700">{text}</p></div>)}
           </div>
@@ -82,7 +113,7 @@ export default function TravelAgencyPage() {
 
         <section id="enquiry" className={`${card} mx-auto max-w-3xl scroll-mt-28`}>
           <h2 className={heading}>Request a tour quote from {city}</h2>
-          <TripEnquiryForm key={page.path} initialMessage={`I'm planning a trip from ${city}.\nDestination:\nTravel dates:\nNumber of travellers:`} />
+          <TripEnquiryForm key={page.path} initialMessage={`I'm planning a trip from ${city}.\n${isMP ? "Starting city:\n" : ""}Destination:\nTravel dates:\nNumber of travellers:`} />
         </section>
       </div>
     </main>

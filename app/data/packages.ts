@@ -22,6 +22,32 @@ export interface Package {
 
 export const packages: Package[] = [
   {
+    id: "sri-lanka-tour-packages",
+    slug: "sri-lanka-tour-packages",
+    name: "Sri Lanka Tour Packages",
+    category: "international",
+    duration: "6N / 7D",
+    minPax: "Min 2 pax",
+    // Nine Arch Bridge by Gurth Bramall, https://unsplash.com/photos/5OycIAXOz5c
+    images: ["/ella-nine-arch-bridge.webp"],
+    shortDescription: "Spend two nights in Kandy, two in Ella and two on the south coast near Galle.",
+    fullDescription: "Follow the road from Kandy into the tea hills, walk to a viewpoint over Nine Arch Bridge in Ella and finish with a beach stay near Galle Fort.",
+    highlights: ["Kandy Lake", "Peradeniya botanical gardens", "Tea country around Nuwara Eliya", "Nine Arch Bridge in Ella", "Galle Fort ramparts", "Unawatuna beach"],
+    itinerary: [
+      { day: 1, title: "Colombo airport to Kandy", description: "Meet your driver and head inland. If you arrive early, take an evening walk beside Kandy Lake." },
+      { day: 2, title: "Kandy and Peradeniya", description: "Visit the Temple of the Sacred Tooth Relic and spend the afternoon exploring the gardens at Peradeniya." },
+      { day: 3, title: "Through the tea hills to Ella", description: "Allow a full day for the winding drive via Nuwara Eliya. Stop at a tea estate on the way." },
+      { day: 4, title: "A morning at Nine Arch Bridge", description: "Walk to a bridge viewpoint. Choose a hike up Little Adam’s Peak or a quiet afternoon in Ella." },
+      { day: 5, title: "Ella to Unawatuna", description: "Leave after breakfast for the south coast. Keep the evening free for a walk on the beach." },
+      { day: 6, title: "Galle Fort", description: "Explore the lanes and ramparts of the fort in the morning, then return to your beach hotel." },
+      { day: 7, title: "Return to Colombo airport", description: "Leave the coast in time for your flight. For an early departure, move the last night closer to the airport." }
+    ],
+    includes: ["Six nights in hotels", "Breakfast", "Airport transfers", "Sightseeing by car"],
+    excludes: ["Airfare", "Entry documents", "Entrance tickets", "Lunch and dinner", "Optional excursions"],
+    location: "Sri Lanka",
+    bestTime: "December to March for this south coast route"
+  },
+  {
     id: 'andaman-tour-packages',
     name: 'Andaman Tour Packages',
     slug: 'andaman-tour-packages',

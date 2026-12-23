@@ -5,6 +5,26 @@ export type Exhibition = typeof records[number];
 export const hub = "/trade-fair-tours-2027";
 export const combo = "/trade-fair-tours/achema-gifa-2027-germany-combo";
 export const eventPath = (event: Exhibition) => "/trade-fair-tours/" + event.slug;
+export const gulfood = {
+  slug: "gulfood-2027-dubai-tour-from-india", name: "Gulfood 2027",
+  start: "2027-03-15", end: "2027-03-19", dates: "15–19 March 2027",
+  city: "Dubai", country: "UAE", sector: "Food and beverage sourcing",
+  path: "/trade-fair-tours/gulfood-2027-dubai-tour-from-india",
+  source: "https://www.gulfood.com/",
+};
+export const cphiChina = {
+  slug: "cphi-china-2027", name: "CPHI & PMEC China 2027",
+  start: "2027-06-16", end: "2027-06-18", dates: "16–18 June 2027",
+  city: "Shanghai", country: "China", sector: "Pharmaceutical ingredients and machinery",
+  path: "/trade-fair/cphi-china", source: "https://www.cphi.com/china/",
+};
+// Two events have custom pages. Only the other six use the generated visitor guides.
+export const calendar = [
+  gulfood, cphiChina,
+  ...exhibitions.map(({slug, name, start, end, dates, city, country, sector, source}) =>
+    ({slug, name, start, end, dates, city, country, sector, source, path: "/trade-fair-tours/" + slug})),
+].sort((a, b) => a.start.localeCompare(b.start));
+
 export const guidePath = (event: Exhibition) => "/blog/" + event.slug.replace("-tour-from-india", "-visitor-guide");
 export const planningGuidePath = (event: Exhibition) => guidePath(event).replace("-visitor-guide", "-travel-planning");
 export const visaPath = (country: string) => country === "China" ? "/visa/china-business-visa-for-indians" : "/visa/germany-schengen-business-visa-for-indians";
@@ -29,6 +49,7 @@ const cities: [city: string, description: string, departurePlan: string][] = [
   ["Coimbatore","Coimbatore's foundry and engineering cluster has strong interest in GIFA Düsseldorf for casting and metalworking equipment. We arrange group departures from Coimbatore via Chennai or Bengaluru connections to Germany.","For a Coimbatore pump manufacturer visiting GIFA, compare connections through Chennai and Bengaluru on the same baggage allowance. Plan the Düsseldorf arrival before the first booked casting demonstration."],
   ["Vadodara","Vadodara's chemical and pharma companies can join Ahmedabad delegations or arrange independent travel for ACHEMA Frankfurt. We coordinate Gujarat-based groups across cities for a single Germany visa appointment window.","For a Vadodara chemicals team heading to ACHEMA, compare joining colleagues in Ahmedabad with booking from Vadodara. Agree on a Frankfurt hotel meeting point if the groups arrive on different flights."],
   ["Rajkot","Rajkot's foundry and engineering cluster is one of India's largest. We offer dedicated GIFA group packages from Rajkot with shared flights via Mumbai and block hotel bookings in Düsseldorf.","For Rajkot machinery buyers, compare a feeder to Mumbai with a positioning night there. Ask GIFA exhibitors for demonstration slots before deciding whether everyone needs all five fair days."],
+  ["Bhopal","Plan 2027 trade fair travel from Bhopal to Germany or China. Compare flights, venue transfers and hotels for CPHI Frankfurt, ACHEMA or CHINAPLAS.","For a Bhopal team sharing a stand with colleagues from Indore, work back from the first setup slot. Compare meeting at the international departure airport with arriving separately at the exhibition hotel. Share each traveller’s baggage needs if the team is carrying product samples."],
   ["Indore","Central India's growing industrial hub can reach Frankfurt and Düsseldorf via Delhi or Mumbai connections. We arrange ACHEMA, GIFA and CPHI packages from Indore with connecting flight coordination.","For an Indore delegation attending both German fairs, request a Frankfurt arrival and Düsseldorf departure on the same quote. Include the weekend rail leg and compare return options via Delhi and Mumbai."],
   ["Kolhapur","Kolhapur's renowned foundry industry makes GIFA a must-attend event. We organise cluster-level group departures from Kolhapur via Mumbai, with shared hotel and visa coordination for foundry delegations.","For a Kolhapur foundry group, work backwards from the Mumbai check-in time to choose a road departure or positioning night. Keep the Düsseldorf arrival day clear for badge collection and setup."],
   ["Surat","Surat's textile, diamond and chemical industries align with Canton Fair sourcing and ACHEMA. We connect Surat travellers through Mumbai or Ahmedabad departures with competitive group rates.","For Surat textile buyers heading to Guangzhou, confirm which phase includes your fabric suppliers. Compare Mumbai and Ahmedabad departures including the first ground transfer from Surat."],
@@ -48,7 +69,7 @@ export const pages: FairPage[] = [
     path: hub,
     kind: "hub",
     title: "2027 Trade Fair Tour Packages from India",
-    description: "Compare six 2027 trade fair exhibitions in Germany and China. Explore show dates, delegate itineraries and business travel packages from any Indian city. Hannover Messe, CHINAPLAS, Canton Fair, ACHEMA, GIFA and CPHI Frankfurt.",
+    description: "Compare 2027 exhibitions in Dubai, China and Germany. Plan flights, hotels and transfers from any city in India.",
     keywords: "trade fair tours 2027 from India, exhibition travel packages India 2027, Germany trade fair 2027, China trade fair 2027, business trip abroad from India, trade fair travel agent India, Hannover Messe CHINAPLAS Canton Fair ACHEMA GIFA CPHI, CHINAPLAS 2027 tour package"
   },
   ...exhibitions.flatMap((event): FairPage[] => [

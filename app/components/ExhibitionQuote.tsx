@@ -1,7 +1,7 @@
 import { Form, useActionData, useNavigation } from "react-router";
 import { useEffect, useRef } from "react";
 import Button from "./ui/Button";
-import { exhibitions, type FairPage } from "~/data/tradeFair2027";
+import { calendar, type FairPage } from "~/data/tradeFair2027";
 import { tripDetails } from "~/data/exhibitionQuote";
 import type { ContactActionData } from "~/routes/contact";
 
@@ -33,7 +33,7 @@ export default function ExhibitionQuote({page}: {page: FairPage}) {
         <label className="font-semibold text-sm">Exhibition *
           <select className={inputClass} name="event" required defaultValue={page.event?.slug || (page.kind==="combo" ? "combo" : "")}>
             <option value="" disabled>Select an exhibition</option>
-            {(page.event ? [page.event] : exhibitions).map(e=><option key={e.slug} value={e.slug}>{e.name}</option>)}
+            {(page.event ? [page.event] : calendar.filter(e => !page.country || e.country === page.country)).map(e=><option key={e.slug} value={e.slug}>{e.name}</option>)}
             {page.kind==="combo" && <option value="combo">ACHEMA + GIFA 2027</option>}
           </select>
         </label>

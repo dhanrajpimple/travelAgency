@@ -18,6 +18,8 @@ export default function TripEnquiryPopup({ pathname }: TripEnquiryPopupProps) {
       return;
     }
 
+    // Leave smaller screens and inline enquiry forms unobstructed.
+    if (window.matchMedia("(max-width: 767px)").matches || document.getElementById("enquiry")) return;
     // Auto open only if not dismissed before
     if (window.localStorage.getItem(DISMISSED_KEY) !== "true") {
       const timer = window.setTimeout(() => {
@@ -71,7 +73,7 @@ export default function TripEnquiryPopup({ pathname }: TripEnquiryPopupProps) {
         </button>
         
         <div className="pt-2">
-          <TripEnquiryForm compact tripName={pathname.includes("cphi") ? "CPHI" : "Next"} onSuccess={handleClose} />
+          <TripEnquiryForm compact tripName={pathname.includes("cphi") ? "CPHI" : pathname.includes("chinaplas") ? "CHINAPLAS" : "Next"} onSuccess={handleClose} />
         </div>
       </div>
     </div>

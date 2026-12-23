@@ -1,9 +1,10 @@
-import { pages } from "~/data/tradeFair2027";
+import { gulfood, pages } from "~/data/tradeFair2027";
 import { CONFIG } from "~/config/constants";
 import { packages } from "~/data/packages";
 import { cityPages, holidayGuides } from "~/data/holidayGuides";
 import { blogPosts } from "~/data/blogData";
 import { mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
+import { chinaplasMainSeoPages, chinaplasSupportSeoPages } from "~/data/chinaplasSeo";
 
 export async function loader() {
   const siteUrl = CONFIG.SITE_URL.replace(/\/+$/, "");
@@ -15,6 +16,7 @@ export async function loader() {
     { path: "/contact", priority: "0.9", changefreq: "monthly" },
     { path: "/hotels", priority: "0.8", changefreq: "weekly" },
     { path: "/visa", priority: "0.8", changefreq: "weekly" },
+    { path: gulfood.path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-23" },
     { path: "/trade-fair", priority: "0.8", changefreq: "weekly" },
     { path: "/trade-fair/cphi-china", priority: "0.95", changefreq: "weekly" },
     { path: "/cphi-package-tour-from-india", priority: "0.95", changefreq: "weekly" },
@@ -28,7 +30,7 @@ export async function loader() {
   // Package routes
   const packageRoutes = packages.map(pkg => ({
     path: `/packages/${pkg.slug}`,
-    ...(holidayGuides[pkg.slug] && { lastModified: "2026-12-17" }),
+    ...(holidayGuides[pkg.slug] && { lastModified: "2026-12-23" }),
     priority: holidayGuides[pkg.slug] ? "0.95" : "0.8",
     changefreq: "weekly"
   }));
@@ -59,6 +61,18 @@ export async function loader() {
     changefreq: "weekly",
   }));
 
+  const chinaplasGuideRoutes = chinaplasSupportSeoPages.map((page) => ({
+    path: `/guides/${page.slug}`,
+    priority: "0.8",
+    changefreq: "weekly",
+  }));
+
+  const chinaplasLandingRoutes = chinaplasMainSeoPages.map((page) => ({
+    path: page.slug,
+    priority: "0.9",
+    changefreq: "weekly",
+  }));
+
   // Combine all routes
   const allRoutes = [
     ...staticRoutes,
@@ -68,12 +82,14 @@ export async function loader() {
       changefreq: "weekly",
       lastModified: event?.published ?? (event || kind === "combo" ? "2026-11-27" : "2026-12-17")
     })),
-    ...cityPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-17" })),
+    ...cityPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-23" })),
     ...cphiLandingRoutes,
+    ...chinaplasLandingRoutes,
     ...packageRoutes,
     ...packageDetailRoutes,
     ...blogRoutes,
     ...cphiGuideRoutes,
+    ...chinaplasGuideRoutes,
   ];
 
   // Generate XML

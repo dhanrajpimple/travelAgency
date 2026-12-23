@@ -1,6 +1,6 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
-import { pages } from "./data/tradeFair2027";
+import { gulfood, pages } from "./data/tradeFair2027";
 import { cityPages } from "./data/holidayGuides";
 
 export default [
@@ -16,7 +16,11 @@ export default [
   route("cphi-2027", "routes/cphi-2027.tsx"),
   route("cphi-milan-tour-packages", "routes/cphi-milan-tour-packages.tsx"),
   route("cphi-package-tour-from-india", "routes/cphi-package-tour-from-india.tsx"),
+  route("chinaplas-tour-packages", "routes/chinaplas-tour-packages.tsx"),
+  route("chinaplas-2027", "routes/chinaplas-2027.tsx"),
+  route("chinaplas-shenzhen-tour-packages", "routes/chinaplas-shenzhen-tour-packages.tsx"),
   route("guides/:slug", "routes/guides.$slug.tsx"),
+  route(gulfood.path.slice(1), "routes/gulfood.tsx"),
   route("trade-fair", "routes/trade-fair.tsx"),
   route("trade-fair/cphi-china", "routes/trade-fair.cphi-china.tsx"),
   route("mice", "routes/mice.tsx"),

@@ -1,3 +1,4 @@
+import { cphiChina } from "~/data/tradeFair2027";
 import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
@@ -56,7 +57,7 @@ export function meta() {
       "cphi china, cphi china 2027, cphi china travel package, cphi china travel from India, cphi shanghai hotel booking, pharma trade fair travel, pmec china travel, trade fair travel agency India, business travel china",
     url: "/trade-fair/cphi-china",
     type: "website",
-    image: `${CONFIG.SITE_URL}/logo.png`,
+    image: heroImage,
     imageAlt: "CPHI China travel package from India by Flexi Global Holidays",
   });
 }
@@ -90,9 +91,12 @@ export default function CphiChinaPage() {
     {
       "@context": "https://schema.org",
       "@type": "Event",
+      "@id": new URL("/trade-fair/cphi-china#event", CONFIG.SITE_URL).href,
+      url: new URL("/trade-fair/cphi-china", CONFIG.SITE_URL).href,
+      sameAs: cphiChina.source,
       name: "CPHI & PMEC China 2027",
-      startDate: "2027-06-16",
-      endDate: "2027-06-18",
+      startDate: cphiChina.start,
+      endDate: cphiChina.end,
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       location: {
@@ -104,7 +108,7 @@ export default function CphiChinaPage() {
           addressCountry: "CN",
         },
       },
-      image: [`${CONFIG.SITE_URL}/logo.png`],
+      image: [heroImage],
       description:
         "CPHI & PMEC China 2027 is a major pharmaceutical and manufacturing trade fair in Shanghai. Flexi Global Holidays supports Indian delegates with travel planning for the event.",
       organizer: {

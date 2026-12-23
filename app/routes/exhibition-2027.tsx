@@ -4,7 +4,7 @@ import Footer from "~/components/Footer";
 import ExhibitionExperience from "~/components/ExhibitionExperience";
 import ExhibitionQuote from "~/components/ExhibitionQuote";
 import FairDirectory from "~/components/FairDirectory";
-import { combo, eventPath, exhibitions, guidePath, hub, missions, pageByPath, pages, planningGuidePath, visaPath, type FairPage } from "~/data/tradeFair2027";
+import { calendar, combo, eventPath, exhibitions, guidePath, hub, missions, pageByPath, pages, planningGuidePath, visaPath, type FairPage } from "~/data/tradeFair2027";
 import { CONFIG } from "~/config/constants";
 import { generateSEOTags } from "~/config/seo";
 import { submitExhibitionQuote } from "~/exhibitionQuote.server";
@@ -52,21 +52,21 @@ function PageSchema({page}: {page: FairPage}) {
   const graph: object[] = [{"@type":"BreadcrumbList",itemListElement:trail.map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,item:new URL(path,base).href}))}];
   if (e && page.kind==="event") {
     graph.push(
-      {"@type":"Event",name:e.name,startDate:e.start,endDate:e.end,description:e.intro,url:e.source,eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",eventStatus:"https://schema.org/EventScheduled",location:{"@type":"Place",name:e.venue,address:{"@type":"PostalAddress",streetAddress:e.venueAddress || "",addressLocality:e.city,addressCountry:e.country==="China"?"CN":"DE"}},organizer:{"@type":"Organization",name:e.organiser,url:e.registration},image:new URL(e.heroImage,base).href},
+      {"@type":"Event",name:e.name,startDate:e.start,endDate:e.end,description:e.intro,"@id":url+"#event",url,sameAs:e.source,eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",eventStatus:"https://schema.org/EventScheduled",location:{"@type":"Place",name:e.venue,address:{"@type":"PostalAddress",streetAddress:e.venueAddress || "",addressLocality:e.city,addressCountry:e.country==="China"?"CN":"DE"}},organizer:{"@type":"Organization",name:e.organiser,url:e.registration},image:new URL(e.heroImage,base).href},
       {"@type":"FAQPage",mainEntity:(e.faqs || questions(page)).map(([name,text]: string[])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))}
     );
   }
   if (page.kind==="guide") graph.push({"@type":"BlogPosting",headline:page.title,description:page.description,mainEntityOfPage:url,image:new URL(e?.heroImage || expo,base).href,author:{"@type":"Organization",name:CONFIG.BUSINESS_NAME},datePublished:e?.published || "2026-11-24",dateModified:e?.published || "2026-11-24"});
   if (page.kind==="hub") {
-    graph.push({"@type":"ItemList",name:"2027 Trade Fair Tour Packages from India",itemListElement:exhibitions.map((ev,i)=>({"@type":"ListItem",position:i+1,name:ev.name+" Tour from India",url:new URL(eventPath(ev),base).href}))});
+    graph.push({"@type":"ItemList",name:"2027 Trade Fair Tour Packages from India",itemListElement:calendar.map((ev,i)=>({"@type":"ListItem",position:i+1,name:ev.name+" Tour from India",url:new URL(ev.path,base).href}))});
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c")}}/>;
 }
 
 function PlanningLinks({page}: {page: FairPage}) {
   const cityPages = pages.filter(item=>item.kind==="city");
-  return <section className={card}><h2 className={heading}>Depart from Your City</h2>
-    <p className="mb-4 text-gray-600">We arrange trade fair travel from all major Indian cities. Select your departure point for a customised quote.</p>
+  return <section id="departure-cities" className={card+" scroll-mt-24"}><h2 className={heading}>Depart from Your City</h2>
+    <p className="mb-4 text-gray-600">We arrange trade fair travel across India. Choose a city below or enter your town in the enquiry form.</p>
     <div className="flex flex-wrap gap-x-5 gap-y-3">{cityPages.map(item=><Link key={item.path} className={linkStyle} to={item.path}>{item.city}</Link>)}</div>
     <div className="mt-6 flex flex-wrap gap-4 border-t border-gray-100 pt-4">
       {["Germany","China"].map(country=><Link key={country} className={linkStyle} to={visaPath(country)}>{country} visa guidance</Link>)}
@@ -156,8 +156,8 @@ function TravelPlanning({page}: {page: FairPage}) {
     <p className="mt-2 leading-7 text-gray-700">{page.departurePlan}</p>
     <h3 className="mt-6 text-lg font-bold">2027 Trade Fairs You Can Attend from {page.city}</h3>
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
-      {exhibitions.map(ev => (
-        <Link key={ev.slug} to={eventPath(ev)} className="rounded-xl border border-gray-200 p-4 hover:shadow-md transition-shadow">
+      {calendar.map(ev => (
+        <Link key={ev.slug} to={ev.path} className="rounded-xl border border-gray-200 p-4 hover:shadow-md transition-shadow">
           <p className="font-semibold text-[#1A2B4A]">{ev.name}</p>
           <p className="text-sm text-gray-600">{ev.dates} · {ev.city}, {ev.country}</p>
           <p className="mt-1 text-xs text-gray-500">{ev.sector}</p>
@@ -168,16 +168,16 @@ function TravelPlanning({page}: {page: FairPage}) {
 
   if (page.kind==="hub") return <section className={card}>
     <h2 className={heading}>2027 Trade Fair Calendar</h2>
-    <p className="mb-6 text-gray-600">Six major international exhibitions for Indian business travellers in 2027. Click any event for full details, packages and a quote.</p>
+    <p className="mb-6 text-gray-600">Select a fair to compare travel options. If your team is attending two shows, check for overlapping dates before booking flights.</p>
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead><tr className="border-b border-gray-200 text-[#1A2B4A]">
           <th className="pb-3 font-bold">Event</th><th className="pb-3 font-bold">Dates</th><th className="pb-3 font-bold">City</th><th className="pb-3 font-bold">Sector</th>
         </tr></thead>
         <tbody>
-          {exhibitions.map(ev => (
+          {calendar.map(ev => (
             <tr key={ev.slug} className="border-b border-gray-100">
-              <td className="py-3"><Link to={eventPath(ev)} className={linkStyle}>{ev.name}</Link></td>
+              <td className="py-3"><Link to={ev.path} className={linkStyle}>{ev.name}</Link></td>
               <td className="py-3 whitespace-nowrap">{ev.dates}</td>
               <td className="py-3">{ev.city}, {ev.country}</td>
               <td className="py-3 text-gray-600">{ev.sector}</td>
@@ -212,19 +212,19 @@ export default function ExhibitionPage() {
 
 
       <TravelPlanning page={page}/>
-      {page.kind !== "city" && <FairDirectory country={page.country}/>}
+      {page.kind !== "city" && page.kind !== "hub" && <FairDirectory country={page.country}/>}
       {page.kind==="hub" && <>
         <FairDirectory guides/>
         {/* SEO content block for hub page */}
         <section className={card}>
           <h2 className={heading}>Why Travel to International Trade Fairs in 2027?</h2>
-          <p className="leading-8 text-gray-700">International trade fairs give Indian businesses direct access to global suppliers, buyers and technology partners. In 2027, six major exhibitions across Germany and China offer opportunities for manufacturers, importers, pharma companies, plastics processors, foundry owners and engineering teams to source equipment, build relationships and explore new markets.</p>
+          <p className="leading-8 text-gray-700">International trade fairs give Indian businesses direct access to global suppliers, buyers and technology partners. In 2027, exhibitions across Germany, China and the UAE offer opportunities for manufacturers, importers, pharma companies, plastics processors, foundry owners and engineering teams to source equipment, build relationships and explore new markets.</p>
           <p className="mt-4 leading-8 text-gray-700">Flexi Global Holidays is your single point of contact for flights, hotels, visa support, airport transfers and fair registration guidance — from any Indian city. Whether you are sending a solo buyer or a 50-person delegation, we tailor the itinerary to your exhibition schedule and budget.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {icon: "✈️", label: "Flights + Hotels", text: "Bundled packages from all Indian cities"},
               {icon: "📋", label: "Visa Support", text: "Germany Schengen & China visa guidance"},
-              {icon: "🏭", label: "6 Major Fairs", text: "Hannover, Shenzhen, Guangzhou, Frankfurt, Düsseldorf"},
+              {icon: "🏭", label: calendar.length+" trade fairs", text: "Dubai, Germany and China"},
               {icon: "👥", label: "Group Travel", text: "Corporate delegations from 2 to 100+ people"}
             ].map(item => (
               <div key={item.label} className="rounded-xl border border-gray-100 bg-gray-50 p-4 text-center">

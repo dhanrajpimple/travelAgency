@@ -7,7 +7,7 @@ import { redirect, useParams, Link } from "react-router";
 import { findPackage } from "~/data/packages";
 import { useState } from "react";
 import { generateSEOTags } from "~/config/seo";
-import { holidayGuides } from "~/data/holidayGuides";
+import { departureCities, holidayGuides } from "~/data/holidayGuides";
 import HolidayGuideSections from "~/components/HolidayGuideSections";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -26,7 +26,7 @@ export function meta({ params }: Route.MetaArgs) {
   const guide = holidayGuides[slug];
   if (pkg && guide) {
     return generateSEOTags({
-      title: `${guide.place} Tour Packages from Indore, Bhopal, Delhi & Mumbai`,
+      title: `${guide.place} Tour Packages from Indore & Bhopal | Madhya Pradesh`,
       description: guide.description,
       keywords: guide.keywords,
       url: `/packages/${slug}`,
@@ -95,13 +95,13 @@ export default function PackageDetail() {
               {/* Image Gallery */}
               <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-6">
                 <div 
-                  className="h-96 bg-gradient-to-br from-blue-400 to-blue-600 relative cursor-pointer group"
+                  className="h-56 sm:h-96 bg-gradient-to-br from-blue-400 to-blue-600 relative cursor-pointer group"
                   onClick={() => {
                     setLightboxIndex(0);
                     setLightboxOpen(true);
                   }}
                 >
-                  <img 
+                  <img fetchPriority="high"
                     src={pkg.images[0]} 
                     alt={pkg.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -156,7 +156,7 @@ export default function PackageDetail() {
               
               {/* Package Info */}
               <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
-                <h1 className="text-3xl font-bold mb-4 text-gray-800">{guide ? `${guide.place} Tour Packages from Indore, Bhopal, Delhi and Mumbai` : pkg.name}</h1>
+                <h1 className="text-3xl font-bold mb-4 text-gray-800">{guide ? `${guide.place} Tour Packages from Indore and Bhopal` : pkg.name}</h1>
                 <div className="flex flex-wrap gap-4 mb-6 text-sm text-gray-600">
                   <span className="flex items-center gap-2">
                     <span className="font-semibold">Duration:</span> {pkg.duration}
@@ -169,6 +169,10 @@ export default function PackageDetail() {
                   </span>
                 </div>
                 
+                {guide && <nav aria-label="Trip planning" className="mb-6 flex flex-wrap gap-2 text-sm font-semibold text-blue-800">
+                  <a href="#trip-types" className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">Compare packages</a>
+                  {departureCities.map(([id, city]) => <a key={id} href={`#from-${id}`} className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">From {city}</a>)}
+                </nav>}
                 <p className="text-gray-700 mb-6 leading-relaxed">{pkg.shortDescription}</p>
                 {guide && <p className="text-gray-700 mb-6 leading-relaxed">{guide.intro}</p>}
                 
@@ -287,7 +291,7 @@ export default function PackageDetail() {
         </div>
       </section>
 
-      {guide && <HolidayGuideSections pkg={pkg} guide={guide} />}
+      {guide && <HolidayGuideSections key={pkg.slug} pkg={pkg} guide={guide} />}
 
       <ImageLightbox
         images={pkg.images}

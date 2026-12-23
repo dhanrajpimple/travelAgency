@@ -89,57 +89,21 @@ export function buildMainPageSchema(page: MainSeoPage) {
     name: page.title,
     description: page.metaDescription,
     touristType: "Indian business travelers attending pharma exhibitions",
-    provider: {
-      "@type": "TravelAgency",
-      name: "Flexi Global Holidays",
-      url: CONFIG.SITE_URL,
+    provider: { "@id": new URL("/#travel-agency", CONFIG.SITE_URL).href },
+    url: new URL(page.slug, CONFIG.SITE_URL).href,
+    itinerary: {
+      "@type": "ItemList",
+      itemListElement: page.itinerary.map((day, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: day.title,
+        description: day.description,
+      })),
     },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: `${CONFIG.SITE_URL}${page.slug}`,
-    },
-    itinerary: page.itinerary.map((day, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: day.title,
-      description: day.description,
-    })),
   };
 
-  const schemas: Record<string, unknown>[] = [faqSchema, tripSchema];
-
-  if (page.slug === "/cphi-2027" || page.slug === "/cphi-milan-tour-packages") {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "CPHI Frankfurt 2027",
-      startDate: "2027-11-09",
-      endDate: "2027-11-11",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      location: {
-        "@type": "Place",
-        name: "Messe Frankfurt",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Frankfurt",
-          addressCountry: "DE",
-        },
-      },
-      organizer: {
-        "@type": "Organization",
-        name: "CPHI",
-        url: "https://www.cphi.com/europe/en/home.html/",
-      },
-      description:
-        "CPHI Frankfurt 2027 is scheduled for 9-11 November 2027 at Messe Frankfurt, Germany.",
-      url: `${CONFIG.SITE_URL}${page.slug}`,
-    });
-  }
-
-  return schemas;
+  // The dedicated trade fair page owns the Event markup.
+  return [faqSchema, tripSchema];
 }
 
 export default function CphiLandingPage({ page }: { page: MainSeoPage }) {

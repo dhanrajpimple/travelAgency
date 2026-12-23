@@ -7,6 +7,7 @@ import { generateSEOTags } from "~/config/seo";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import { blogPosts } from "~/data/blogData";
 import { supportSeoPages } from "~/data/cphiSeo";
+import { chinaplasSupportSeoPages } from "~/data/chinaplasSeo";
 
 export function meta({ }: Route.MetaArgs) {
   return generateSEOTags({
@@ -82,6 +83,31 @@ export default function Blog() {
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {supportSeoPages.slice(0, 6).map((post) => (
+                <Link key={post.slug} to={`/guides/${post.slug}`} className="rounded-2xl bg-white/8 p-4 text-sm font-semibold text-white hover:bg-white/12">
+                  {post.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* CHINAPLAS 2027 cluster */}
+          <div className="mb-16 rounded-3xl bg-[#0D1F38] p-8 text-white shadow-xl">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-3xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Featured SEO cluster</p>
+                <h2 className="mt-3 text-3xl font-bold">CHINAPLAS 2027 travel guides for Indian plastics businesses</h2>
+                <p className="mt-4 text-sm leading-7 text-blue-100">
+                  Explore our dedicated CHINAPLAS 2027 tour packages, Shenzhen Bao&apos;an hotel guides, China M visa checklists, and Canton Fair combo resources.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/chinaplas-tour-packages" className="rounded-full bg-[#D4AF37] px-5 py-3 font-semibold text-[#1A2B4A]">CHINAPLAS Packages</Link>
+                <Link to="/chinaplas-2027" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CHINAPLAS 2027</Link>
+                <Link to="/chinaplas-shenzhen-tour-packages" className="rounded-full border border-white/20 px-5 py-3 font-semibold text-white">CHINAPLAS Shenzhen</Link>
+              </div>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {chinaplasSupportSeoPages.slice(0, 6).map((post) => (
                 <Link key={post.slug} to={`/guides/${post.slug}`} className="rounded-2xl bg-white/8 p-4 text-sm font-semibold text-white hover:bg-white/12">
                   {post.title}
                 </Link>

@@ -1,4 +1,4 @@
-import { exhibitions, pageByPath } from "./data/tradeFair2027";
+import { calendar, pageByPath } from "./data/tradeFair2027";
 import { tripDetails } from "./data/exhibitionQuote";
 import { submitContact } from "./contactDelivery.server";
 
@@ -10,7 +10,7 @@ export async function submitExhibitionQuote(request: Request) {
     return submitContact(data, "Exhibition: " + page.event.name + "\nEnquiry page: " + page.path);
   }
   const value = (key: string) => String(data.get(key) || "").trim();
-  const event = exhibitions.find(item => item.slug === value("event"));
+  const event = calendar.find(item => item.slug === value("event"));
   const combination = page.kind === "combo" && value("event")==="combo";
   if ((!event && !combination) || !value("city") || value("consent") !== "yes") {
     return {ok:false,message:"Choose your exhibition, enter your departure city and confirm permission to contact you."};

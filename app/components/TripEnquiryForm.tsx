@@ -19,6 +19,15 @@ export default function TripEnquiryForm({ compact = false, action = "/contact", 
   const isSubmitting = fetcher.state !== "idle";
   const errors = fetcher.data?.fieldErrors || {};
 
+  // Exhibition forms using a custom action report their own event with the exhibition slug.
+  const reported = useRef<ContactActionData | undefined>(undefined);
+  useEffect(() => {
+    if (action !== "/contact" || !fetcher.data?.ok || reported.current === fetcher.data) return;
+    reported.current = fetcher.data;
+    const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.("event", "generate_lead", { method: compact ? "popup" : "form" });
+  }, [action, compact, fetcher.data]);
+
   useEffect(() => {
     if (fetcher.data?.ok) {
       formRef.current?.reset();

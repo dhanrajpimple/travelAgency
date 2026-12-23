@@ -7,12 +7,13 @@ export default function PopularTourLinks({ heading = "Popular tour packages from
     <div className="max-w-7xl mx-auto px-4">
       <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">{heading}</h2>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {Object.entries(holidayGuides).map(([slug, guide]) => {
+        {Object.entries(holidayGuides).filter(([slug]) => city || slug !== "sri-lanka-tour-packages").map(([slug, guide]) => {
           const pkg = getPackageBySlug(slug);
           return <Link key={slug} to={`/packages/${slug}`} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             {pkg && <img src={pkg.images[0].replace("w=1200", "w=600")} alt={`${guide.place} tour package`} loading="lazy" className="h-40 w-full object-cover" />}
             <div className="p-4">
               <h3 className="font-bold text-lg text-gray-800">{guide.place} tour package{city && ` from ${city}`}</h3>
+              {city && <p className="my-2 text-sm leading-relaxed text-gray-700">{guide.summary}</p>}
               <p className="mt-1 text-sm text-gray-600">{pkg?.duration} · Best time: {pkg?.bestTime}</p>
             </div>
           </Link>;

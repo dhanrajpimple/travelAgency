@@ -7,12 +7,14 @@ export type QA = [question: string, answer: string];
 
 export type HolidayGuide = {
   place: string;
+  summary: string;
   description: string;
   keywords: string;
   intro: string;
   trips: [name: string, length: string, plan: string][];
   stay: [area: string, why: string][];
   visa: string;
+  entrySource?: string;
   from: Record<CityId, string>;
   faqs: QA[];
 };
@@ -30,7 +32,8 @@ const keywordsFor = (place: string, extra: string) => [
 export const holidayGuides: Record<string, HolidayGuide> = {
   "bali-tour-packages": {
     place: "Bali",
-    description: "Plan a Bali tour package from Indore, Bhopal, Delhi or Mumbai with hotels, private transfers, Ubud, Kintamani and Nusa Penida. Ask for a custom quote.",
+    summary: "Choose a pool villa in Ubud, a family resort in Nusa Dua or a group trip to Nusa Penida.",
+    description: "Plan a Bali tour package from Indore and Bhopal with hotels, private transfers, Ubud, Kintamani and Nusa Penida. Ask for a custom quote.",
     keywords: keywordsFor("Bali", "Bali private pool villa package, Ubud and Seminyak tour, Nusa Penida tour, Bali visa on arrival for Indians"),
     intro: "Bali works best when you split the stay. Spend a few nights in Ubud for rice terraces, temples and waterfalls, then move south to Seminyak, Kuta or Nusa Dua for the beach. Roads are slow, so one well-placed hotel change saves more time than a long day trip.",
     trips: [
@@ -47,15 +50,43 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       mumbai: "From Mumbai, compare nonstop flights with one-stop options through Singapore or Kuala Lumpur. A one-stop ticket can also let you add a short city break on the way home."
     },
     faqs: [
+      ["Which Bali package is best for a first trip?", "For five nights, spend two in Ubud and three by the beach. Couples can choose a pool villa in Ubud and a Seminyak hotel. Families who prefer one hotel can stay in Nusa Dua and visit Ubud by car."],
       ["How many days are enough for Bali?", "Five nights cover Ubud and one beach area at a comfortable pace. Choose six or seven nights if you want Nusa Penida, the Gili Islands or a slower honeymoon."],
       ["Do Indians need a visa for Bali?", "Yes. Indian tourists can get a 30-day visa on arrival or apply for the e-VOA online before travel. Carry a passport with at least six months' validity and a return ticket."],
       ["What is the best time to visit Bali?", "April to October is the drier season. December to March brings more rain, though showers are often short and hotels outside the holiday weeks are quieter."],
       ["Is vegetarian and Jain food available in Bali?", "Yes. Ubud, Kuta and Seminyak have many vegetarian and Indian restaurants. Tell us about Jain meals in advance so we can plan around your hotel and day tours."]
     ]
   },
+  "sri-lanka-tour-packages": {
+    place: "Sri Lanka",
+    summary: "Combine the tea hills and Galle Fort, or follow a Ramayana route through Kandy and Nuwara Eliya.",
+    description: "Compare Sri Lanka tour packages from Indore and Bhopal. Plan a family holiday, honeymoon or Ramayana tour with a custom itinerary.",
+    keywords: keywordsFor("Sri Lanka", "Kandy Ella Galle itinerary, Sri Lanka Ramayana tour"),
+    intro: "For a first trip, give the hills and the coast two nights each. With only four nights, choose either Kandy or Ella so you spend less of the holiday in the car.",
+    trips: [
+      ["Family holiday", "6 nights", "Pair the gardens in Kandy with a morning at Nine Arch Bridge. Leave the last two nights for the beach and a walk around Galle Fort."],
+      ["Beach honeymoon", "5 nights", "Choose a hillside stay in Ella for two nights and a small beach hotel near Unawatuna for three. Keep a full day free between excursions."],
+      ["Ramayana tour", "4 to 5 nights", "Build a route around Kandy, the Sri Bhakta Hanuman Temple at Ramboda and Seetha Amman Temple near Nuwara Eliya. Share your preferred temple stops before choosing hotels."]
+    ],
+    stay: [["Kandy", "Lake walks and easy access to the temple"], ["Ella", "Hill views and early starts for walks"], ["Unawatuna", "Beach time close to Galle Fort"], ["Negombo", "A convenient overnight stop for a late arrival or early flight"]],
+    visa: "Check the current tourist entry and electronic travel authorisation (ETA) instructions for Indian passport holders before booking. Use your passport details when applying and keep any approval with your travel documents.",
+    entrySource: "https://www.immigration.gov.lk/",
+    from: {
+      indore: "Compare connections from Indore via Mumbai and Bengaluru by arrival time in Colombo. For a late landing, start with a night near Negombo and leave for Kandy after breakfast.",
+      bhopal: "Check the gap between your Bhopal flight and the Colombo departure, especially on separate tickets. If you need an overnight connection, count it separately from your six nights in Sri Lanka.",
+      mumbai: "Look for a morning arrival in Colombo so you can reach Kandy on day one. On the return, a later flight to Mumbai makes it easier to spend the final night on the coast.",
+      delhi: "For an overnight journey from Delhi, ask about early check-in. If the group wants to rest on arrival, start on the coast and follow the itinerary in reverse."
+    },
+    faqs: [
+      ["Which Sri Lanka package is best for a family with young children?", "For fewer hotel changes, split five nights between Kandy and a beach resort. Add Ella when the family is happy with a longer drive through the hills."],
+      ["Can we include a train ride to Ella?", "Ask for a rail option before confirming the hotels. Keep the road transfer as a backup until the train schedule and seats are confirmed."],
+      ["Can we combine a Ramayana tour with a beach stay?", "Yes. Allow two extra nights after Nuwara Eliya for the drive to the coast and a full day at the beach."]
+    ]
+  },
   "singapore-tour-packages": {
     place: "Singapore",
-    description: "Singapore tour packages from Indore, Bhopal, Delhi and Mumbai with Universal Studios, Sentosa, Gardens by the Bay, hotels and visa support. Get a quote.",
+    summary: "Plan around Sentosa and the Night Safari, or extend your stay with a cruise.",
+    description: "Singapore tour packages from Indore and Bhopal with Universal Studios, Sentosa, Gardens by the Bay, hotels and visa support. Get a quote.",
     keywords: keywordsFor("Singapore", "Singapore Malaysia tour package, Universal Studios Singapore package, Sentosa tour, Singapore cruise package, Singapore visa for Indians"),
     intro: "Singapore is one of the easiest first trips abroad for Indian families. Distances are short, the metro is simple and Indian food is easy to find. Three or four nights cover the main sights, and the city pairs well with Malaysia or a cruise.",
     trips: [
@@ -80,7 +111,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "vietnam-tour-packages": {
     place: "Vietnam",
-    description: "Vietnam tour packages from Indore, Bhopal, Delhi and Mumbai covering Hanoi, Ha Long Bay, Da Nang, Hoi An and Ho Chi Minh City. Request a custom quote.",
+    summary: "Choose a Ha Long Bay cruise from Hanoi or a shorter beach break in Da Nang and Hoi An.",
+    description: "Vietnam tour packages from Indore and Bhopal covering Hanoi, Ha Long Bay, Da Nang, Hoi An and Ho Chi Minh City. Request a custom quote.",
     keywords: keywordsFor("Vietnam", "Hanoi Ha Long Bay tour package, Da Nang Golden Bridge tour, Hoi An tour, Ho Chi Minh City package, Phu Quoc package, Vietnam e-visa for Indians"),
     intro: "Vietnam is a long, narrow country, so the route matters more than the number of sights. First-time visitors usually fly between Hanoi, Da Nang and Ho Chi Minh City. With less than a week, two regions are more enjoyable than three.",
     trips: [
@@ -105,7 +137,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "malaysia-tour-packages": {
     place: "Malaysia",
-    description: "Malaysia tour packages from Indore, Bhopal, Delhi and Mumbai with Kuala Lumpur, Genting Highlands, Batu Caves and Langkawi. Request a tailored quote.",
+    summary: "Add a Genting Highlands day trip to Kuala Lumpur or fly on to Langkawi for a beach stay.",
+    description: "Malaysia tour packages from Indore and Bhopal with Kuala Lumpur, Genting Highlands, Batu Caves and Langkawi. Request a tailored quote.",
     keywords: keywordsFor("Malaysia", "Kuala Lumpur tour package, Genting Highlands package, Langkawi honeymoon package, Malaysia Singapore tour package, Malaysia visa for Indians"),
     intro: "Malaysia gives you a modern city, a cool hill resort and island beaches in one trip. Kuala Lumpur and Genting Highlands are the easy first choice for families. Add Langkawi for beaches, or Singapore for a two-country holiday.",
     trips: [
@@ -130,7 +163,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "dubai-tour-packages": {
     place: "Dubai",
-    description: "Dubai tour packages from Indore, Bhopal, Delhi and Mumbai with desert safari, Burj Khalifa, Abu Dhabi, hotels and visa support. Ask for your quote.",
+    summary: "Pair a desert safari with a Marina cruise, or reserve a full day for a family theme park.",
+    description: "Dubai tour packages from Indore and Bhopal with desert safari, Burj Khalifa, Abu Dhabi, hotels and visa support. Ask for your quote.",
     keywords: keywordsFor("Dubai", "Dubai desert safari package, Burj Khalifa tour, Dubai Abu Dhabi tour package, Dubai visa from Indore, Dubai New Year package"),
     intro: "Dubai fits a short holiday because flights from India are quick and most sights can be reached in under an hour. Four nights cover the city, a desert safari and Abu Dhabi. Plan outdoor sights for the morning or evening outside the winter months.",
     trips: [
@@ -155,7 +189,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "thailand-tour-packages": {
     place: "Thailand",
-    description: "Thailand tour packages from Indore, Bhopal, Delhi and Mumbai for Bangkok, Pattaya, Phuket and Krabi with hotels and transfers. Request your quote.",
+    summary: "Compare Bangkok and Pattaya for shopping and nightlife with Phuket and Krabi for island trips.",
+    description: "Thailand tour packages from Indore and Bhopal for Bangkok, Pattaya, Phuket and Krabi with hotels and transfers. Request your quote.",
     keywords: keywordsFor("Thailand", "Bangkok Pattaya tour package, Phuket Krabi package, Thailand group tour, Bangkok flight from Indore, Thailand visa for Indians"),
     intro: "Choose your Thailand route by mood. Bangkok and Pattaya suit a short trip with shopping and nightlife. Phuket and Krabi suit beaches, islands and honeymoons. Trying to fit all four into five days usually means too much time on the road.",
     trips: [
@@ -180,7 +215,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "goa-tour-packages": {
     place: "Goa",
-    description: "Goa tour packages from Indore, Bhopal, Delhi and Mumbai for couples, families and groups. Compare North and South Goa stays and request a custom quote.",
+    summary: "Stay near Anjuna for evenings out or choose a quieter beach resort around Benaulim.",
+    description: "Goa tour packages from Indore and Bhopal for couples, families and groups. Compare North and South Goa stays and request a custom quote.",
     keywords: keywordsFor("Goa", "North Goa package, South Goa resort package, Goa beach resort booking, Goa bachelor trip, Goa flight package from Indore"),
     intro: "North Goa has the busy beaches, cafés and nightlife. South Goa has quieter sands and larger resorts. Pick your side first, since crossing the state every day takes time. Four nights let you enjoy one area and still take a day tour.",
     trips: [
@@ -220,12 +256,24 @@ export type CityPage = {
   guideCity?: CityId;
 };
 
-const placeList = "Bali, Singapore, Vietnam, Malaysia, Dubai, Thailand and Goa";
+const placeList = "Bali, Dubai, Vietnam, Sri Lanka, Thailand, Singapore, Malaysia and Goa";
 const cityKeywords = (city: string) => [
   `travel agency in ${city}`, `best travel agency in ${city}`, `travel agent in ${city}`, `tour packages from ${city}`,
   `international tour packages from ${city}`, `honeymoon packages from ${city}`, `family tour packages from ${city}`, `tour operator ${city}`,
-  ...["Bali", "Singapore", "Vietnam", "Malaysia", "Dubai", "Thailand", "Goa"].map(place => `${place} tour package from ${city}`)
+  ...Object.values(holidayGuides).map(({ place }) => `${place} tour package from ${city}`)
 ].join(", ");
+
+export const mpDepartures = [
+  { city: "Indore", advice: "Compare a single ticket with separate bookings for your connecting flight. If you are joining relatives in Mumbai, check that everyone leaves from the same airport.", path: "/travel-agency-in-indore" },
+  { city: "Bhopal", advice: "Compare a flight from Bhopal with a drive to Indore. Include the journey home after the return flight, especially if it lands late.", path: "/travel-agency-for-bhopal" },
+  { city: "Ujjain", advice: "For an early departure from Indore, compare a pickup in Ujjain with a night near the airport. Add extra time if your group is visiting Mahakaleshwar first." },
+  { city: "Jabalpur", advice: "Compare starting at Jabalpur airport with taking an overnight train to your connecting city. Allow time to get from the station to the international terminal." },
+  { city: "Gwalior", advice: "If you travel to Delhi by train, check the arrival station before arranging an airport transfer. For a morning international flight, consider arriving the previous evening." },
+  { city: "Rewa", advice: "If relatives are joining from Satna, compare meeting on the train with meeting at the departure airport. Share both starting points when you enquire." },
+  { city: "Sagar", advice: "Compare the journey to Bhopal with the journey to Jabalpur for your dates. Count the time between reaching the city and checking in at the airport." },
+  { city: "Dewas", advice: "For a shared car to Indore airport, agree on one meeting point in Dewas. Tell us how many large suitcases the group will carry." },
+  { city: "Ratlam", advice: "For Goa, compare rail travel from Ratlam with a flight from Indore. Check the distance from your arrival station to the resort before choosing a beach." }
+];
 
 export const cityPages: CityPage[] = [
   {
@@ -242,6 +290,7 @@ export const cityPages: CityPage[] = [
       ["Start the passport and visa file early", "Check that every passport has at least six months' validity. Match the spelling on tickets, hotels and visa forms, particularly for children."]
     ],
     faqs: [
+      ["How do I choose the best travel agency in Indore for a Bali honeymoon?", "Ask for a day-by-day plan showing the connection from Indore, the exact villa category in Ubud and the beach hotel location. Check whether transfers are private and what happens to your first hotel night if your flight changes."],
       ["Where is the Flexi Global Holidays office in Indore?", "Our head office is at 919, 9th floor, Shekhar Central, Palasia, Indore. Call before you visit so the right person is available for your trip."],
       ["Which international trips are popular from Indore?", "Thailand, Dubai, Bali, Singapore, Vietnam and Malaysia are good choices for a first or second trip abroad. The best fit depends on your dates, visa time and flight connection."],
       ["Can you arrange a customised tour from Indore?", "Yes. Send your travel dates, number of people, hotel preference and meal needs. We will suggest a route and share a quote for your group."]
@@ -261,6 +310,7 @@ export const cityPages: CityPage[] = [
       ["Plan group trips from several towns", "Travellers from Sehore, Vidisha, Raisen or Hoshangabad can meet in Bhopal or join at the international airport. Share each person's starting point with the enquiry."]
     ],
     faqs: [
+      ["Which tour package is best for a short break from Bhopal?", "For three nights, compare a Goa train or flight with your hotel check-in time. With four or five nights, consider Dubai or Bangkok if your connections leave enough time for sightseeing. For Bali, allow at least five nights on the island."],
       ["Do you provide travel services in Bhopal?", "Yes. We plan flights, hotels, transfers and visa support for Bhopal travellers by phone, email and WhatsApp. Our nearest office is in Palasia, Indore, if you prefer to meet."],
       ["Can I travel abroad directly from Bhopal?", "International services from Bhopal are limited and seasonal. Most travellers connect through Delhi or Mumbai. We check the current options for your dates."],
       ["Do you arrange trains as well as flights to Goa?", "Share your preferred way to travel. We can plan the hotel, transfers and sightseeing around either a flight or a train arrival in Goa."]
@@ -299,6 +349,7 @@ export const cityPages: CityPage[] = [
       ["Choose how you reach Goa", "Flights save time, trains work well for a long weekend and a road trip gives you stops along the Konkan. Pick your hotel area after you decide how you will arrive."]
     ],
     faqs: [
+      ["How should I compare international tour packages from Mumbai?", "Compare the actual nights at the destination, especially for overnight flights. For Vietnam, check whether the itinerary includes internal flights. For Thailand, look at island transfers and the last boat time before booking your return flight."],
       ["Where is your Mumbai branch?", "Our branch is at A-704, Sai Shraddha CHS Phase 1, Dahisar East, Mumbai. Please call before visiting."],
       ["Which trips are easy from Mumbai for a first holiday abroad?", "Dubai, Singapore and Thailand are simple first trips with frequent flights and plenty of Indian food. Bali and Vietnam are good if you have five nights or more."],
       ["Do you plan company trips from Mumbai?", "Yes. We plan incentive trips, offsites and exhibition travel. Share your group size, dates and any meeting or dinner needs."]
@@ -306,16 +357,16 @@ export const cityPages: CityPage[] = [
   },
   {
     id: "madhya-pradesh", city: "Madhya Pradesh", path: "/tour-packages-from-madhya-pradesh",
-    title: "Tour Packages from Madhya Pradesh | MP Travel Agency",
-    heading: "Tour packages from Madhya Pradesh with one local travel team",
-    description: `Travel agency in MP for ${placeList} tours. Plan from Indore, Bhopal, Ujjain, Gwalior, Jabalpur and other cities with Flexi Global Holidays.`,
+    title: "Tour Packages from Madhya Pradesh | Indore & Bhopal",
+    heading: "International and Goa tour packages from Madhya Pradesh",
+    description: "Plan Bali, Dubai, Thailand, Vietnam, Sri Lanka and Goa trips from Madhya Pradesh. Compare departures from Indore, Bhopal, Ujjain, Jabalpur and Gwalior.",
     keywords: cityKeywords("Madhya Pradesh") + ", MP travel agency, best travel agency in MP, tour packages from Ujjain, tour packages from Gwalior, tour packages from Jabalpur",
-    intro: `Flexi Global Holidays has its head office in Indore and helps travellers across Madhya Pradesh plan ${placeList} trips. The right starting airport depends on where you live, so we look at the whole journey and not only the international flight.`,
+    intro: "Our Indore team compares the journey from your home to the airport, flight connections and hotel check-in times. Family members leaving from different MP cities can join the same holiday.",
     service: "Meet us in Indore, or plan online from Bhopal, Ujjain, Gwalior, Jabalpur, Sagar, Rewa, Ratlam or any other city in the state.",
     planning: [
-      ["Western MP: start with Indore", "Ujjain, Dewas, Dhar, Ratlam, Khargone and Khandwa are usually best served by Indore airport. Add enough road time before an early departure."],
-      ["Central MP: compare Bhopal and Indore", "Sehore, Vidisha, Raisen and Hoshangabad travellers can compare both airports. Pick the one with the better complete connection."],
-      ["Gwalior, Jabalpur and Rewa", "Gwalior travellers can often reach Delhi by train or road. From Jabalpur and Rewa, compare a local flight with a rail journey to a larger airport."]
+      ["Three or four nights", "For Goa, match your train station or arrival airport to the beach you want. For Dubai, check how much of the first and last day you can spend in the city."],
+      ["Five or six nights", "Choose Bali for a villa and beach stay or Thailand for Bangkok and Pattaya. Allow for a connection from MP before booking a boat trip or an early morning tour."],
+      ["A week or longer", "In Vietnam, fly into Hanoi and return from Ho Chi Minh City to avoid backtracking. In Sri Lanka, allow two nights each for Kandy, Ella and the south coast."]
     ],
     faqs: [
       ["Which cities in Madhya Pradesh do you serve?", "We help travellers across the state, including Indore, Bhopal, Ujjain, Gwalior, Jabalpur, Dewas, Ratlam, Sagar and Rewa. Our office is in Palasia, Indore."],
