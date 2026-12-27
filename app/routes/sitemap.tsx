@@ -1,6 +1,7 @@
 import { mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
 import { chinaplasMainSeoPages, chinaplasSupportSeoPages } from "~/data/chinaplasSeo";
 import { cityPages } from "~/data/holidayGuides";
+import { tripPages } from "~/data/tripPages";
 import type { Route } from "./+types/sitemap";
 import Navigation from "~/componets/Navbar";
 import Footer from "~/components/Footer";
@@ -104,6 +105,7 @@ export default function Sitemap() {
             <div>
               <h2 className="text-2xl font-bold mb-4 text-gray-800">Tour Packages by City</h2>
               <ul className="space-y-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {tripPages.map(page => <li key={page.path}><Link to={page.path} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">{page.label}</Link></li>)}
                 {cityPages.map(page => <li key={page.path}><Link to={page.path} className="text-blue-600 hover:text-blue-700 hover:underline transition-colors">Tour packages from {page.city}</Link></li>)}
               </ul>
             </div>

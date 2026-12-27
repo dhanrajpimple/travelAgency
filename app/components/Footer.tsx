@@ -2,6 +2,7 @@ import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-react
 import { CONFIG } from '~/config/constants'
 import { exhibitions, eventPath, hub } from '~/data/tradeFair2027'
 import { cityPages, holidayGuides } from '~/data/holidayGuides'
+import { tripPages } from '~/data/tripPages'
 import logoImage from '~/assets/Navlog.png'
 
 export default function Footer() {
@@ -102,6 +103,7 @@ export default function Footer() {
                 { name: 'Holiday Packages', link: '/#destinations' },
                 ...Object.entries(holidayGuides).map(([slug, guide]) => ({ name: `${guide.place} Tour Packages`, link: `/packages/${slug}` })),
                 ...cityPages.map(page => ({ name: `Tours from ${page.city}`, link: page.path })),
+                ...tripPages.map(page => ({ name: page.label, link: page.path })),
                 { name: 'Trade Fairs', link: '/trade-fair' },
                 { name: '2027 Exhibition Packages', link: hub },
                 ...exhibitions.map(event => ({ name: event.name, link: eventPath(event) })),

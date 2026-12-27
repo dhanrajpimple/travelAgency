@@ -17,10 +17,11 @@ function check(condition, ...details) {
 }
 check(new Set(urls).size === urls.length, "Duplicate URLs in sitemap");
 check((await (await get(origin+"/robots.txt")).text()).includes("Sitemap: "+origin+"/sitemap.xml"), "Missing sitemap declaration");
-const packages = ["bali", "dubai", "vietnam", "sri-lanka", "goa", "thailand"];
+const packages = ["bali", "dubai", "vietnam", "sri-lanka", "goa", "thailand", "singapore", "malaysia"];
 const mpHub = "/tour-packages-from-madhya-pradesh";
 const mpCities = ["/travel-agency-in-indore", "/travel-agency-for-bhopal"];
-for (const path of [mpHub, ...mpCities, "/trade-fair-tours/from/indore", "/trade-fair-tours/from/bhopal"]) {
+const tripPages = ["/international-tour-packages-from-indore", "/international-tour-packages-from-bhopal", "/honeymoon-packages-from-indore"];
+for (const path of [mpHub, ...mpCities, ...tripPages, "/trade-fair-tours/from/indore", "/trade-fair-tours/from/bhopal"]) {
   check(urls.includes(origin+path), "Missing regional page", path);
 }
 for (const place of packages) {
@@ -37,6 +38,9 @@ for (const url of urls) {
   const html = await response.text();
   if (url === origin+"/") {
     check(!html.includes("All MP departures") && !html.includes("Popular tour packages from Madhya Pradesh"), "Regional homepage content");
+  }
+  if (tripPages.some(path => url === origin+path)) {
+    for (const place of packages) check(html.includes('href="/packages/'+place+'-tour-packages"'), "Missing destination link", place, url);
   }
   if (url === origin+mpHub) {
     for (const city of mpCities) check(html.includes('href="'+city+'"'), "Missing city link", city);

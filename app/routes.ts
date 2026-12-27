@@ -2,10 +2,12 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 import { gulfood, pages } from "./data/tradeFair2027";
 import { cityPages } from "./data/holidayGuides";
+import { tripPages } from "./data/tripPages";
 
 export default [
   ...pages.map(({ path }) => route(path.slice(1), "routes/exhibition-2027.tsx", { id: "exhibition2027/" + path.slice(1) })),
   ...cityPages.map(({ id, path }) => route(path.slice(1), "routes/travel-agency.tsx", { id: "travelAgency/" + id })),
+  ...tripPages.map(({ path }) => route(path.slice(1), "routes/trip-page.tsx", { id: "tripPage" + path })),
   index("routes/home.tsx"),
   route("contact", "routes/contact.tsx"),
   route("terms", "routes/terms.tsx"),

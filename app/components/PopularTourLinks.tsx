@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { cityPages, holidayGuides } from "~/data/holidayGuides";
+import { tripPages } from "~/data/tripPages";
 import { getPackageBySlug } from "~/data/packages";
 
 export default function PopularTourLinks({ heading = "Popular tour packages from Indore, Bhopal, Delhi and Mumbai", city }: { heading?: string; city?: string }) {
@@ -7,7 +8,7 @@ export default function PopularTourLinks({ heading = "Popular tour packages from
     <div className="max-w-7xl mx-auto px-4">
       <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">{heading}</h2>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {Object.entries(holidayGuides).filter(([slug]) => city || slug !== "sri-lanka-tour-packages").map(([slug, guide]) => {
+        {Object.entries(holidayGuides).map(([slug, guide]) => {
           const pkg = getPackageBySlug(slug);
           return <Link key={slug} to={`/packages/${slug}`} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
             {pkg && <img src={pkg.images[0].replace("w=1200", "w=600")} alt={`${guide.place} tour package`} loading="lazy" className="h-40 w-full object-cover" />}
@@ -20,6 +21,7 @@ export default function PopularTourLinks({ heading = "Popular tour packages from
         })}
       </div>
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        {tripPages.map(page => <Link key={page.path} to={page.path} className="font-semibold text-blue-600 hover:text-blue-700">{page.label} →</Link>)}
         {cityPages.filter(page => page.city !== city).map(page => <Link key={page.path} to={page.path} className="font-semibold text-blue-600 hover:text-blue-700">Tours from {page.city} →</Link>)}
       </div>
     </div>

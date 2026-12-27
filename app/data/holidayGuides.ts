@@ -15,6 +15,7 @@ export type HolidayGuide = {
   stay: [area: string, why: string][];
   visa: string;
   entrySource?: string;
+  reviewed?: string;
   from: Record<CityId, string>;
   faqs: QA[];
 };
@@ -69,7 +70,7 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       ["Ramayana tour", "4 to 5 nights", "Build a route around Kandy, the Sri Bhakta Hanuman Temple at Ramboda and Seetha Amman Temple near Nuwara Eliya. Share your preferred temple stops before choosing hotels."]
     ],
     stay: [["Kandy", "Lake walks and easy access to the temple"], ["Ella", "Hill views and early starts for walks"], ["Unawatuna", "Beach time close to Galle Fort"], ["Negombo", "A convenient overnight stop for a late arrival or early flight"]],
-    visa: "Check the current tourist entry and electronic travel authorisation (ETA) instructions for Indian passport holders before booking. Use your passport details when applying and keep any approval with your travel documents.",
+    visa: "Indian tourists need an approved electronic travel authorisation (ETA) before flying to Sri Lanka. The 30-day tourist ETA is reported to be free for Indians since May 2026, but you still have to apply. Use your passport details when applying and keep any approval with your travel documents.",
     entrySource: "https://www.immigration.gov.lk/",
     from: {
       indore: "Compare connections from Indore via Mumbai and Bengaluru by arrival time in Colombo. For a late landing, start with a night near Negombo and leave for Kandy after breakfast.",
@@ -147,7 +148,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       ["Malaysia and Singapore", "6 to 7 nights", "Kuala Lumpur, Genting Highlands and Singapore, travelling one way between the two countries."]
     ],
     stay: [["Bukit Bintang", "Shopping, food streets and family hotels"], ["KLCC", "Close to the Petronas Towers and the park"], ["Genting Highlands", "Theme parks and cool weather"], ["Langkawi", "Beach resorts and island tours"]],
-    visa: "Malaysia's visa exemption for Indian tourists was published as valid until 31 December 2026. For travel in 2027, confirm the current rule with Malaysian immigration or the High Commission before booking. Visitors also file the free Malaysia Digital Arrival Card (MDAC) within three days before arrival.",
+    visa: "Malaysia's visa-free entry for Indian tourists ends on 31 December 2026. From 1 January 2027, reports of the immigration notice say Indian passport holders must get a visa through the MyVISA portal before arrival. Confirm the current process with Malaysian immigration or the High Commission before booking. Visitors also file the free Malaysia Digital Arrival Card (MDAC) within three days before arrival.",
+    reviewed: "27 December 2026",
     from: {
       indore: "From Indore, connect to Kuala Lumpur through Delhi, Mumbai, Bengaluru, Hyderabad or Chennai. Southern hubs can have useful timings, so do not limit the search to Delhi and Mumbai.",
       bhopal: "Bhopal travellers can connect through Delhi, Mumbai, Bengaluru or Hyderabad. Compare the total travel time and baggage allowance, as some low-cost fares do not include checked bags.",
@@ -156,7 +158,7 @@ export const holidayGuides: Record<string, HolidayGuide> = {
     },
     faqs: [
       ["How many days are enough for Malaysia?", "Four nights are enough for Kuala Lumpur and Genting Highlands. Plan six nights if you add Langkawi, or six to seven with Singapore."],
-      ["Do Indians need a visa for Malaysia in 2027?", "The published exemption for Indian tourists ran until 31 December 2026. Check the latest official notice before booking 2027 travel. The MDAC arrival form is required separately."],
+      ["Do Indians need a visa for Malaysia in 2027?", "Yes. The visa exemption ends on 31 December 2026, and Indian tourists are expected to apply through the MyVISA portal for travel from 1 January 2027. Check the latest official notice before booking. The MDAC arrival form is required separately."],
       ["Is it better to stay in Genting or visit for the day?", "A day trip suits most short holidays. Stay one night if your children want the theme parks or you would like a slower evening in the hills."],
       ["What is the best time to visit Malaysia?", "Kuala Lumpur can be visited all year. Langkawi is usually driest from about December to March, which also makes it a busy season."]
     ]
@@ -278,8 +280,8 @@ export const mpDepartures = [
 export const cityPages: CityPage[] = [
   {
     id: "indore", guideCity: "indore", city: "Indore", path: "/travel-agency-in-indore",
-    title: "Tour Packages from Indore | Travel Agency Office in Palasia",
-    heading: "Tour packages from Indore, planned by a local travel agency",
+    title: "Travel Agency in Indore, Palasia | Tour Packages from Indore",
+    heading: "Travel agency in Indore for holiday and tour packages",
     description: `Flexi Global Holidays is a travel agency in Palasia, Indore. Plan ${placeList} trips with flights, hotels, transfers and visa support.`,
     keywords: cityKeywords("Indore") + ", travel agency in Palasia Indore, visa agent in Indore",
     intro: `Our head office is in Shekhar Central, Palasia, so you can discuss your trip in person, by phone or on WhatsApp. We plan ${placeList} holidays for couples, families, friends and company groups from Indore.`,
@@ -298,7 +300,7 @@ export const cityPages: CityPage[] = [
   },
   {
     id: "bhopal", guideCity: "bhopal", city: "Bhopal", path: "/travel-agency-for-bhopal",
-    title: "Tour Packages from Bhopal | Travel Agency for Bhopal Travellers",
+    title: "Travel Agency for Bhopal | Tour Packages from Bhopal",
     heading: "Tour packages from Bhopal for families, couples and groups",
     description: `Planning a trip from Bhopal? Flexi Global Holidays arranges ${placeList} packages with flights, hotels, transfers and visa support.`,
     keywords: cityKeywords("Bhopal") + ", travel agent for Bhopal, visa assistance Bhopal",

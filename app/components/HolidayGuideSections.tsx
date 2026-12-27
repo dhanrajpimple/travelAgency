@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { CONFIG } from "~/config/constants";
 import { cityPages, departureCities, guidesReviewed, holidayGuides, type HolidayGuide } from "~/data/holidayGuides";
+import { tripPages } from "~/data/tripPages";
 import type { Package } from "~/data/packages";
 import FaqList, { breadcrumbSchema, faqSchema, PageGraph } from "./FaqList";
 import TripEnquiryForm from "./TripEnquiryForm";
@@ -38,6 +39,7 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
     <section className={card}>
       <h2 className={heading}>{place} tour packages from Madhya Pradesh</h2>
       <p className="mb-5 text-gray-700">Leaving from Ujjain, Jabalpur, Gwalior or another MP city? <Link to="/tour-packages-from-madhya-pradesh#departures" className="font-semibold text-blue-700 hover:underline">Compare starting points in Madhya Pradesh →</Link></p>
+      <p className="mb-5 flex flex-wrap gap-x-6 gap-y-2">{tripPages.filter(page => page.rows.some(([slug]) => slug === pkg.slug)).map(page => <Link key={page.path} to={page.path} className="font-semibold text-blue-600 hover:text-blue-700">{page.label} →</Link>)}</p>
       {[true, false].map(regional => <div key={String(regional)}>
         {!regional && <h2 className="my-5 text-xl font-bold text-gray-800">Other departure cities</h2>}
         <div className="grid gap-5 md:grid-cols-2">
@@ -59,7 +61,7 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
       <section className={card}>
         <h2 className={heading}>{place === "Goa" ? "Travel documents for Goa" : `${place} visa for Indian travellers`}</h2>
         <p className="leading-relaxed text-gray-700">{guide.visa}</p>
-        <p className="mt-3 text-sm text-gray-500">{guide.entrySource ? <a href={guide.entrySource} className="text-blue-700 underline">Sri Lanka Department of Immigration and Emigration</a> : `Reviewed ${guidesReviewed}.`} Entry rules can change, so confirm them with the official authority before you book.</p>
+        <p className="mt-3 text-sm text-gray-500">{guide.entrySource ? <a href={guide.entrySource} className="text-blue-700 underline">Sri Lanka Department of Immigration and Emigration</a> : `Reviewed ${guide.reviewed ?? guidesReviewed}.`} Entry rules can change, so confirm them with the official authority before you book.</p>
         {place !== "Goa" && <Link to="/visa" className="mt-3 inline-block font-semibold text-blue-600 hover:text-blue-700">See our visa services →</Link>}
       </section>
     </div>
