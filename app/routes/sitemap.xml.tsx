@@ -46,12 +46,14 @@ export async function loader() {
   // Blog post routes
   const blogRoutes = blogPosts.map(post => ({
     path: `/blog/${post.slug}`,
+    lastModified: post.updated,
     priority: "0.6",
     changefreq: "monthly"
   }));
 
   const cphiGuideRoutes = supportSeoPages.map((page) => ({
     path: `/guides/${page.slug}`,
+    lastModified: page.updated,
     priority: "0.8",
     changefreq: "weekly",
   }));

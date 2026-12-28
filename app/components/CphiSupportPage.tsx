@@ -4,7 +4,7 @@ import Footer from "~/components/Footer";
 import FloatingEnquiryWidget from "~/components/FloatingEnquiryWidget";
 import { CONFIG } from "~/config/constants";
 import type { MainSeoPage, SupportSeoPage } from "~/data/cphiSeo";
-import { getMainSeoPageBySlug, mainSeoPages } from "~/data/cphiSeo";
+import { getMainSeoPageBySlug, mainSeoPages, supportSeoPages } from "~/data/cphiSeo";
 
 export function buildSupportPageSchema(page: SupportSeoPage) {
   return [
@@ -25,6 +25,7 @@ export function buildSupportPageSchema(page: SupportSeoPage) {
       "@type": "Article",
       headline: page.title,
       description: page.metaDescription,
+      ...(page.updated && { dateModified: page.updated }),
       author: {
         "@type": "Organization",
         name: "Flexi Global Holidays",
@@ -50,7 +51,14 @@ export default function CphiSupportPage({ page }: { page: SupportSeoPage }) {
   const primaryLink = targetPage(page.targetPage);
   const supportingLinks = page.internalLinks
     .map((item) => getMainSeoPageBySlug(item))
-    .filter((item): item is MainSeoPage => Boolean(item));
+    .filter((item): item is MainSeoPage => Boolean(item) && item !== primaryLink);
+  // Same topic first, then the guides that follow this one, so every guide gets links from others.
+  const position = supportSeoPages.indexOf(page);
+  const others = [...supportSeoPages.slice(position + 1), ...supportSeoPages.slice(0, position)];
+  const relatedGuides = [
+    ...others.filter((item) => item.category === page.category),
+    ...others.filter((item) => item.category !== page.category),
+  ].slice(0, 5);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-gray-900">
@@ -78,6 +86,20 @@ export default function CphiSupportPage({ page }: { page: SupportSeoPage }) {
                 <p className="mt-3 leading-8 text-gray-700">{page.quickAnswer}</p>
                 <p className="mt-3 leading-8 text-gray-700">{page.costRange}</p>
               </section>
+
+              {page.sections?.map((section) => (
+                <section key={section.heading}>
+                  <h2 className="text-3xl font-bold text-gray-900">{section.heading}</h2>
+                  {section.body.map((text) => (
+                    <p key={text} className="mt-4 leading-8 text-gray-700">{text}</p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-gray-700">
+                      {section.bullets.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  )}
+                </section>
+              ))}
 
               <div className="rounded-3xl bg-[#1A2B4A] p-6 text-white">
                 <h2 className="text-2xl font-bold">Planning a CPHI Frankfurt trip?</h2>
@@ -109,6 +131,11 @@ export default function CphiSupportPage({ page }: { page: SupportSeoPage }) {
               <section>
                 <h2 className="text-3xl font-bold text-gray-900">Related travel guides</h2>
                 <div className="mt-6 space-y-3">
+                  {relatedGuides.map((item) => (
+                    <Link key={item.slug} to={`/guides/${item.slug}`} className="block rounded-2xl border border-gray-100 p-4 text-sm font-semibold text-[#1A2B4A] hover:border-[#D4AF37]">
+                      {item.title}
+                    </Link>
+                  ))}
                   {supportingLinks.map((item) => (
                     <Link key={item.slug} to={item.slug} className="block rounded-2xl border border-gray-100 p-4 text-sm font-semibold text-[#1A2B4A] hover:border-[#D4AF37]">
                       {item.title}

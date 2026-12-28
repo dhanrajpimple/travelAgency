@@ -11,6 +11,9 @@ import { blogRedirects } from "~/data/yearRedirects";
 export function loader({ params }: Route.LoaderArgs) {
   const target = blogRedirects[params.slug];
   if (target) throw redirect(`/blog/${target}`, 301);
+  if (!blogPosts.some(post => post.slug === params.slug)) {
+    throw new Response("Post not found", { status: 404 });
+  }
   return null;
 }
 
@@ -32,7 +35,8 @@ export function meta({ params }: Route.MetaArgs) {
       url: `/blog/${slug}`,
       type: "article",
       image: post.image,
-      publishedTime: publishedDate
+      publishedTime: publishedDate,
+      modifiedTime: post.updated
     });
   }
 
@@ -45,32 +49,52 @@ export function meta({ params }: Route.MetaArgs) {
   });
 }
 
+// Words too common in slugs to show that two posts share a topic
+const commonWords = new Set("2027 a and best booking business companies for from guide in india indian planning the to tour travel trip visitor with".split(" "));
+const topicWords = (slug: string) => slug.split("-").filter(word => !commonWords.has(word));
+
+function relatedPosts(slug: string) {
+  const topic = topicWords(slug);
+  return blogPosts
+    .filter(item => item.slug !== slug)
+    .map(item => ({ item, score: topicWords(item.slug).filter(word => topic.includes(word)).length }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(({ item }) => item);
+}
+
+// Post content is plain text. "## Heading" lines and short lines ending in a colon become headings.
+function PostContent({ content }: { content: string }) {
+  const blocks: { heading: boolean; text: string }[] = [];
+  for (const line of content.split("\n")) {
+    const heading = line.startsWith("## ") || (line.length <= 60 && /^[A-Z].*:$/.test(line));
+    const last = blocks[blocks.length - 1];
+    if (heading) blocks.push({ heading, text: line.replace(/^## |:$/g, "") });
+    else if (last && !last.heading) last.text += "\n" + line;
+    else blocks.push({ heading, text: line });
+  }
+  return blocks.map(({ heading, text }, index) => heading
+    ? <h2 key={index} className="mt-8 mb-3 text-2xl font-bold text-gray-900">{text}</h2>
+    : text.trim() && <div key={index} className="whitespace-pre-wrap text-gray-700 leading-relaxed">{text.trim()}</div>);
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = blogPosts.find(p => p.slug === slug);
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-white">
-        <Navigation />
-        <section className="py-20 text-center">
-          <h1 className="text-4xl font-bold mb-4">Post Not Found</h1>
-          <Link to="/blog" className="text-blue-600 hover:underline">Back to Blog</Link>
-        </section>
-        <Footer />
-      </div>
-    );
-  }
+  if (!post) return null;
 
   const publishedDate = new Date(post.date).toISOString();
+  const related = relatedPosts(post.slug);
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: post.image,
+    image: new URL(post.image, CONFIG.SITE_URL).href,
     datePublished: publishedDate,
-    dateModified: publishedDate,
+    dateModified: post.updated ?? publishedDate,
     author: {
       "@type": "Person",
       name: post.author,
@@ -130,9 +154,7 @@ export default function BlogPost() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8">
               <article className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 prose prose-lg max-w-none">
-                <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">
-                  {post.content}
-                </div>
+                <PostContent content={post.content} />
               </article>
             </div>
 
@@ -185,6 +207,19 @@ export default function BlogPost() {
               )}
             </aside>
           </div>
+
+          {related.length > 0 && (
+            <section className="mt-16">
+              <h2 className="text-2xl font-bold text-gray-900">Related articles</h2>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {related.map(item => (
+                  <Link key={item.slug} to={`/blog/${item.slug}`} className="rounded-2xl border border-gray-100 bg-white p-5 font-semibold text-[#1A2B4A] hover:border-[#D4AF37]">
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-16 text-center">
             <Link

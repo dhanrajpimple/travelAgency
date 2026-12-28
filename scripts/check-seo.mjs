@@ -2,6 +2,7 @@
 import { createRequestHandler } from "react-router";
 import * as build from "../build/server/index.js";
 import { existsSync } from "node:fs";
+import { blogRedirects, guideRedirects } from "../app/data/yearRedirects.ts";
 const handle = createRequestHandler(build, "production");
 const get = url => handle(new Request(url, {headers: {"user-agent": "Googlebot"}}));
 const xml = await (await get("https://localhost/sitemap.xml")).text();
@@ -30,6 +31,17 @@ for (const place of packages) {
   for (const alias of [path+"/details", "/packages/"+place]) {
     const redirect = await get(origin+alias);
     check(redirect.status === 301 && redirect.headers.get("location") === path, "Check redirect", alias);
+  }
+}
+// Unknown pages must be real 404s, and old URLs must reach a live page in one step.
+for (const path of ["/blog/not-a-post", "/guides/not-a-guide", "/packages/not-a-package"]) {
+  check((await get(origin+path)).status === 404, "Expected 404", path);
+}
+for (const [prefix, redirects] of [["/blog/", blogRedirects], ["/guides/", guideRedirects]]) {
+  for (const [from, to] of Object.entries(redirects)) {
+    const redirect = await get(origin+prefix+from);
+    check(redirect.status === 301 && redirect.headers.get("location") === prefix+to, "Check redirect", prefix+from);
+    check(urls.includes(origin+prefix+to) && !urls.includes(origin+prefix+from), "Redirect target not in sitemap", prefix+from);
   }
 }
 for (const url of urls) {
@@ -89,6 +101,7 @@ for (const path of ["/trade-fair", "/trade-fair-tours-2027", "/trade-fair-tours/
 }
 for (const url of urls) check(links.has(new URL(url).pathname), "No internal link", url);
 for (const path of links) {
+  check(!blogRedirects[path.replace("/blog/", "")] && !guideRedirects[path.replace("/guides/", "")], "Link to a redirected page", path);
   if (urls.includes(origin+path) || existsSync("build/client"+path)) continue;
   const res = await get(origin+path);
   check(res.status === 200, "Internal link", res.status, path);

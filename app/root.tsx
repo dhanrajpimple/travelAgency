@@ -261,8 +261,13 @@ export function ErrorBoundary({ error }: { error: unknown }) {
 
   return (
     <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
+      <h1 className="text-4xl font-bold">{message}</h1>
       <p>{details}</p>
+      <p className="mt-6 flex gap-6 font-semibold text-[#1A2B4A] underline">
+        <a href="/">Home</a>
+        <a href="/blog">Travel guides</a>
+        <a href="/contact">Contact us</a>
+      </p>
       {stack && (
         <pre className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>

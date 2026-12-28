@@ -54,6 +54,12 @@ export interface MainSeoPage {
   ctaLine: string;
 }
 
+export interface GuideSection {
+  heading: string;
+  body: string[];
+  bullets?: string[];
+}
+
 export interface SupportSeoPage {
   slug: string;
   keyword: string;
@@ -69,6 +75,8 @@ export interface SupportSeoPage {
   costRange: string;
   internalLinks: MainSeoPage["slug"][];
   faq: FAQItem[];
+  sections?: GuideSection[];
+  updated?: string; // ISO date of the last substantial content change
 }
 
 export const mainSeoPages: MainSeoPage[] = [
@@ -347,6 +355,7 @@ export const mainSeoPages: MainSeoPage[] = [
       "what-to-budget-for-cphi-2027",
       "milan-business-travel-checklist-for-pharma-teams",
       "best-hotels-near-fiera-milano-for-cphi",
+      "how-indian-buyers-prepare-for-cphi-frankfurt",
     ],
     ctaLine: "Share your likely traveller list and we will help you map a budget and travel window for CPHI 2027 before rates move.",
   },
@@ -480,12 +489,12 @@ export const mainSeoPages: MainSeoPage[] = [
       { question: "How do we start?", answer: "Send us your preferred departure city, hotel level, traveller count, and expected travel dates for a customized CPHI Frankfurt quote." },
     ],
     supportSlugs: [
-      "milan-business-hotel-checklist-for-cphi-visitors",
+      "cphi-2027-hotel-booking-guide",
       "italy-visa-processing-time-for-cphi-milan",
       "best-area-to-stay-in-milan-for-cphi",
-      "cphi-milan-flight-routes-from-india",
+      "cphi-frankfurt-flight-routes-from-india",
       "milan-travel-packages-for-pharma-exhibitors",
-      "schengen-insurance-for-cphi-milan-travel",
+      "schengen-insurance-for-cphi-frankfurt",
     ],
     ctaLine: "Share your preferred Frankfurt stay style and we will shape a CPHI Frankfurt package that works for both meetings and budget.",
   },
@@ -556,27 +565,6 @@ export const supportSeoPages: SupportSeoPage[] = [
     ],
   },
   {
-    slug: "business-visa-for-italy-from-india",
-    keyword: "business visa for germany from india",
-    title: "Business Visa for Germany from India for CPHI Frankfurt Travellers",
-    metaTitle: "Business Visa for Germany from India | CPHI Frankfurt Guide",
-    metaDescription: "Learn the key steps for a business visa for Germany from India when travelling to CPHI Frankfurt for pharma exhibition meetings.",
-    targetPage: "/cphi-tour-packages",
-    category: "Visa",
-    primaryQuestion: "What should Indian delegates know about a Germany business visa for CPHI travel?",
-    quickAnswer: "Start early, keep your itinerary consistent, and make sure your company letters, hotel plan, and insurance support the same travel logic.",
-    whyItMatters: "Visa friction often comes from missing clarity, not just missing documents.",
-    checklist: ["Check passport validity.", "Prepare company covering letters.", "Align hotel booking with actual event dates.", "Add travel insurance and financial proof."],
-    costRange: "Visa and documentation costs sit outside base airfare and hotel pricing",
-    internalLinks: ["/cphi-tour-packages", "/cphi-2027"],
-    faq: [
-      { question: "Do I need a confirmed hotel for the visa process?", answer: "A coherent stay plan is usually important for business-travel documentation." },
-      { question: "Can visa timing affect package pricing?", answer: "Yes. Delayed documentation often pushes travellers into more expensive booking windows." },
-      { question: "Can you support company groups?", answer: "Yes. Coordinated travel planning helps companies keep document logic consistent across delegates." },
-      { question: "Should first-time travellers start earlier?", answer: "Yes. Extra time reduces stress and allows room for appointment scheduling." },
-    ],
-  },
-  {
     slug: "best-time-to-book-cphi-milan-flights",
     keyword: "best time to book cphi frankfurt flights",
     title: "Best Time to Book CPHI Frankfurt Flights from India",
@@ -642,65 +630,289 @@ export const supportSeoPages: SupportSeoPage[] = [
   {
     slug: "cphi-2027-hotel-booking-guide",
     keyword: "cphi 2027 hotel booking guide",
-    title: "CPHI 2027 Hotel Booking Guide for Frankfurt Delegates",
-    metaTitle: "CPHI 2027 Hotel Booking Guide | Frankfurt Stay Advice",
-    metaDescription: "Read this CPHI 2027 hotel booking guide to choose better Frankfurt accommodation for the November 2027 pharma event.",
+    title: "CPHI 2027 Hotel Booking Guide: Where to Stay in Frankfurt",
+    metaTitle: "CPHI 2027 Hotel Booking Guide | Frankfurt Areas and Checklist",
+    metaDescription: "Compare Frankfurt hotel areas for CPHI 2027 by commute to Messe Frankfurt, then use our business hotel checklist before you confirm rooms.",
     targetPage: "/cphi-2027",
     category: "Hotels",
-    primaryQuestion: "How should delegates book hotels for CPHI 2027?",
-    quickAnswer: "Book with venue commute, breakfast service, and cancellation policy in mind rather than price alone.",
-    whyItMatters: "Hotel mistakes are one of the most expensive and tiring trade fair travel errors.",
-    checklist: ["Check commute time to Messe Frankfurt.", "Review cancellation terms.", "Look for business-friendly breakfast timing.", "Compare total cost, not just base rate."],
-    costRange: "Rates move with booking window and hotel zone",
-    internalLinks: ["/cphi-2027", "/cphi-milan-tour-packages"],
-    faq: [
-      { question: "Are refundable rooms worth it?", answer: "Often yes, especially for teams waiting on final approvals." },
-      { question: "Should solo travellers share rooms?", answer: "Only if company policy and traveller comfort allow it." },
-      { question: "Do venue-near rooms sell out first?", answer: "Usually the most practical options tighten early." },
-      { question: "Can Flexi shortlist hotels by budget band?", answer: "Yes. We can suggest smart, mid, and premium options." },
+    primaryQuestion: "Where should you stay for CPHI 2027?",
+    quickAnswer: "Stay near the Messe if you have early meetings or stand duty. Choose the area around Frankfurt Hauptbahnhof for the widest transport links, or the city centre if you expect client dinners. Check the route to your entrance before you compare prices.",
+    whyItMatters: "Trade fairs push up demand for Frankfurt hotels. The practical rooms tend to go first, and a cheaper room far out of the city can cost you an hour or more each day.",
+    checklist: [
+      "Check the door-to-door route to your entrance.",
+      "Ask what time breakfast starts on weekdays.",
+      "Read the cancellation and name-change terms.",
+      "Compare the total price, including breakfast and local taxes."
     ],
+    costRange: "Rates rise during major fairs. Ask for two or three options with the same dates and inclusions, so you can compare them fairly.",
+    internalLinks: [
+      "/cphi-2027",
+      "/cphi-milan-tour-packages"
+    ],
+    sections: [
+      {
+        "heading": "Compare Frankfurt hotel areas",
+        "body": [
+          "Messe Frankfurt is on the western side of the city centre, with S-Bahn and U-Bahn stations at the grounds. You do not have to sleep next door to have a short commute."
+        ],
+        "bullets": [
+          "Messe, Westend and Bockenheim: closest to the halls. Good for exhibitors and early starts.",
+          "Gallus and Europaviertel: near the southern side of the grounds. Check which entrance is open to you.",
+          "Hauptbahnhof: a short train ride from the Messe with direct airport trains. Streets vary around the station, so read recent reviews.",
+          "City centre and Sachsenhausen: better for restaurants and client dinners, with a longer morning commute.",
+          "Airport: convenient for a late arrival or early departure, less so for three show days."
+        ]
+      },
+      {
+        "heading": "Getting to the halls",
+        "body": [
+          "From Frankfurt Hauptbahnhof, the S3, S4, S5 and S6 stop at Messe station, and the U4 stops at Festhalle/Messe. Messe Frankfurt is large, so the nearest station depends on your entrance. Once hall plans are published, check the route from the hotel door to the entrance you will use."
+        ]
+      },
+      {
+        "heading": "Business hotel checklist",
+        "body": [
+          "Ask the hotel, or ask us to ask, before you confirm."
+        ],
+        "bullets": [
+          "A desk and reliable Wi-Fi in the room",
+          "Breakfast early enough for your first meeting",
+          "Reception open when your flight arrives",
+          "Twin rooms with two separate beds, if colleagues are sharing",
+          "Luggage storage on the last day",
+          "Vegetarian or Jain breakfast options, if your team needs them",
+          "An invoice in your company's name with the details your accounts team needs"
+        ]
+      },
+      {
+        "heading": "How many nights to book",
+        "body": [
+          "Most visitors need four nights, checking in on 8 November and leaving on 12 November 2027. Exhibitors usually need more, depending on stand build-up and breakdown. Keep hotel dates the same as the dates in your visa application, insurance and flight reservation."
+        ]
+      },
+      {
+        "heading": "Booking for a group",
+        "body": [
+          "Block rooms early and agree on a release date, which is the last day you can return rooms without paying. Ask how many name changes are allowed, because delegates often change. Keep the team in one hotel if you can. If you have to split, put stand staff closest to the Messe."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "How early should I book a hotel for CPHI 2027?",
+        "answer": "Book as soon as your dates are clear, ideally several months ahead. Choose a cancellable rate while visas and approvals are pending."
+      },
+      {
+        "question": "Is it better to stay near the Messe or in the city centre?",
+        "answer": "Stay near the Messe for early starts and stand duty. The city centre suits teams with evening meetings. The Hauptbahnhof area is a compromise between the two."
+      },
+      {
+        "question": "Do I need a hotel booking for the visa?",
+        "answer": "The visa file normally needs proof of accommodation for your stay. Use a booking you can cancel until the visa is issued."
+      },
+      {
+        "question": "Can we stay outside Frankfurt to save money?",
+        "answer": "Yes. Offenbach, Mainz and Wiesbaden have rail links to Frankfurt. Add the daily travel time and ticket cost before deciding."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "cphi-2027-visa-documents-for-indian-delegates",
     keyword: "cphi 2027 visa documents for indian delegates",
-    title: "CPHI 2027 Visa Documents for Indian Delegates",
-    metaTitle: "CPHI 2027 Visa Documents | Germany Travel from India",
-    metaDescription: "Prepare CPHI 2027 visa documents for Indian delegates with a simple Germany business travel checklist.",
+    title: "Germany Business Visa for CPHI 2027: Documents and Appointment Tips",
+    metaTitle: "CPHI 2027 Germany Visa from India | Documents and Appointment",
+    metaDescription: "Germany visa guide for Indian CPHI 2027 delegates: when to apply, business documents to prepare, appointment tips and mistakes that delay a file.",
     targetPage: "/cphi-2027",
     category: "Visa",
-    primaryQuestion: "Which visa documents matter most for CPHI 2027 travellers from India?",
-    quickAnswer: "The strongest files show a coherent business purpose, confirmed travel logic, and dependable financial and company documentation.",
-    whyItMatters: "A clear file reduces confusion and helps the application reflect real business travel intent.",
-    checklist: ["Passport and photo readiness.", "Company covering letter.", "Travel itinerary and stay proof.", "Insurance and financial documents."],
-    costRange: "Documentation quality matters more than chasing last-minute speed",
-    internalLinks: ["/cphi-2027", "/cphi-tour-packages"],
-    faq: [
-      { question: "Can inconsistent dates cause trouble?", answer: "Yes. Documents should support the same travel plan throughout the file." },
-      { question: "Do first-time Schengen travellers need extra guidance?", answer: "Often yes. Early structure is helpful." },
-      { question: "Can group travellers use the same hotel plan?", answer: "Yes, if the booking structure matches the company travel brief." },
-      { question: "Does Flexi help with itinerary planning?", answer: "Yes. Clear itinerary support is part of the travel-planning process." },
+    primaryQuestion: "How do Indian delegates apply for a Germany visa for CPHI 2027?",
+    quickAnswer: "Indian passport holders need a Schengen short-stay visa for a business trip to Germany. You can apply up to six months before travel and no later than 15 days before. Standard processing is 15 days, but it can take up to 45 days if more checks are needed.",
+    whyItMatters: "The 15-day limit is a legal minimum, not a safe plan. You also need time to find an appointment, collect company documents and get your passport back.",
+    checklist: [
+      "Download the current checklist from the German Missions in India.",
+      "Book the appointment before you finish the paperwork.",
+      "Use the same dates and purpose in every document.",
+      "Keep flights and hotels changeable until the visa is issued."
     ],
+    costRange: "Budget for the visa fee, the service charge, insurance and any courier cost. Check current fees on the German mission and visa centre websites.",
+    internalLinks: [
+      "/cphi-2027",
+      "/cphi-tour-packages"
+    ],
+    sections: [
+      {
+        "heading": "When to apply",
+        "body": [
+          "For travel on 8 November 2027, the application window opens on 8 May 2027. We suggest applying in August or September. That leaves room for a longer check without paying for flights and rooms you may not use.",
+          "The dates of the fair do not give your application priority. If several colleagues are travelling, look for appointments early, since they may not all get the same day."
+        ]
+      },
+      {
+        "heading": "Documents to prepare",
+        "body": [
+          "This list helps you start. The German mission's checklist for trade fair visitors is the one that counts, and it can change."
+        ],
+        "bullets": [
+          "Passport issued within the last 10 years, with two blank pages, valid for at least three months after you leave the Schengen area",
+          "Completed and signed application form with photographs that meet the specification",
+          "CPHI visitor or exhibitor pass, or an invitation from a business partner",
+          "Company letter stating your role, the purpose of the trip, the dates and who is paying",
+          "Company registration documents, such as the incorporation and GST certificates",
+          "Personal and company financial documents requested in the checklist",
+          "Flight reservation and accommodation for the whole stay",
+          "Travel medical insurance with at least €30,000 of cover"
+        ]
+      },
+      {
+        "heading": "What the company letter should say",
+        "body": [
+          "Keep it to one page on letterhead. Name the traveller as shown in the passport, their job title and how long they have worked there. State that they will attend CPHI Frankfurt from 9 to 11 November 2027, list the travel dates and say who pays for flights, hotel and daily costs. Have it signed by someone with authority, and include their contact details."
+        ]
+      },
+      {
+        "heading": "Tips for the visa appointment",
+        "body": [
+          "Applications are submitted through the visa centre, where staff collect documents and biometrics. The visa centre does not decide the application."
+        ],
+        "bullets": [
+          "Print the appointment confirmation and arrange papers in checklist order.",
+          "Bring originals and copies.",
+          "Check every name, passport number and date the evening before.",
+          "Be ready to explain what your company does and whom you plan to meet.",
+          "If your fingerprints were taken for a Schengen visa in the last 59 months, mention it. They may be reused."
+        ]
+      },
+      {
+        "heading": "Problems that slow an application",
+        "body": [
+          "Most of these can be fixed before the appointment."
+        ],
+        "bullets": [
+          "Hotel dates that do not match the flight reservation",
+          "Insurance that starts a day late or covers only Germany",
+          "A company letter that does not say who is paying",
+          "Large unexplained deposits in a bank statement",
+          "Applying to Germany when most of the trip is in another Schengen country"
+        ]
+      },
+      {
+        "heading": "If you are visiting more than one country",
+        "body": [
+          "Apply to the country where you will spend the most time for the main purpose of your trip. If the time is equal, apply to the country you enter first. Include every city in the itinerary, including any sightseeing days after CPHI."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "Can Flexi Global Holidays guarantee a visa?",
+        "answer": "No. Only the German mission can decide. We help you organise the itinerary, bookings and documents."
+      },
+      {
+        "question": "Should I buy flight tickets before applying?",
+        "answer": "A reservation is normally safer than a non-refundable ticket. Follow the current checklist on what is accepted."
+      },
+      {
+        "question": "Do exhibitors pay the visa fee?",
+        "answer": "Fee rules can differ for exhibitors who submit their exhibitor pass. Ask the visa centre before the appointment. Visitor passes should not be assumed to qualify."
+      },
+      {
+        "question": "Can I use an existing Schengen visa?",
+        "answer": "Yes, if it is valid for your dates, has entries left and gives you enough days. Check that the visa type allows business visits."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "what-to-budget-for-cphi-2027",
     keyword: "what to budget for cphi 2027",
     title: "What to Budget for CPHI 2027 Travel from India",
-    metaTitle: "What to Budget for CPHI 2027 | India Cost Guide",
-    metaDescription: "See what to budget for CPHI 2027 with Frankfurt hotel, flight, visa and local transport cost planning from India.",
+    metaTitle: "What to Budget for CPHI 2027 | Cost Checklist for Indian Teams",
+    metaDescription: "Build a CPHI 2027 travel budget your finance team can approve, with every cost line, visitor and exhibitor differences, and ways to control spend.",
     targetPage: "/cphi-2027",
     category: "Budget",
-    primaryQuestion: "What is a safe working budget for CPHI 2027 travel?",
-    quickAnswer: "Companies should build an all-in budget that covers flights, hotel, local transport, visa, insurance, and approval flexibility.",
-    whyItMatters: "Under-budgeting creates last-minute compromises that hurt travel quality and event performance.",
-    checklist: ["Build a low and high budget range.", "Separate mandatory and optional costs.", "Plan for group or solo differences.", "Include contingency for hotel rate movement."],
-    costRange: "Working corporate range usually spans economy through premium comfort options",
-    internalLinks: ["/cphi-2027", "/cphi-tour-packages"],
-    faq: [
-      { question: "Should city tax be included?", answer: "Yes. Small extras can distort the final budget if ignored." },
-      { question: "Is transfer spend meaningful?", answer: "It can be, especially for late arrivals or group movement." },
-      { question: "Can hotel class change the budget significantly?", answer: "Yes. It is often the second biggest cost after flights." },
-      { question: "Can Flexi provide budget bands for approval?", answer: "Yes. That is one of the most helpful first steps for companies." },
+    primaryQuestion: "What should a CPHI 2027 travel budget include?",
+    quickAnswer: "Plan for flights, hotel, visa, insurance, local transport, meals, show pass and a contingency. Flights and hotel nights usually make up most of the total, so settle those first.",
+    whyItMatters: "A budget that covers only flights and hotel often needs a second approval later. A complete list avoids that and makes quotes easier to compare.",
+    checklist: [
+      "Fix the number of travellers and nights first.",
+      "Ask for quotes with the same inclusions.",
+      "List costs paid in euros separately.",
+      "Agree on who can approve a fare or hotel change."
     ],
+    costRange: "We do not publish a fixed price, because fares and fair-week hotel rates change. Send us your dates and departure city for an itemised quote.",
+    internalLinks: [
+      "/cphi-2027",
+      "/cphi-tour-packages"
+    ],
+    sections: [
+      {
+        "heading": "Costs to list for each traveller",
+        "body": [
+          "Copy these lines into your approval sheet and mark each one as quoted, estimated or not needed."
+        ],
+        "bullets": [
+          "Return flights, including any domestic feeder",
+          "Checked baggage or excess baggage",
+          "Hotel nights, breakfast and local taxes",
+          "Visa fee, service charge and document costs",
+          "Travel medical insurance",
+          "Airport transfers and local travel",
+          "Lunches, dinners and client hospitality",
+          "CPHI pass, if your category is charged",
+          "Mobile roaming or a local SIM"
+        ]
+      },
+      {
+        "heading": "Visitor and exhibitor budgets differ",
+        "body": [
+          "A visitor usually needs four hotel nights, from 8 to 12 November. Exhibitors should add nights for build-up and breakdown, along with sample freight, stand clothing and extra baggage. Keep the stand, freight and travel budgets separate so an overrun in one is easy to see."
+        ]
+      },
+      {
+        "heading": "Where teams can save",
+        "body": [
+          "Start with choices that do not make the working day harder."
+        ],
+        "bullets": [
+          "Book cancellable rooms early and review rates later.",
+          "Use the S-Bahn and U-Bahn for the daily commute.",
+          "Share airport transfers when flights land close together.",
+          "Choose a hotel rate with breakfast if the team would buy it anyway.",
+          "Send fewer people for more days if meetings cannot fit into one."
+        ]
+      },
+      {
+        "heading": "Where cutting costs can backfire",
+        "body": [
+          "A hotel far outside Frankfurt adds travel time twice a day. Separate flight tickets can leave you paying for a new one after a delay. A non-refundable booking made before visa approval puts the whole amount at risk. Look at these risks as well as the headline price."
+        ]
+      },
+      {
+        "heading": "Set a contingency and an exchange rate",
+        "body": [
+          "Hotels, meals and local travel are paid in euros. Agree on an exchange rate for the approval and note the date you used. Many teams add a contingency of about 10 percent for fare changes, currency movement and small extras. Use your own past trips if you have better figures."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "Can you give one price for the whole trip?",
+        "answer": "Yes. We can quote a package and show what it includes, or separate the flights, hotel and services for your finance team."
+      },
+      {
+        "question": "When should we ask for quotes?",
+        "answer": "Ask for hotel options as soon as you know the group size. Flight quotes become useful once November 2027 schedules are on sale."
+      },
+      {
+        "question": "Does a group always pay less per person?",
+        "answer": "Not always. Groups can share transfers and may get better room terms, but a large block at a busy time can also cost more."
+      },
+      {
+        "question": "Should we pay for a sightseeing extension from the same budget?",
+        "answer": "List it separately. That keeps the business cost clear and makes personal expenses easier to recover."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "milan-business-travel-checklist-for-pharma-teams",
@@ -742,27 +954,6 @@ export const supportSeoPages: SupportSeoPage[] = [
       { question: "Should teams split across hotels?", answer: "Usually not unless availability forces it." },
       { question: "Can you mix room categories in one booking?", answer: "Yes. Many companies choose that for leadership and staff." },
       { question: "Can hotel choice affect meeting attendance?", answer: "Absolutely. Commute stress can reduce punctuality and energy." },
-    ],
-  },
-  {
-    slug: "milan-business-hotel-checklist-for-cphi-visitors",
-    keyword: "frankfurt business hotel checklist for cphi visitors",
-    title: "Frankfurt Business Hotel Checklist for CPHI Visitors",
-    metaTitle: "Frankfurt Business Hotel Checklist | CPHI Visitor Guide",
-    metaDescription: "Use this Frankfurt business hotel checklist when choosing accommodation for CPHI Frankfurt travel from India.",
-    targetPage: "/cphi-milan-tour-packages",
-    category: "Hotels",
-    primaryQuestion: "How do you judge whether a Frankfurt hotel is business-ready for CPHI?",
-    quickAnswer: "A business-ready hotel should make early starts, late returns, and next-day preparation easy for delegates.",
-    whyItMatters: "The right hotel protects focus during a busy exhibition week.",
-    checklist: ["Test commute routes before booking.", "Check desk space and internet quality.", "Review breakfast and check-in timing.", "Avoid false savings from remote locations."],
-    costRange: "Business-ready hotels can cost more but often deliver better event performance",
-    internalLinks: ["/cphi-milan-tour-packages", "/cphi-tour-packages"],
-    faq: [
-      { question: "Is a work desk important?", answer: "Yes. Many delegates need to review leads and notes every evening." },
-      { question: "Should breakfast be included?", answer: "Usually yes. It saves time and gives a smoother morning start." },
-      { question: "Do central locations beat venue access?", answer: "Only if your schedule includes enough city meetings to justify it." },
-      { question: "Can Flexi compare hotel zones?", answer: "Yes. We help travellers balance cost, comfort, and commute." },
     ],
   },
   {
@@ -808,25 +999,87 @@ export const supportSeoPages: SupportSeoPage[] = [
     ],
   },
   {
-    slug: "cphi-milan-flight-routes-from-india",
+    slug: "cphi-frankfurt-flight-routes-from-india",
     keyword: "cphi frankfurt flight routes from india",
-    title: "CPHI Frankfurt Flight Routes from India: What Works Best",
-    metaTitle: "CPHI Frankfurt Flight Routes from India | Delegate Planning Guide",
-    metaDescription: "Compare CPHI Frankfurt flight routes from India with timing, layover and arrival planning tips for pharma travellers.",
+    title: "Flight Routes from India to CPHI Frankfurt 2027",
+    metaTitle: "India to Frankfurt Flights for CPHI 2027 | Routes and Timing",
+    metaDescription: "Compare nonstop and one-stop flights from India to Frankfurt for CPHI 2027, with arrival dates, connection advice and a plan for each departure city.",
     targetPage: "/cphi-milan-tour-packages",
     category: "Flights",
-    primaryQuestion: "What is the best way to choose flight routes from India to Frankfurt for CPHI?",
-    quickAnswer: "Choose routes that protect arrival timing, baggage handling, and recovery before the event rather than only chasing the lowest fare.",
-    whyItMatters: "A poor route can damage the first two days of an expensive business trip.",
-    checklist: ["Reduce risky layovers.", "Check baggage for samples or documents.", "Aim to arrive one day early.", "Keep return change options if possible."],
-    costRange: "Route quality and flexibility affect total airfare more than many travellers expect",
-    internalLinks: ["/cphi-milan-tour-packages", "/cphi-tour-packages"],
-    faq: [
-      { question: "Do direct flights matter?", answer: "If available and affordable, they can reduce fatigue and baggage risk." },
-      { question: "Should groups stay on one airline?", answer: "Often yes for easier coordination." },
-      { question: "Can premium economy be useful?", answer: "Yes. Some travellers find it a good balance for long-haul business trips." },
-      { question: "Can Flexi compare route practicality?", answer: "Yes. We do that as part of package planning." },
+    primaryQuestion: "Which route from India to Frankfurt works best for CPHI?",
+    quickAnswer: "Take a nonstop flight if you live near Delhi or Mumbai and the timing works. From other cities, compare one connection through the Gulf or Europe with a domestic flight to Delhi or Mumbai. Aim to land by 8 November 2027.",
+    whyItMatters: "Frankfurt Airport is close to the exhibition grounds, so the choice of flight matters more than the ground transfer. A late connection can cost you the first morning of a three-day show.",
+    checklist: [
+      "Land by 8 November if your first meeting is on 9 November.",
+      "Keep all flights on one ticket where possible.",
+      "Check the baggage limit on every airline in the itinerary.",
+      "Compare change fees as well as fares."
     ],
+    costRange: "Fares change with the season, airline and booking date. We quote current fares with the baggage and change conditions shown.",
+    internalLinks: [
+      "/cphi-milan-tour-packages",
+      "/cphi-tour-packages"
+    ],
+    sections: [
+      {
+        "heading": "Nonstop or one stop?",
+        "body": [
+          "Air India and Lufthansa have operated nonstop flights between Frankfurt and Delhi or Mumbai. Schedules for November 2027 may differ, so confirm them when booking opens. Airlines generally release seats about 11 to 12 months ahead.",
+          "A nonstop flight removes the risk of missing a connection. A one-stop itinerary can still be the better choice if it leaves from your home city and avoids a separate domestic flight."
+        ]
+      },
+      {
+        "heading": "Planning by departure city",
+        "body": [
+          "Use these as starting points, then compare the total journey time from your office or home."
+        ],
+        "bullets": [
+          "Delhi and Mumbai: compare nonstop flights first, then one-stop fares.",
+          "Hyderabad, Bengaluru, Chennai and Ahmedabad: compare a single connection abroad with a connection in Delhi or Mumbai.",
+          "Pune and Vadodara: compare a local departure with a road transfer to Mumbai or Ahmedabad.",
+          "Indore, Bhopal and Nagpur: ask for a through ticket via Delhi or Mumbai.",
+          "Chandigarh and Baddi: compare a feeder flight with a road transfer to Delhi."
+        ]
+      },
+      {
+        "heading": "Why one ticket matters",
+        "body": [
+          "If all flights are on one booking and a delay makes you miss a connection, the airline normally has to rebook you. With separate tickets, you may have to buy a new one and collect and recheck your bags. A cheap domestic feeder can become expensive this way."
+        ]
+      },
+      {
+        "heading": "Arrival and departure days",
+        "body": [
+          "Germany is four and a half hours behind India in November. Visitors usually do well with an arrival on Monday 8 November and a departure on Friday 12 November. Exhibitors should work back from their stand build-up slot and may need to arrive earlier.",
+          "If you fly home on the evening of 11 November, leave the show with enough time to collect bags from the hotel and clear airport security. A Friday flight is easier if you expect late meetings."
+        ]
+      },
+      {
+        "heading": "From Frankfurt Airport to the show",
+        "body": [
+          "By S-Bahn, take the S8 or S9 to Frankfurt Hauptbahnhof and change to the S3, S4, S5 or S6 for Messe station. Messe Frankfurt gives a journey time of about 15 minutes by car or taxi from the airport. Allow longer during the fair and check for engineering works on the day."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "When should I book flights for CPHI 2027?",
+        "answer": "Start comparing once November 2027 schedules are on sale. Before your visa is approved, choose a reservation or a fare you can change."
+      },
+      {
+        "question": "Can I carry product samples?",
+        "answer": "It depends on the product. Check airline rules and German customs requirements first. Active ingredients, chemicals and medicines may need paperwork or a specialist courier."
+      },
+      {
+        "question": "Should the whole team take the same flight?",
+        "answer": "It makes transfers simpler. If the trip is critical, some companies split the team across two flights so one delay does not affect everyone."
+      },
+      {
+        "question": "Can I fly into another German airport?",
+        "answer": "Yes, but include the onward train and its cost. For most Indian travellers attending only CPHI, Frankfurt is the simplest arrival point."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "milan-travel-packages-for-pharma-exhibitors",
@@ -850,46 +1103,93 @@ export const supportSeoPages: SupportSeoPage[] = [
     ],
   },
   {
-    slug: "schengen-insurance-for-cphi-milan-travel",
-    keyword: "schengen insurance for cphi frankfurt travel",
-    title: "Schengen Insurance for CPHI Frankfurt Travel from India",
-    metaTitle: "Schengen Insurance for CPHI Frankfurt Travel | India Guide",
-    metaDescription: "Understand Schengen insurance for CPHI Frankfurt travel from India and why it should align with your event itinerary.",
+    slug: "schengen-insurance-for-cphi-frankfurt",
+    keyword: "schengen insurance for cphi frankfurt",
+    title: "Schengen Travel Insurance for CPHI Frankfurt 2027",
+    metaTitle: "Schengen Insurance for CPHI Frankfurt 2027 | Cover and Dates",
+    metaDescription: "Check the €30,000 minimum cover, policy dates, territory and exclusions before buying Schengen travel insurance for CPHI Frankfurt from India.",
     targetPage: "/cphi-milan-tour-packages",
     category: "Insurance",
-    primaryQuestion: "Why does Schengen insurance matter for CPHI Frankfurt travel?",
-    quickAnswer: "Insurance supports visa documentation and gives practical protection during international business travel.",
-    whyItMatters: "It is easier to solve insurance early than scramble when visa or travel paperwork is already moving.",
-    checklist: ["Match policy dates to travel dates.", "Check destination coverage.", "Confirm business trip suitability.", "Keep policy proof with visa documents."],
-    costRange: "Usually a small portion of total package cost with high documentation value",
-    internalLinks: ["/cphi-milan-tour-packages", "/cphi-tour-packages"],
-    faq: [
-      { question: "Can insurance be added after flights?", answer: "Yes, though it is often cleaner to include it during planning." },
-      { question: "Does policy duration matter?", answer: "Yes. It should reflect actual travel dates." },
-      { question: "Is insurance only for visa compliance?", answer: "No. It also supports risk management during the trip." },
-      { question: "Can Flexi guide travellers on this step?", answer: "Yes. We help make sure this part of the file is not overlooked." },
+    primaryQuestion: "What insurance do you need for a CPHI Frankfurt visa?",
+    quickAnswer: "A Schengen short-stay visa application needs travel medical insurance with at least €30,000 of cover, valid across the whole Schengen area for your full stay. It should cover emergency treatment, hospital care and repatriation.",
+    whyItMatters: "Insurance is a small part of the trip cost, but a policy with the wrong dates or territory can hold up a visa file. The minimum visa policy also leaves out risks that matter to business travellers.",
+    checklist: [
+      "Check that the certificate shows at least €30,000 of medical cover.",
+      "Check that it names the Schengen area, not only Germany.",
+      "Match the traveller's name to the passport exactly.",
+      "Cover every day from arrival to departure."
     ],
-  },
-  {
-    slug: "cphi-milan-visa-appointment-tips",
-    keyword: "cphi frankfurt visa appointment tips",
-    title: "CPHI Frankfurt Visa Appointment Tips for Indian Delegates",
-    metaTitle: "CPHI Frankfurt Visa Appointment Tips | India Business Travel",
-    metaDescription: "Use these CPHI Frankfurt visa appointment tips to avoid last-minute issues when planning Germany business travel from India.",
-    targetPage: "/cphi-tour-packages",
-    category: "Visa",
-    primaryQuestion: "What should delegates remember before a Germany visa appointment for CPHI Frankfurt?",
-    quickAnswer: "Keep your appointment timing realistic, documents aligned, and travel plan consistent across every page of the application set.",
-    whyItMatters: "Appointment readiness reduces stress and protects the rest of your booking timeline.",
-    checklist: ["Audit documents one day in advance.", "Carry itinerary and company purpose clearly.", "Match names and dates exactly.", "Do not leave hotel logic vague."],
-    costRange: "Good appointment preparation helps avoid expensive last-minute rework",
-    internalLinks: ["/cphi-tour-packages", "/cphi-2027"],
-    faq: [
-      { question: "Should hotel booking be final before the appointment?", answer: "Your stay plan should be clear and consistent with the trip purpose." },
-      { question: "Does business purpose need supporting letters?", answer: "Yes. Company context is important for clarity." },
-      { question: "Can a managed travel desk help?", answer: "Yes. It reduces inconsistency in documents." },
-      { question: "Why not leave this step until later?", answer: "Because later planning often reduces choice and increases pressure." },
+    costRange: "Premiums depend on age, trip length and optional cover. Ask for the policy wording along with the price.",
+    internalLinks: [
+      "/cphi-milan-tour-packages",
+      "/cphi-tour-packages"
     ],
+    sections: [
+      {
+        "heading": "What the visa policy must cover",
+        "body": [
+          "Read the certificate itself, not only the sales page. The visa officer sees the certificate."
+        ],
+        "bullets": [
+          "Medical cover of at least €30,000",
+          "Validity in all Schengen countries",
+          "Emergency medical treatment and hospital care",
+          "Repatriation for medical reasons or in the event of death",
+          "Dates that cover the whole planned stay"
+        ]
+      },
+      {
+        "heading": "Choosing the policy dates",
+        "body": [
+          "A visitor arriving on 8 November and leaving on 12 November 2027 needs cover for all of those days. If you board in India on the evening of 7 November, start the policy that day. Exhibitors should include build-up and breakdown days.",
+          "If you might stay longer for a site visit or a second city, decide before you buy. Changing the trip later can mean changing the policy, hotel booking and flight reservation together."
+        ]
+      },
+      {
+        "heading": "Cover the visa rules do not ask for",
+        "body": [
+          "The Schengen requirement is about medical costs. It does not require cover for a cancelled trip, lost samples or a missed connection. Compare these extras if they matter to your team."
+        ],
+        "bullets": [
+          "Trip cancellation, including the insurer's terms for visa refusal",
+          "Delayed or lost baggage",
+          "Business equipment, laptops and product samples",
+          "Missed connections",
+          "Personal liability"
+        ]
+      },
+      {
+        "heading": "Existing medical conditions and older travellers",
+        "body": [
+          "Policies differ on pre-existing conditions and age limits. Declare conditions honestly and ask the insurer to confirm in writing what is covered. An undeclared condition can lead to a rejected claim."
+        ]
+      },
+      {
+        "heading": "What to carry in Frankfurt",
+        "body": [
+          "Keep the certificate, policy number and 24-hour assistance number on your phone and on paper. Share them with one colleague. Many insurers want you to call the assistance line before planned treatment, so everyone in the group should know the number. In an emergency in Germany, call 112."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "Can I buy insurance before I book flights?",
+        "answer": "Yes, once your travel dates are settled. If the dates change, ask the insurer to reissue the certificate before your visa appointment."
+      },
+      {
+        "question": "Does a corporate travel policy count?",
+        "answer": "It can, if the certificate names the traveller and shows the required cover, territory and dates. Ask your insurer for a visa letter."
+      },
+      {
+        "question": "Will insurance refund the trip if my visa is refused?",
+        "answer": "Only if the policy says so. Many basic policies do not include it, so check the cancellation section before you buy."
+      },
+      {
+        "question": "Does having the right insurance guarantee a visa?",
+        "answer": "No. It meets one requirement. The visa decision rests with the German mission."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "cphi-milan-package-for-small-pharma-team",
@@ -934,25 +1234,93 @@ export const supportSeoPages: SupportSeoPage[] = [
     ],
   },
   {
-    slug: "how-indian-buyers-prepare-for-cphi-milan",
+    slug: "how-indian-buyers-prepare-for-cphi-frankfurt",
     keyword: "how indian buyers prepare for cphi frankfurt",
-    title: "How Indian Buyers Should Prepare for CPHI Frankfurt",
-    metaTitle: "How Indian Buyers Prepare for CPHI Frankfurt | Travel Guide",
-    metaDescription: "A practical guide on how Indian buyers should prepare for CPHI Frankfurt with travel, meeting and budget planning advice.",
+    title: "How Indian Buyers Should Prepare for CPHI Frankfurt 2027",
+    metaTitle: "How Indian Buyers Prepare for CPHI Frankfurt 2027 | Meeting Plan",
+    metaDescription: "A preparation plan for Indian pharma buyers at CPHI Frankfurt 2027: supplier shortlist, meeting requests, questions to ask, daily schedule and follow-up.",
     targetPage: "/cphi-2027",
     category: "Buyer Planning",
-    primaryQuestion: "How should Indian buyers prepare for CPHI Frankfurt beyond travel booking?",
-    quickAnswer: "Prepare the trip, meeting goals, supplier list, and daily exhibition priorities together so the event delivers real business value.",
-    whyItMatters: "Travel planning is strongest when connected to a clear sourcing objective.",
-    checklist: ["Create a priority supplier list.", "Book travel with a buffer day.", "Share goals internally.", "Plan post-show follow-up while travelling."],
-    costRange: "Better preparation improves the value of the same travel spend",
-    internalLinks: ["/cphi-2027", "/cphi-tour-packages"],
-    faq: [
-      { question: "Is a travel buffer day useful for buyers?", answer: "Yes. It helps buyers start the event focused and rested." },
-      { question: "Should the team pre-book meetings?", answer: "Usually yes for important suppliers." },
-      { question: "Can a travel package support business outcomes?", answer: "Yes. Good logistics protect meeting quality." },
-      { question: "Does Flexi plan around business priorities?", answer: "Yes. That is the core idea behind our trade fair approach." },
+    primaryQuestion: "What should an Indian buyer do before CPHI Frankfurt?",
+    quickAnswer: "Decide which products you need to source, shortlist suppliers for each one, and request meetings before you fix your flights. Then use the three show days, 9 to 11 November 2027, for the conversations that are hard to have by email.",
+    whyItMatters: "CPHI covers ingredients, finished dose, contract manufacturing, packaging and machinery across several halls. Buyers who arrive without a shortlist spend much of the first day working out where to go.",
+    checklist: [
+      "Write a one-page sourcing brief for each product.",
+      "Rank suppliers as must meet, useful, or only if time allows.",
+      "Send meeting requests with the product and target market named.",
+      "Print your badge before you travel, as the organiser recommends."
     ],
+    costRange: "Ask for a quote that lists flights, hotel nights, transfers and visa support separately, so your team can approve each part.",
+    internalLinks: [
+      "/cphi-2027",
+      "/cphi-tour-packages"
+    ],
+    sections: [
+      {
+        "heading": "Start with a sourcing brief",
+        "body": [
+          "For each product, write down the specification, expected annual volume, target market and the date you need supply to begin. Share it with your quality and regulatory colleagues before you contact anyone. If they would reject a supplier for missing paperwork, it is better to know that before you give up a meeting slot in Frankfurt."
+        ]
+      },
+      {
+        "heading": "Build a shortlist you can actually visit",
+        "body": [
+          "Three show days fill quickly once you allow for walking between halls, lunch and meetings that overrun. Put your must-meet suppliers on the first two days. Keep the third day for second conversations and for companies you discover at the show.",
+          "Use the organiser's event planner once your registration is confirmed. Check the hall and stand number for each supplier, then group meetings by hall."
+        ]
+      },
+      {
+        "heading": "Questions to take into each supplier meeting",
+        "body": [
+          "Agree on the same questions for every supplier, so you can compare the answers afterwards."
+        ],
+        "bullets": [
+          "Which site would manufacture our product, and when was it last inspected?",
+          "Which regulatory documents can you share for our target market?",
+          "What are the minimum order quantity and normal lead time?",
+          "How are changes to process, site or raw material notified?",
+          "Who will handle samples and technical questions after the show?"
+        ]
+      },
+      {
+        "heading": "A workable schedule for the week",
+        "body": [
+          "This outline suits a buyer whose first meeting is on the morning of 9 November."
+        ],
+        "bullets": [
+          "Monday 8 November: arrive, check in and test the route to the entrance you will use.",
+          "Tuesday 9 November: hold your highest-priority meetings while the team is fresh.",
+          "Wednesday 10 November: meet the remaining shortlisted suppliers and visit alternatives.",
+          "Thursday 11 November: return to the best two or three suppliers with specific questions.",
+          "Friday 12 November: fly home, or stay on for a site visit arranged in advance."
+        ]
+      },
+      {
+        "heading": "Write up meetings the same day",
+        "body": [
+          "Spend 30 minutes each evening recording what was agreed, who owns the next step and when it is due. Send follow-ups before you leave Germany if you can. Suppliers meet many companies during the week, and a short message naming your product helps them remember yours."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "question": "When is CPHI Frankfurt 2027?",
+        "answer": "It runs from 9 to 11 November 2027, Tuesday to Thursday, at Messe Frankfurt. Check the organiser's website before you make non-refundable bookings."
+      },
+      {
+        "question": "How many meetings should a buyer plan per day?",
+        "answer": "There is no fixed number. Leave a gap between meetings in different halls, and keep some time open for suppliers you find at the show."
+      },
+      {
+        "question": "Should buyers arrive a day early?",
+        "answer": "Yes, if the first meeting is on 9 November. Arriving on 8 November gives you time to recover from the flight and absorbs a short delay."
+      },
+      {
+        "question": "Can procurement and quality colleagues travel on different dates?",
+        "answer": "Yes. We can quote separate flights and hotel nights for each traveller within one group plan."
+      }
+    ],
+    updated: "2026-12-28",
   },
   {
     slug: "cphi-milan-travel-agency-india",

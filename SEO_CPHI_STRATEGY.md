@@ -20,27 +20,24 @@
 1. `cphi-milan-travel-cost-from-india`
 2. `cphi-exhibition-italy-packages`
 3. `pharma-expo-milan-hotels`
-4. `business-visa-for-italy-from-india`
-5. `best-time-to-book-cphi-milan-flights`
-6. `cphi-milan-airport-transfer-guide`
-7. `cphi-2027-travel-package-from-india`
-8. `cphi-2027-hotel-booking-guide`
-9. `cphi-2027-visa-documents-for-indian-delegates`
-10. `what-to-budget-for-cphi-2027`
-11. `milan-business-travel-checklist-for-pharma-teams`
-12. `best-hotels-near-fiera-milano-for-cphi`
-13. `milan-business-hotel-checklist-for-cphi-visitors`
-14. `italy-visa-processing-time-for-cphi-milan`
-15. `best-area-to-stay-in-milan-for-cphi`
-16. `cphi-milan-flight-routes-from-india`
-17. `milan-travel-packages-for-pharma-exhibitors`
-18. `schengen-insurance-for-cphi-milan-travel`
-19. `cphi-milan-visa-appointment-tips`
-20. `cphi-milan-package-for-small-pharma-team`
-21. `cphi-milan-visitor-vs-exhibitor-travel-plan`
-22. `how-indian-buyers-prepare-for-cphi-milan`
-23. `cphi-milan-travel-agency-india`
-24. `italy-business-travel-mistakes-cphi-delegates-should-avoid`
+4. `best-time-to-book-cphi-milan-flights`
+5. `cphi-milan-airport-transfer-guide`
+6. `cphi-2027-travel-package-from-india`
+7. `cphi-2027-hotel-booking-guide`
+8. `cphi-2027-visa-documents-for-indian-delegates`
+9. `what-to-budget-for-cphi-2027`
+10. `milan-business-travel-checklist-for-pharma-teams`
+11. `best-hotels-near-fiera-milano-for-cphi`
+12. `italy-visa-processing-time-for-cphi-milan`
+13. `best-area-to-stay-in-milan-for-cphi`
+14. `cphi-frankfurt-flight-routes-from-india`
+15. `milan-travel-packages-for-pharma-exhibitors`
+16. `schengen-insurance-for-cphi-frankfurt`
+17. `cphi-milan-package-for-small-pharma-team`
+18. `cphi-milan-visitor-vs-exhibitor-travel-plan`
+19. `how-indian-buyers-prepare-for-cphi-frankfurt`
+20. `cphi-milan-travel-agency-india`
+21. `italy-business-travel-mistakes-cphi-delegates-should-avoid`
 
 ## Internal linking plan
 

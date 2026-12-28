@@ -24,4 +24,12 @@ export const guideRedirects: Record<string, string> = {
   "cphi-2026-hotel-booking-guide": "cphi-2027-hotel-booking-guide",
   "cphi-2026-visa-documents-for-indian-delegates": "cphi-2027-visa-documents-for-indian-delegates",
   "what-to-budget-for-cphi-2026": "what-to-budget-for-cphi-2027",
+  // Frankfurt guides that still had Milan or Italy in the URL
+  "how-indian-buyers-prepare-for-cphi-milan": "how-indian-buyers-prepare-for-cphi-frankfurt",
+  "schengen-insurance-for-cphi-milan-travel": "schengen-insurance-for-cphi-frankfurt",
+  "cphi-milan-flight-routes-from-india": "cphi-frankfurt-flight-routes-from-india",
+  // Overlapping guides merged into one page per topic
+  "milan-business-hotel-checklist-for-cphi-visitors": "cphi-2027-hotel-booking-guide",
+  "business-visa-for-italy-from-india": "cphi-2027-visa-documents-for-indian-delegates",
+  "cphi-milan-visa-appointment-tips": "cphi-2027-visa-documents-for-indian-delegates",
 };

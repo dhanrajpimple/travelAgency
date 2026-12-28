@@ -69,7 +69,7 @@ export default function Blog() {
           <div className="mb-16 rounded-3xl bg-[#1A2B4A] p-8 text-white shadow-xl">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Featured SEO cluster</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Trade fair guides</p>
                 <h2 className="mt-3 text-3xl font-bold">CPHI 2027 travel guides for Indian business travellers</h2>
                 <p className="mt-4 text-sm leading-7 text-blue-100">
                   Explore our dedicated CPHI tour packages, CPHI 2027, Schengen visa, hotel, and business travel content built for pharma exhibition planning.
@@ -94,7 +94,7 @@ export default function Blog() {
           <div className="mb-16 rounded-3xl bg-[#0D1F38] p-8 text-white shadow-xl">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Featured SEO cluster</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">Trade fair guides</p>
                 <h2 className="mt-3 text-3xl font-bold">CHINAPLAS 2027 travel guides for Indian plastics businesses</h2>
                 <p className="mt-4 text-sm leading-7 text-blue-100">
                   Explore our dedicated CHINAPLAS 2027 tour packages, Shenzhen Bao&apos;an hotel guides, China M visa checklists, and Canton Fair combo resources.

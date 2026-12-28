@@ -514,7 +514,7 @@ export default function CphiPackageTourFromIndia() {
                   { title: "CPHI Frankfurt Travel Cost Guide", slug: "/guides/cphi-milan-travel-cost-from-india" },
                   { title: "CPHI Germany Packages Info", slug: "/guides/cphi-exhibition-italy-packages" },
                   { title: "Best Hotels Near Messe Frankfurt", slug: "/guides/pharma-expo-milan-hotels" },
-                  { title: "Business Visa for Germany Guide", slug: "/guides/business-visa-for-italy-from-india" },
+                  { title: "Business Visa for Germany Guide", slug: "/guides/cphi-2027-visa-documents-for-indian-delegates" },
                   { title: "CPHI Frankfurt Transfer Guide", slug: "/guides/cphi-milan-airport-transfer-guide" }
                 ].map((item) => (
                   <Link 

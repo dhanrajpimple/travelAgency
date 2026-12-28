@@ -1,9 +1,7 @@
 import type { Route } from "./+types/guides.$slug";
-import { Link, useParams, redirect } from "react-router";
+import { useParams, redirect } from "react-router";
 import CphiSupportPage, { buildSupportPageSchema } from "~/components/CphiSupportPage";
 import ChinaplasSupportPage, { buildChinaplasSupportPageSchema } from "~/components/ChinaplasSupportPage";
-import Footer from "~/components/Footer";
-import Navigation from "~/componets/Navbar";
 import { generateSEOTags } from "~/config/seo";
 import { getSupportSeoPageBySlug } from "~/data/cphiSeo";
 import { getChinaplasSupportSeoPageBySlug } from "~/data/chinaplasSeo";
@@ -12,6 +10,9 @@ import { guideRedirects } from "~/data/yearRedirects";
 export function loader({ params }: Route.LoaderArgs) {
   const target = guideRedirects[params.slug];
   if (target) throw redirect(`/guides/${target}`, 301);
+  if (!getSupportSeoPageBySlug(params.slug) && !getChinaplasSupportSeoPageBySlug(params.slug)) {
+    throw new Response("Guide not found", { status: 404 });
+  }
   return null;
 }
 
@@ -69,17 +70,5 @@ export default function GuideRoute() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-      <main className="mx-auto max-w-4xl px-4 py-24 text-center">
-        <h1 className="text-4xl font-bold text-gray-900">Guide not found</h1>
-        <p className="mt-4 text-gray-600">The guide you requested is not available.</p>
-        <Link to="/blog" className="mt-8 inline-block rounded-full bg-[#D4AF37] px-6 py-3 font-semibold text-[#1A2B4A]">
-          Back to Blog
-        </Link>
-      </main>
-      <Footer />
-    </div>
-  );
+  return null;
 }
