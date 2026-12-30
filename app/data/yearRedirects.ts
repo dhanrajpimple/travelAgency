@@ -29,6 +29,7 @@ export const guideRedirects: Record<string, string> = {
   "schengen-insurance-for-cphi-milan-travel": "schengen-insurance-for-cphi-frankfurt",
   "cphi-milan-flight-routes-from-india": "cphi-frankfurt-flight-routes-from-india",
   // Overlapping guides merged into one page per topic
+  "best-area-to-stay-in-milan-for-cphi": "cphi-2027-hotel-booking-guide",
   "milan-business-hotel-checklist-for-cphi-visitors": "cphi-2027-hotel-booking-guide",
   "business-visa-for-italy-from-india": "cphi-2027-visa-documents-for-indian-delegates",
   "cphi-milan-visa-appointment-tips": "cphi-2027-visa-documents-for-indian-delegates",

@@ -1,7 +1,7 @@
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from 'lucide-react'
 import { CONFIG } from '~/config/constants'
 import { exhibitions, eventPath, hub } from '~/data/tradeFair2027'
-import { cityPages, holidayGuides } from '~/data/holidayGuides'
+import { cityPages, featuredGuides } from '~/data/holidayGuides'
 import { tripPages } from '~/data/tripPages'
 import logoImage from '~/assets/Navlog.png'
 
@@ -101,7 +101,7 @@ export default function Footer() {
               {[
                 { name: 'About Us', link: '/about' },
                 { name: 'Holiday Packages', link: '/#destinations' },
-                ...Object.entries(holidayGuides).map(([slug, guide]) => ({ name: `${guide.place} Tour Packages`, link: `/packages/${slug}` })),
+                ...Object.entries(featuredGuides).map(([slug, guide]) => ({ name: `${guide.place} Tour Packages`, link: `/packages/${slug}` })),
                 ...cityPages.map(page => ({ name: `Tours from ${page.city}`, link: page.path })),
                 ...tripPages.map(page => ({ name: page.label, link: page.path })),
                 { name: 'Trade Fairs', link: '/trade-fair' },

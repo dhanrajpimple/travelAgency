@@ -24,6 +24,19 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
       faqSchema(guide.faqs)
     ]} />
 
+    {guide.quote && <section id="package-cost" className={`${card} scroll-mt-28`}>
+      <h2 className={heading}>{place} tour package cost from Indore or Bhopal</h2>
+      <p className="font-semibold text-blue-800">{guide.quote.route}</p>
+      <p className="mt-3 text-gray-700">The sample package excludes airfare. For a total price per person, send your departure city, dates, room sharing preference and children’s ages. Ask for flights and checked baggage to be shown separately.</p>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div><h3 className="font-bold text-gray-800">What changes the price?</h3><p className="mt-2 leading-relaxed text-gray-700">{guide.quote.costs}</p></div>
+        <div><h3 className="font-bold text-gray-800">How flight times affect your itinerary</h3><p className="mt-2 leading-relaxed text-gray-700">{guide.quote.timing}</p></div>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-3">
+        {["Indore", "Bhopal"].map(city => <a key={city} href="#enquiry" onClick={() => setDeparture(city)} className="rounded-full bg-blue-700 px-5 py-3 font-semibold text-white">Get a quote from {city}</a>)}
+      </div>
+    </section>}
+
     <section id="trip-types" className={`${card} scroll-mt-28`}>
       <h2 className={heading}>Which {place} tour package is best for you?</h2>
       <div className="grid gap-5 md:grid-cols-3">
@@ -61,7 +74,7 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
       <section className={card}>
         <h2 className={heading}>{place === "Goa" ? "Travel documents for Goa" : `${place} visa for Indian travellers`}</h2>
         <p className="leading-relaxed text-gray-700">{guide.visa}</p>
-        <p className="mt-3 text-sm text-gray-500">{guide.entrySource ? <a href={guide.entrySource} className="text-blue-700 underline">Sri Lanka Department of Immigration and Emigration</a> : `Reviewed ${guide.reviewed ?? guidesReviewed}.`} Entry rules can change, so confirm them with the official authority before you book.</p>
+        <p className="mt-3 text-sm text-gray-500">{guide.entrySource ? <a href={guide.entrySource} className="text-blue-700 underline">Official entry guidance for {place}</a> : `Reviewed ${guide.reviewed ?? guidesReviewed}.`} Entry rules can change, so confirm them with the official authority before you book.</p>
         {place !== "Goa" && <Link to="/visa" className="mt-3 inline-block font-semibold text-blue-600 hover:text-blue-700">See our visa services →</Link>}
       </section>
     </div>
@@ -70,6 +83,7 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
 
     <section id="enquiry" className={`${card} mx-auto max-w-3xl scroll-mt-28`}>
       <h2 className={heading}>Get a {place} quote</h2>
+      {guide.quote && <p className="mb-4 text-gray-700" aria-live="polite">{departure || "Indore or Bhopal"} to {place} · {trip || guide.quote.route}</p>}
       <TripEnquiryForm tripName={place} initialMessage={`I'm interested in a ${place} tour package.\nTrip type: ${trip}\nDeparture city: ${departure}\nTravel dates:\nNumber of travellers:`} />
     </section>
 

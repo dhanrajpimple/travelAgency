@@ -18,7 +18,8 @@ function check(condition, ...details) {
 }
 check(new Set(urls).size === urls.length, "Duplicate URLs in sitemap");
 check((await (await get(origin+"/robots.txt")).text()).includes("Sitemap: "+origin+"/sitemap.xml"), "Missing sitemap declaration");
-const packages = ["bali", "dubai", "vietnam", "sri-lanka", "goa", "thailand", "singapore", "malaysia"];
+const mpDestinations = ["bali", "dubai", "vietnam", "sri-lanka", "thailand", "malaysia", "europe"];
+const packages = [...mpDestinations, "goa", "singapore"];
 const mpHub = "/tour-packages-from-madhya-pradesh";
 const mpCities = ["/travel-agency-in-indore", "/travel-agency-for-bhopal"];
 const tripPages = ["/international-tour-packages-from-indore", "/international-tour-packages-from-bhopal", "/honeymoon-packages-from-indore"];
@@ -57,6 +58,22 @@ for (const url of urls) {
   if (url === origin+mpHub) {
     for (const city of mpCities) check(html.includes('href="'+city+'"'), "Missing city link", city);
     check(html.match(/<title>.*Madhya Pradesh.*<\/title>/), "Regional title", url);
+  }
+  const main = html.match(/<main[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
+  for (const place of mpDestinations) {
+    const path = "/packages/"+place+"-tour-packages";
+    if ([mpHub, ...mpCities, ...tripPages].includes(new URL(url).pathname)) {
+      check(main.includes('href="'+path+'"'), "Missing contextual package link", place, url);
+    }
+    if (url === origin+path) {
+      check(html.includes('id="package-cost"') && html.includes('href="#package-cost"'), "Missing cost guide", url);
+      check(html.includes('id="enquiry"') && html.includes('action="/contact"'), "Missing enquiry", url);
+      check(html.includes('"@type":"TouristTrip"') && html.includes('"@type":"BreadcrumbList"'), "Missing trip markup", url);
+      check(!html.includes("Visit top attractions and landmarks"), "Placeholder itinerary", url);
+      for (const city of ["Indore", "Bhopal"]) {
+        check(html.includes("Get a quote from "+city) || html.includes("Get a quote from <!-- -->"+city), "Missing city quote", city, url);
+      }
+    }
   }
   if (packages.some(place => url.endsWith("/packages/"+place+"-tour-packages"))) {
     const content = html.replace(/<script[^>]*>.*?<\/script>/gs, "");

@@ -13,6 +13,7 @@ export type HolidayGuide = {
   intro: string;
   trips: [name: string, length: string, plan: string][];
   stay: [area: string, why: string][];
+  quote?: { route: string; costs: string; timing: string };
   visa: string;
   entrySource?: string;
   reviewed?: string;
@@ -30,9 +31,14 @@ const keywordsFor = (place: string, extra: string) => [
   `${place} tour packages from Madhya Pradesh`, extra
 ].join(", ");
 
-export const holidayGuides: Record<string, HolidayGuide> = {
+export const featuredGuides: Record<string, HolidayGuide> = {
   "bali-tour-packages": {
     place: "Bali",
+    quote: {
+      route: "Ubud and South Bali • 5 nights",
+      costs: "Compare a standard room with a private pool villa for just the two Ubud nights. For a Nusa Penida day trip, check whether the boat fare includes hotel pickup, island transport and lunch.",
+      timing: "If you land late in Denpasar, start at the beach and move to Ubud after breakfast. Keep the last night close enough to the airport for your return flight."
+    },
     summary: "Choose a pool villa in Ubud, a family resort in Nusa Dua or a group trip to Nusa Penida.",
     description: "Plan a Bali tour package from Indore and Bhopal with hotels, private transfers, Ubud, Kintamani and Nusa Penida. Ask for a custom quote.",
     keywords: keywordsFor("Bali", "Bali private pool villa package, Ubud and Seminyak tour, Nusa Penida tour, Bali visa on arrival for Indians"),
@@ -60,6 +66,11 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "sri-lanka-tour-packages": {
     place: "Sri Lanka",
+    quote: {
+      route: "Kandy, Ella and Unawatuna • 6 nights",
+      costs: "Compare the driver and vehicle charges for the whole route, including the final airport drop. List temple and garden admission separately, especially for a family travelling with children.",
+      timing: "For a late Colombo arrival, price a separate night in Negombo against shortening the coast stay. A late return flight can preserve the second beach night."
+    },
     summary: "Combine the tea hills and Galle Fort, or follow a Ramayana route through Kandy and Nuwara Eliya.",
     description: "Compare Sri Lanka tour packages from Indore and Bhopal. Plan a family holiday, honeymoon or Ramayana tour with a custom itinerary.",
     keywords: keywordsFor("Sri Lanka", "Kandy Ella Galle itinerary, Sri Lanka Ramayana tour"),
@@ -70,8 +81,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       ["Ramayana tour", "4 to 5 nights", "Build a route around Kandy, the Sri Bhakta Hanuman Temple at Ramboda and Seetha Amman Temple near Nuwara Eliya. Share your preferred temple stops before choosing hotels."]
     ],
     stay: [["Kandy", "Lake walks and easy access to the temple"], ["Ella", "Hill views and early starts for walks"], ["Unawatuna", "Beach time close to Galle Fort"], ["Negombo", "A convenient overnight stop for a late arrival or early flight"]],
-    visa: "Indian tourists need an approved electronic travel authorisation (ETA) before flying to Sri Lanka. The 30-day tourist ETA is reported to be free for Indians since May 2026, but you still have to apply. Use your passport details when applying and keep any approval with your travel documents.",
-    entrySource: "https://www.immigration.gov.lk/",
+    visa: "Indian tourists need an approved electronic travel authorisation (ETA) before flying to Sri Lanka. The 30-day tourist ETA is free for Indian tourists under the May 2026 scheme, but you still have to apply. Use your passport details when applying and keep any approval with your travel documents.",
+    entrySource: "https://www.immigration.gov.lk/pages_s.php?id=60",
     from: {
       indore: "Compare connections from Indore via Mumbai and Bengaluru by arrival time in Colombo. For a late landing, start with a night near Negombo and leave for Kandy after breakfast.",
       bhopal: "Check the gap between your Bhopal flight and the Colombo departure, especially on separate tickets. If you need an overnight connection, count it separately from your six nights in Sri Lanka.",
@@ -112,6 +123,11 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "vietnam-tour-packages": {
     place: "Vietnam",
+    quote: {
+      route: "Hanoi, Ha Long Bay, Da Nang and Ho Chi Minh City • 6 nights",
+      costs: "Ask for the Hanoi to Da Nang and Da Nang to Ho Chi Minh City fares with luggage. Compare the overnight cruise cabin with a day cruise plus a second Hanoi hotel night.",
+      timing: "Allow time for the road journey from Ha Long Bay before the Da Nang flight. If the last suitable flight leaves too early, move the cruise or add a night in Hanoi."
+    },
     summary: "Choose a Ha Long Bay cruise from Hanoi or a shorter beach break in Da Nang and Hoi An.",
     description: "Vietnam tour packages from Indore and Bhopal covering Hanoi, Ha Long Bay, Da Nang, Hoi An and Ho Chi Minh City. Request a custom quote.",
     keywords: keywordsFor("Vietnam", "Hanoi Ha Long Bay tour package, Da Nang Golden Bridge tour, Hoi An tour, Ho Chi Minh City package, Phu Quoc package, Vietnam e-visa for Indians"),
@@ -138,6 +154,11 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "malaysia-tour-packages": {
     place: "Malaysia",
+    quote: {
+      route: "Kuala Lumpur and Genting Highlands • 4 nights",
+      costs: "A day trip to Genting keeps all four nights in Kuala Lumpur. Ask whether the cable car and theme park tickets are separate. For Langkawi, add island flights and checked bags to both sides of the comparison.",
+      timing: "If you fly back from Langkawi via Kuala Lumpur, check terminal changes and baggage collection before choosing the connection to India."
+    },
     summary: "Add a Genting Highlands day trip to Kuala Lumpur or fly on to Langkawi for a beach stay.",
     description: "Malaysia tour packages from Indore and Bhopal with Kuala Lumpur, Genting Highlands, Batu Caves and Langkawi. Request a tailored quote.",
     keywords: keywordsFor("Malaysia", "Kuala Lumpur tour package, Genting Highlands package, Langkawi honeymoon package, Malaysia Singapore tour package, Malaysia visa for Indians"),
@@ -148,8 +169,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       ["Malaysia and Singapore", "6 to 7 nights", "Kuala Lumpur, Genting Highlands and Singapore, travelling one way between the two countries."]
     ],
     stay: [["Bukit Bintang", "Shopping, food streets and family hotels"], ["KLCC", "Close to the Petronas Towers and the park"], ["Genting Highlands", "Theme parks and cool weather"], ["Langkawi", "Beach resorts and island tours"]],
-    visa: "Malaysia's visa-free entry for Indian tourists ends on 31 December 2026. From 1 January 2027, reports of the immigration notice say Indian passport holders must get a visa through the MyVISA portal before arrival. Confirm the current process with Malaysian immigration or the High Commission before booking. Visitors also file the free Malaysia Digital Arrival Card (MDAC) within three days before arrival.",
-    reviewed: "27 December 2026",
+    visa: "Malaysia's visa-free entry for Indian tourists ends on 31 December 2026. Confirm the current process with Malaysian immigration or the High Commission before booking. Visitors also file the free Malaysia Digital Arrival Card (MDAC) within three days before arrival.",
+    entrySource: "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
     from: {
       indore: "From Indore, connect to Kuala Lumpur through Delhi, Mumbai, Bengaluru, Hyderabad or Chennai. Southern hubs can have useful timings, so do not limit the search to Delhi and Mumbai.",
       bhopal: "Bhopal travellers can connect through Delhi, Mumbai, Bengaluru or Hyderabad. Compare the total travel time and baggage allowance, as some low-cost fares do not include checked bags.",
@@ -158,13 +179,18 @@ export const holidayGuides: Record<string, HolidayGuide> = {
     },
     faqs: [
       ["How many days are enough for Malaysia?", "Four nights are enough for Kuala Lumpur and Genting Highlands. Plan six nights if you add Langkawi, or six to seven with Singapore."],
-      ["Do Indians need a visa for Malaysia in 2027?", "Yes. The visa exemption ends on 31 December 2026, and Indian tourists are expected to apply through the MyVISA portal for travel from 1 January 2027. Check the latest official notice before booking. The MDAC arrival form is required separately."],
+      ["Do Indians need a visa for Malaysia in 2027?", "Malaysian immigration lists the Indian exemption through 31 December 2026. For a 2027 arrival, plan for a visa unless the authority confirms an extension. The MDAC arrival form is required separately."],
       ["Is it better to stay in Genting or visit for the day?", "A day trip suits most short holidays. Stay one night if your children want the theme parks or you would like a slower evening in the hills."],
       ["What is the best time to visit Malaysia?", "Kuala Lumpur can be visited all year. Langkawi is usually driest from about December to March, which also makes it a busy season."]
     ]
   },
   "dubai-tour-packages": {
     place: "Dubai",
+    quote: {
+      route: "Dubai and Abu Dhabi • 4 nights",
+      costs: "Compare a shared desert safari with a private vehicle for your group. Check the Burj Khalifa floor and time slot on each quote and price Ferrari World separately from the Abu Dhabi transfer.",
+      timing: "If the flight reaches Dubai after the dhow cruise pickup, move the cruise to the second evening and choose a daytime tower ticket."
+    },
     summary: "Pair a desert safari with a Marina cruise, or reserve a full day for a family theme park.",
     description: "Dubai tour packages from Indore and Bhopal with desert safari, Burj Khalifa, Abu Dhabi, hotels and visa support. Ask for your quote.",
     keywords: keywordsFor("Dubai", "Dubai desert safari package, Burj Khalifa tour, Dubai Abu Dhabi tour package, Dubai visa from Indore, Dubai New Year package"),
@@ -191,6 +217,11 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   },
   "thailand-tour-packages": {
     place: "Thailand",
+    quote: {
+      route: "Bangkok and Pattaya • 4 nights",
+      costs: "Check whether your quote covers both Bangkok airport transfers and the Pattaya drive. Separate the Coral Island boat trip from optional water sports. For Phuket and Krabi, request a separate beach itinerary.",
+      timing: "Check which Bangkok airport appears on each ticket. With an early return flight, stay in Pattaya first and finish in Bangkok to avoid a long drive on departure day."
+    },
     summary: "Compare Bangkok and Pattaya for shopping and nightlife with Phuket and Krabi for island trips.",
     description: "Thailand tour packages from Indore and Bhopal for Bangkok, Pattaya, Phuket and Krabi with hotels and transfers. Request your quote.",
     keywords: keywordsFor("Thailand", "Bangkok Pattaya tour package, Phuket Krabi package, Thailand group tour, Bangkok flight from Indore, Thailand visa for Indians"),
@@ -201,7 +232,8 @@ export const holidayGuides: Record<string, HolidayGuide> = {
       ["Group and corporate trips", "4 nights", "Pattaya or Bangkok with a private coach, meeting space, a gala dinner and group meals."]
     ],
     stay: [["Sukhumvit, Bangkok", "Skytrain access, malls and Indian food"], ["Central Pattaya", "Close to the beach and nightlife"], ["Patong, Phuket", "Lively beach area with many hotels"], ["Ao Nang, Krabi", "Good base for island tours"]],
-    visa: "Thailand changed its entry rules in September 2026. Indian tourists are reported to have a 30-day visa-free stay, reduced from 60 days. Confirm this with the Thai embassy before booking. Everyone must also complete the free Thailand Digital Arrival Card (TDAC) within three days before arrival.",
+    entrySource: "https://newdelhi.thaiembassy.org/en/page/visa",
+    visa: "The Thai embassy lists a 30-day visa exemption for ordinary Indian passport holders visiting for tourism. Confirm this with the Thai embassy before booking. Everyone must also complete the free Thailand Digital Arrival Card (TDAC) within three days before arrival.",
     from: {
       indore: "Air India Express listed nonstop Indore to Bangkok flights in its winter 2026 schedule. Check that the days suit your trip. If they do not, compare connections through Delhi, Mumbai or Kolkata.",
       bhopal: "From Bhopal, one option is to travel to Indore for a nonstop Bangkok flight. Compare the road journey and flight days with a connection from Bhopal through Delhi or Mumbai.",
@@ -211,7 +243,7 @@ export const holidayGuides: Record<string, HolidayGuide> = {
     faqs: [
       ["How many days are enough for Thailand?", "Four or five nights suit Bangkok and Pattaya. Choose six nights or more if you want Phuket and Krabi with Bangkok."],
       ["Is there a direct flight from Indore to Bangkok?", "Air India Express included Indore to Bangkok in its winter 2026 schedule. Flight days can change, so check the dates before fixing your hotels."],
-      ["Do Indians need a visa for Thailand?", "Recent reports say Indian tourists can stay for 30 days without a visa following the September 2026 change. Confirm the rule with the Thai embassy, and complete the TDAC before arrival."],
+      ["Do Indians need a visa for Thailand?", "The Thai embassy allows up to 30 days without a visa for tourism on an ordinary Indian passport. Confirm the rule with the Thai embassy, and complete the TDAC before arrival."],
       ["Phuket or Pattaya: which is better?", "Pattaya is easier for a short Bangkok trip. Phuket has better island tours and beach resorts, and suits couples or a longer stay."]
     ]
   },
@@ -243,6 +275,41 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   }
 };
 
+export const holidayGuides: Record<string, HolidayGuide> = {
+  ...featuredGuides,
+  "europe-tour-packages": {
+    place: "Europe",
+    quote: {
+      route: "Paris and Lucerne • 6 nights",
+      costs: "Compare the cost of returning to Paris by rail with flying home from Zurich. Ask for reserved train seats, mountain excursions and local taxes as separate items so you can compare a group tour with a private itinerary.",
+      timing: "Check your Paris arrival date after the overnight flight. On the way back, compare the first train from Lucerne with your Zurich check-in time before paying for an airport hotel."
+    },
+    summary: "Compare a Paris and Switzerland holiday with a slower Swiss rail trip or a longer route into Italy.",
+    description: "Plan a Europe tour package from Indore or Bhopal. Compare six nights in Paris and Lucerne with Swiss honeymoon and family itineraries, flights and rail costs.",
+    keywords: keywordsFor("Europe", "Switzerland honeymoon, Paris and Switzerland itinerary, Europe family holiday"),
+    intro: "Count your nights in Europe separately from overnight flights out of India. With one week, two hotel bases give you four full sightseeing days and just one day moving between cities.",
+    trips: [
+      ["Paris and Switzerland family tour", "6 nights", "Spend three nights in Paris and three in Lucerne. Choose a lakeside hotel within walking distance of the station to avoid another transfer with luggage."],
+      ["Switzerland honeymoon", "7 nights", "Spend four nights in the Bernese Oberland and three in Lucerne. Keep two possible days open for your mountain excursion so you can choose the clearer morning."],
+      ["France, Switzerland and Italy", "10 nights", "After Paris and Lucerne, add two nights each in Milan and Venice. Compare a flight home from Venice with the cost of returning to Milan by rail."]
+    ],
+    stay: [["Paris near Gare de Lyon", "An easier start for the train to Basel"], ["Lucerne old town", "Walk to the waterfront, boats and station"], ["Zurich Airport", "Consider the last night here for an early flight"]],
+    visa: "For the France and Switzerland route, check Schengen visa requirements before paying for non-refundable travel. For a holiday split equally between these two countries with the same purpose in each, apply through the country you enter first if a visa is required.",
+    entrySource: "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    from: {
+      indore: "Compare Indore to Paris via Mumbai or Delhi with a return from Zurich to Indore. If an overnight flight arrives before hotel check-in, ask the Paris hotel about luggage storage before booking a morning tour.",
+      bhopal: "Check the last flight home to Bhopal from Delhi or Mumbai before choosing the Zurich departure. Compare the cost of a night at the Indian gateway with a later flight out of Europe and one extra night in Zurich.",
+      delhi: "Compare a Paris return fare with flying home from Zurich. Include the train back to Paris and a possible airport hotel in the return fare.",
+      mumbai: "For a late departure from Mumbai, check which calendar day you arrive in Paris before reserving the first hotel night."
+    },
+    faqs: [
+      ["Can we visit Paris and Switzerland in seven days?", "Yes, if you have six nights on the ground. Allow separate time for the flights from Madhya Pradesh and the journey home."],
+      ["Should we buy a Swiss rail pass?", "List the Basel to Lucerne and airport trains, lake boats and mountain rides you plan to take. Compare the individual fares with the pass price plus any remaining supplements."],
+      ["Can we add Italy to a family tour?", "Allow four more nights for Milan and Venice. If school holidays limit you to a week, keep the two-country route or spend the week in Italy."]
+    ]
+  }
+};
+
 export type CityPage = {
   id: string;
   city: string;
@@ -258,7 +325,7 @@ export type CityPage = {
   guideCity?: CityId;
 };
 
-const placeList = "Bali, Dubai, Vietnam, Sri Lanka, Thailand, Singapore, Malaysia and Goa";
+const placeList = "Bali, Dubai, Vietnam, Sri Lanka, Thailand, Singapore, Malaysia, Europe and Goa";
 const cityKeywords = (city: string) => [
   `travel agency in ${city}`, `best travel agency in ${city}`, `travel agent in ${city}`, `tour packages from ${city}`,
   `international tour packages from ${city}`, `honeymoon packages from ${city}`, `family tour packages from ${city}`, `tour operator ${city}`,
@@ -361,7 +428,7 @@ export const cityPages: CityPage[] = [
     id: "madhya-pradesh", city: "Madhya Pradesh", path: "/tour-packages-from-madhya-pradesh",
     title: "Tour Packages from Madhya Pradesh | Indore & Bhopal",
     heading: "International and Goa tour packages from Madhya Pradesh",
-    description: "Plan Bali, Dubai, Thailand, Vietnam, Sri Lanka and Goa trips from Madhya Pradesh. Compare departures from Indore, Bhopal, Ujjain, Jabalpur and Gwalior.",
+    description: "Compare tour packages from Madhya Pradesh to Bali, Malaysia, Vietnam, Sri Lanka, Dubai, Europe and Thailand. Plan flights from Indore or Bhopal.",
     keywords: cityKeywords("Madhya Pradesh") + ", MP travel agency, best travel agency in MP, tour packages from Ujjain, tour packages from Gwalior, tour packages from Jabalpur",
     intro: "Our Indore team compares the journey from your home to the airport, flight connections and hotel check-in times. Family members leaving from different MP cities can join the same holiday.",
     service: "Meet us in Indore, or plan online from Bhopal, Ujjain, Gwalior, Jabalpur, Sagar, Rewa, Ratlam or any other city in the state.",

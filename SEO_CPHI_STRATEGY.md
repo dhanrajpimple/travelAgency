@@ -29,15 +29,14 @@
 10. `milan-business-travel-checklist-for-pharma-teams`
 11. `best-hotels-near-fiera-milano-for-cphi`
 12. `italy-visa-processing-time-for-cphi-milan`
-13. `best-area-to-stay-in-milan-for-cphi`
-14. `cphi-frankfurt-flight-routes-from-india`
-15. `milan-travel-packages-for-pharma-exhibitors`
-16. `schengen-insurance-for-cphi-frankfurt`
-17. `cphi-milan-package-for-small-pharma-team`
-18. `cphi-milan-visitor-vs-exhibitor-travel-plan`
-19. `how-indian-buyers-prepare-for-cphi-frankfurt`
-20. `cphi-milan-travel-agency-india`
-21. `italy-business-travel-mistakes-cphi-delegates-should-avoid`
+13. `cphi-frankfurt-flight-routes-from-india`
+14. `milan-travel-packages-for-pharma-exhibitors`
+15. `schengen-insurance-for-cphi-frankfurt`
+16. `cphi-milan-package-for-small-pharma-team`
+17. `cphi-milan-visitor-vs-exhibitor-travel-plan`
+18. `how-indian-buyers-prepare-for-cphi-frankfurt`
+19. `cphi-milan-travel-agency-india`
+20. `italy-business-travel-mistakes-cphi-delegates-should-avoid`
 
 ## Internal linking plan
 

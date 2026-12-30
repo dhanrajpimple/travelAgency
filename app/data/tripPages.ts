@@ -26,18 +26,19 @@ export const tripPages: TripPage[] = [
     from: "Indore",
     title: "International Tour Packages from Indore | Flexi Global",
     heading: "International tour packages from Indore",
-    description: "Compare international tour packages from Indore to Dubai, Thailand, Bali, Vietnam, Singapore, Malaysia and Sri Lanka by nights, visa and flight route.",
+    description: "Compare international tour packages from Indore to Dubai, Thailand, Bali, Vietnam, Singapore, Malaysia, Europe and Sri Lanka by nights, visa and flight route.",
     keywords: "international tour packages from Indore, foreign tour packages from Indore, international trip from Indore, Dubai tour package from Indore, Thailand tour package from Indore, Bali tour package from Indore",
-    intro: "We plan trips from Indore to seven destinations abroad. This page compares them by the nights you need, the visa and the way you get there, so you can shortlist two before asking for a quote.",
-    compareTitle: "Compare seven international trips from Indore",
+    intro: "We plan trips from Indore to eight destinations abroad. This page compares them by the nights you need, the visa and the way you get there, so you can shortlist two before asking for a quote.",
+    compareTitle: "Compare eight international trips from Indore",
     columns: ["Nights to plan", "Entry for Indian tourists", "Getting there from Indore"],
     rows: [
+      ["europe-tour-packages", "6 to 10", "Check Schengen visa requirements for France and Switzerland", "Compare Paris arrival and Zurich return via Delhi or Mumbai"],
       ["dubai-tour-packages", "4 to 5", "Visa approved before travel", "Check Gulf flights from Indore for your season, then Delhi, Mumbai or Ahmedabad"],
       ["thailand-tour-packages", "4 to 6", "Visa-free for up to 30 days, plus the online arrival card", "Check the Indore to Bangkok flight days first, then Delhi, Mumbai or Kolkata"],
       ["bali-tour-packages", "5 to 7", "Visa on arrival or e-VOA", "One or two stops, usually through Mumbai, Delhi or Bengaluru"],
       ["vietnam-tour-packages", "5 to 7", "E-visa before travel", "Through Delhi, Mumbai or Kolkata. Land in one city and return from another"],
       ["singapore-tour-packages", "3 to 4", "Visa through an authorised agent", "One stop through a metro airport, with southern hubs worth checking"],
-      ["malaysia-tour-packages", "4 to 6", "Visa needed from 1 January 2027", "One stop, often through Chennai, Bengaluru or Hyderabad"],
+      ["malaysia-tour-packages", "4 to 6", "Check visa requirements for arrivals after December 2026", "One stop, often through Chennai, Bengaluru or Hyderabad"],
       ["sri-lanka-tour-packages", "4 to 6", "ETA approved before travel", "Through Mumbai, Bengaluru or Chennai to Colombo"]
     ],
     sections: [
@@ -54,7 +55,7 @@ export const tripPages: TripPage[] = [
     ],
     faqs: [
       ["Which international trip is easiest from Indore?", "Thailand and Dubai are usually the simplest to compare first, because flights from Indore may run in your season and four nights are enough. Check the flying days before you fix your leave."],
-      ["Which countries can Indians visit from Indore without a visa in advance?", "Of the seven on this page, Thailand is visa-free for short tourist stays and Bali offers a visa on arrival. Both still have online arrival formalities. Sri Lanka needs an approved ETA before you fly."],
+      ["Which countries can Indians visit from Indore without a visa in advance?", "Thailand is visa-free for short tourist stays and Bali offers a visa on arrival. Both still have online arrival formalities. Sri Lanka needs an approved ETA before you fly."],
       ["How early should I book an international tour from Indore?", "Allow six to eight weeks for ordinary dates. For Diwali, Christmas and the May school holidays, start three months ahead, since the connecting flight from Indore can fill up as well."],
       ["Can I meet someone in Indore before booking?", "Yes. Our office is at 919, 9th floor, Shekhar Central, Palasia. Call first, and bring passport copies and your preferred dates."]
     ]
@@ -65,18 +66,19 @@ export const tripPages: TripPage[] = [
     from: "Bhopal",
     title: "International Tour Packages from Bhopal | Flexi Global",
     heading: "International tour packages from Bhopal",
-    description: "Plan an international tour from Bhopal. Choose between flying via Delhi, Mumbai or Indore, then compare Dubai, Thailand, Bali, Singapore and Vietnam.",
+    description: "Plan an international tour from Bhopal. Choose between flying via Delhi, Mumbai or Indore, then compare Dubai, Thailand, Bali, Singapore, Vietnam and Europe.",
     keywords: "international tour packages from Bhopal, foreign tour packages from Bhopal, international trip from Bhopal, Dubai tour package from Bhopal, Thailand tour package from Bhopal, Vietnam tour package from Bhopal",
     intro: "From Bhopal, the first decision is where you leave India. The right gateway can save a hotel night and make the return journey easier, so choose it together with the destination.",
     compareTitle: "Match your destination to a gateway",
     columns: ["Nights to plan", "Gateway to check first", "Tip for Bhopal travellers"],
     rows: [
+      ["europe-tour-packages", "6 to 10", "Delhi or Mumbai", "Check the final connection to Bhopal before booking the Zurich return"],
       ["dubai-tour-packages", "4 to 5", "Delhi or Mumbai", "Also compare Gulf flights from Indore if you can travel there by road"],
       ["thailand-tour-packages", "4 to 6", "Indore or Delhi", "The Indore flight only helps if both your outbound and return days match"],
       ["bali-tour-packages", "5 to 7", "Mumbai or Delhi", "Avoid a tight change on the way out. Missing it can cost a villa night"],
       ["vietnam-tour-packages", "6 to 7", "Delhi", "Start in Hanoi and keep the first evening free"],
       ["singapore-tour-packages", "3 to 4", "Delhi or Mumbai", "Get the visa file moving before you buy fixed tickets"],
-      ["malaysia-tour-packages", "4 to 6", "Delhi, Mumbai or Bengaluru", "Indian tourists need a visa from 1 January 2027, so leave time for it"],
+      ["malaysia-tour-packages", "4 to 6", "Delhi, Mumbai or Bengaluru", "For 2027 trips, confirm the visa rules before reserving the island flights"],
       ["sri-lanka-tour-packages", "5 to 6", "Mumbai or Bengaluru", "Spend the first night in Negombo if you land late in Colombo"]
     ],
     sections: [
@@ -104,12 +106,13 @@ export const tripPages: TripPage[] = [
     from: "Indore and Bhopal",
     title: "Honeymoon Packages from Indore & Bhopal | Bali, Goa, Dubai",
     heading: "Honeymoon packages from Indore and Bhopal",
-    description: "Choose a honeymoon package from Indore or Bhopal by wedding month. Compare Bali, Thailand, Dubai, Goa, Vietnam, Sri Lanka, Malaysia and Singapore.",
+    description: "Choose a honeymoon package from Indore or Bhopal by wedding month. Compare Bali, Thailand, Dubai, Goa, Vietnam, Sri Lanka, Malaysia, Europe and Singapore.",
     keywords: "honeymoon packages from Indore, honeymoon packages from Bhopal, international honeymoon packages from Indore, Bali honeymoon package from Indore, Goa honeymoon package from Indore, couple tour packages from Indore",
     intro: "Start with your wedding month, then choose between a villa, a beach and a city. Leave a day between the last function and the flight. You will need it for packing, and it protects the trip if a ceremony runs late.",
     compareTitle: "Honeymoon destinations by month and mood",
     columns: ["Nights to plan", "Good months", "Best for couples who want"],
     rows: [
+      ["europe-tour-packages", "6 to 10", "May to September for Swiss lakes", "Paris cafés, lake cruises and Alpine rail trips"],
       ["bali-tour-packages", "5 to 7", "April to October", "A private pool villa in Ubud and a few beach days"],
       ["thailand-tour-packages", "5 to 6", "November to April for Phuket and Krabi", "Island trips, beach resorts and lively evenings"],
       ["dubai-tour-packages", "4 to 5", "November to March", "A city hotel, a desert dinner and shopping"],

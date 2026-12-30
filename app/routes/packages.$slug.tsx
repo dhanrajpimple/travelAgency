@@ -170,6 +170,7 @@ export default function PackageDetail() {
                 </div>
                 
                 {guide && <nav aria-label="Trip planning" className="mb-6 flex flex-wrap gap-2 text-sm font-semibold text-blue-800">
+                  {guide.quote && <a href="#package-cost" className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Cost and flights</a>}
                   <a href="#trip-types" className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">Compare packages</a>
                   {departureCities.map(([id, city]) => <a key={id} href={`#from-${id}`} className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">From {city}</a>)}
                 </nav>}
@@ -268,14 +269,14 @@ export default function PackageDetail() {
                     to={bookingLink}
                     className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
                   >
-                    Book Now
+                    {guide?.quote ? "Request a custom quote" : "Book Now"}
                   </Link>
                   
                   <Link
-                    to={bookingLink}
+                    to={guide?.quote ? "#package-cost" : bookingLink}
                     className="block w-full bg-gray-200 text-gray-800 text-center py-3 rounded-lg hover:bg-gray-300 transition-colors font-semibold"
                   >
-                    Get Quote
+                    {guide?.quote ? "Flight and cost guide" : "Get Quote"}
                   </Link>
 
                   {!guide && <Link

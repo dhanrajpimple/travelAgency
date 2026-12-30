@@ -4,6 +4,7 @@ import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import { useParams, Link, redirect } from "react-router";
 import { generateSEOTags } from "~/config/seo";
+import { holidayGuides } from "~/data/holidayGuides";
 import { blogPosts } from "~/data/blogData";
 import { CONFIG } from "~/config/constants";
 import { blogRedirects } from "~/data/yearRedirects";
@@ -156,6 +157,17 @@ export default function BlogPost() {
               <article className="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 prose prose-lg max-w-none">
                 <PostContent content={post.content} />
               </article>
+              {post.slug === "best-international-tour-packages-from-india" && (
+                <section className="mt-8 rounded-xl bg-blue-50 p-6">
+                  <h2 className="text-xl font-bold text-gray-900">International holidays from Madhya Pradesh</h2>
+                  <p className="my-3 text-gray-700">Compare flight connections from <Link className="text-blue-700 underline" to="/international-tour-packages-from-indore">Indore</Link> or <Link className="text-blue-700 underline" to="/international-tour-packages-from-bhopal">Bhopal</Link>, then check what each itinerary includes.</p>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {Object.entries(holidayGuides).filter(([, guide]) => guide.quote).map(([slug, guide]) =>
+                      <li key={slug}><Link className="font-semibold text-blue-700 hover:underline" to={`/packages/${slug}#package-cost`}>{guide.place} package costs and flights</Link></li>
+                    )}
+                  </ul>
+                </section>
+              )}
             </div>
 
             <aside className="lg:col-span-4 space-y-8">

@@ -22,6 +22,31 @@ export interface Package {
 
 export const packages: Package[] = [
   {
+    id: "europe-tour-packages",
+    slug: "europe-tour-packages",
+    name: "Europe Tour Packages",
+    category: "international",
+    duration: "6N / 7D",
+    minPax: "Min 2 pax",
+    images: ["https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80&fm=webp"],
+    shortDescription: "Split six nights between Paris and Lucerne. Take the train through Basel and fly home from Zurich to avoid a return journey to Paris.",
+    fullDescription: "A first visit to France and Switzerland with three nights in each country, a day by Lake Lucerne and time for an Alpine excursion.",
+    highlights: ["Eiffel Tower views from Trocadéro", "Seine riverbanks", "Montmartre", "Chapel Bridge", "Lake Lucerne", "Optional Mount Rigi excursion"],
+    itinerary: [
+      { day: 1, title: "Arrive in Paris", description: "Check in and take a short walk along the Seine. Leave timed tickets for the next day." },
+      { day: 2, title: "Eiffel Tower and the Left Bank", description: "Start at Trocadéro, cross the river and visit the tower if you have a reserved slot. Spend the afternoon around Rue Cler." },
+      { day: 3, title: "Louvre or Montmartre", description: "Choose a museum morning or a walk around Sacré-Cœur. Leave time to collect snacks for the train." },
+      { day: 4, title: "Paris to Lucerne", description: "Take the train from Gare de Lyon to Basel and change for Lucerne. Walk across Chapel Bridge before dinner." },
+      { day: 5, title: "Lake Lucerne", description: "Explore the old town and choose a short lake cruise or a visit to the Swiss Museum of Transport." },
+      { day: 6, title: "A day in the Alps", description: "Weather permitting, take a boat to Vitznau and the mountain railway up Rigi. Swap days five and six if the forecast improves." },
+      { day: 7, title: "Depart from Zurich", description: "Allow time for the train to Zurich Airport. For a morning departure, consider moving the final night to Zurich." }
+    ],
+    includes: ["Sample plan for six hotel nights with breakfast", "Paris to Lucerne rail travel via Basel in the proposed quote"],
+    excludes: ["Flights and airport transfers unless quoted", "Visa fees and travel insurance", "Museum tickets, mountain railways and lake cruises", "Lunch, dinner and local taxes"],
+    location: "France and Switzerland",
+    bestTime: "May to September for lake and mountain trips"
+  },
+  {
     id: "sri-lanka-tour-packages",
     slug: "sri-lanka-tour-packages",
     name: "Sri Lanka Tour Packages",

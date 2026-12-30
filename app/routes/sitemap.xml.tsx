@@ -31,7 +31,7 @@ export async function loader() {
   // Package routes
   const packageRoutes = packages.map(pkg => ({
     path: `/packages/${pkg.slug}`,
-    ...(holidayGuides[pkg.slug] && { lastModified: ["malaysia-tour-packages", "sri-lanka-tour-packages"].includes(pkg.slug) ? "2026-12-27" : "2026-12-23" }),
+    ...(holidayGuides[pkg.slug] && { lastModified: holidayGuides[pkg.slug].quote ? "2026-12-30" : "2026-12-23" }),
     priority: holidayGuides[pkg.slug] ? "0.95" : "0.8",
     changefreq: "weekly"
   }));
@@ -85,8 +85,8 @@ export async function loader() {
       changefreq: "weekly",
       lastModified: event?.published ?? (event || kind === "combo" ? "2026-11-27" : "2026-12-17")
     })),
-    ...cityPages.map(({ path, id }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: ["indore", "bhopal", "madhya-pradesh"].includes(id) ? "2026-12-27" : "2026-12-23" })),
-    ...tripPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-27" })),
+    ...cityPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-30" })),
+    ...tripPages.map(({ path }) => ({ path, priority: "0.9", changefreq: "weekly", lastModified: "2026-12-30" })),
     ...cphiLandingRoutes,
     ...chinaplasLandingRoutes,
     ...packageRoutes,
