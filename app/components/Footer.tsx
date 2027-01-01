@@ -33,7 +33,7 @@ export default function Footer() {
             {/* Social Icons */}
             <div className="flex gap-2 sm:gap-3">
               <a 
-                href="https://www.instagram.com/flexiglobalholidays?igsh=dXUxZmh1MmphMjh0 " 
+                href="https://www.instagram.com/flexiglobalholidays?igsh=dXUxZmh1MmphMjh0"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D4AF37] hover:scale-110 active:scale-95 transition-all duration-300 touch-manipulation"
@@ -51,7 +51,7 @@ export default function Footer() {
               </a>
              
               <a 
-                href="https://www.linkedin.com/company/31339407/admin/page-posts/published" 
+                href="https://www.linkedin.com/company/31339407/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D4AF37] hover:scale-110 active:scale-95 transition-all duration-300 touch-manipulation"
@@ -107,6 +107,8 @@ export default function Footer() {
                 { name: 'Trade Fairs', link: '/trade-fair' },
                 { name: '2027 Exhibition Packages', link: hub },
                 ...exhibitions.map(event => ({ name: event.name, link: eventPath(event) })),
+                { name: 'Corporate Events & MICE', link: '/mice' },
+                { name: 'Payment Options', link: '/pay-online' },
                 { name: 'Hotels', link: '/hotels' },
                 { name: 'Visa Services', link: '/visa' },
                 { name: 'Contact Us', link: '/contact' },

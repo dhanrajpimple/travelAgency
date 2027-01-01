@@ -8,8 +8,8 @@ import { generateSEOTags } from "~/config/seo";
 
 export function meta({}: Route.MetaArgs) {
   return generateSEOTags({
-    title: "Pay Online - Secure Payment Gateway | Flexi Global Holidays",
-    description: "Make secure online payments for your travel bookings with Flexi Global Holidays. Safe and encrypted payment gateway supporting all major credit cards, debit cards, UPI, and net banking. 100% secure transactions.",
+    title: "Booking Payment Options | Flexi Global Holidays",
+    description: "Review payment options for your Flexi Global Holidays booking. Contact our team with your booking reference for payment instructions.",
     keywords: "online payment, secure payment, travel payment, payment gateway, credit card payment, debit card payment, UPI payment, net banking, secure booking payment",
     url: "/pay-online",
     type: "website"
@@ -23,9 +23,9 @@ export default function PayOnline() {
       
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-4xl font-bold text-center mb-4 text-gray-800">Pay Online</h1>
+          <h1 className="text-4xl font-bold text-center mb-4 text-gray-800">Booking payment options</h1>
           <p className="text-center text-gray-600 mb-12">
-            Secure and convenient online payment for your bookings
+            Have your booking reference ready when you contact our team.
           </p>
           
           <div className="bg-white rounded-lg shadow-lg p-8 mb-8">

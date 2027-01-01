@@ -178,7 +178,7 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
                 {
                   title: "Exhibition Specialist",
                   desc: "Complete support for exhibitors including booth setup days, baggage planning, and prime venue access.",
-                  link: "/cphi-milan-tour-packages",
+                  link: "/cphi-frankfurt-tour-packages",
                   image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
                   tag: "Most Popular"
                 },
@@ -548,6 +548,9 @@ export default function CphiLandingPage({ page }: { page: MainSeoPage }) {
             <div className="rounded-[28px] bg-white p-6 shadow-sm ring-1 ring-black/5">
               <h2 className="text-2xl font-bold text-gray-900">Related CPHI pages</h2>
               <div className="mt-4 space-y-3">
+                <Link to="/cphi-package-tour-from-india" className="block rounded-2xl border border-gray-100 p-4 text-sm font-semibold text-[#1A2B4A] hover:border-[#D4AF37]">
+                  CPHI 2027 group tours from India
+                </Link>
                 {siblings.map((item) => (
                   <Link key={item.slug} to={item.slug} className="block rounded-2xl border border-gray-100 p-4 text-sm font-semibold text-[#1A2B4A] hover:border-[#D4AF37]">
                     {item.title}

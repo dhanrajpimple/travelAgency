@@ -4,7 +4,7 @@ import Footer from "~/components/Footer";
 import WhatsAppButton from "~/components/WhatsAppButton";
 import ImageLightbox from "~/components/ImageLightbox";
 import { redirect, useParams, Link } from "react-router";
-import { findPackage } from "~/data/packages";
+import { findPackage, getPackageBySlug } from "~/data/packages";
 import { useState } from "react";
 import { generateSEOTags } from "~/config/seo";
 import { departureCities, holidayGuides } from "~/data/holidayGuides";
@@ -38,8 +38,10 @@ export function meta({ params }: Route.MetaArgs) {
   if (pkg) {
     const category = pkg.category === 'international' ? 'International' : 'India';
     return generateSEOTags({
-      title: `${pkg.name} - ${category} Tour Package | Flexi Global Holidays`,
-      description: `${pkg.shortDescription} Book ${pkg.name} with Flexi Global Holidays. ${pkg.duration} package including ${pkg.includes.slice(0, 3).join(', ')}. Best deals and expert travel planning.`,
+      // Menu-only destinations share a sample itinerary until a dedicated package is added.
+      noindex: !getPackageBySlug(slug),
+      title: `${pkg.name} | ${pkg.duration} Itinerary & Inclusions`,
+      description: `Plan your ${pkg.duration} trip to ${pkg.location}. See the daily itinerary, ${pkg.includes.slice(0, 3).join(", ").toLowerCase()} and exclusions. Request a custom quote.`,
       keywords: `${pkg.name.toLowerCase()}, ${category.toLowerCase()} tour packages, ${pkg.location.toLowerCase()} tour, ${pkg.duration} tour package, travel package, holiday package, ${pkg.category === 'international' ? 'international travel' : 'domestic travel'}`,
       url: `/packages/${slug}`,
       type: "website",
@@ -80,6 +82,7 @@ export default function PackageDetail() {
     <div className="min-h-screen bg-white">
       <Navigation />
       
+      <main>
       <section className="pt-24 lg:pt-28 pb-8">
         <div className="max-w-7xl mx-auto px-4">
           {/* Breadcrumb */}
@@ -170,11 +173,12 @@ export default function PackageDetail() {
                 </div>
                 
                 {guide && <nav aria-label="Trip planning" className="mb-6 flex flex-wrap gap-2 text-sm font-semibold text-blue-800">
-                  {guide.quote && <a href="#package-cost" className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Cost and flights</a>}
+                  <a href="#package-cost" className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Travel costs</a>
                   <a href="#trip-types" className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">Compare packages</a>
+                  <a href="#mp-departures" className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">From Madhya Pradesh</a>
                   {departureCities.map(([id, city]) => <a key={id} href={`#from-${id}`} className="rounded-full bg-blue-50 px-4 py-2 hover:bg-blue-100">From {city}</a>)}
                 </nav>}
-                <p className="text-gray-700 mb-6 leading-relaxed">{pkg.shortDescription}</p>
+                <p className="text-gray-700 mb-6 leading-relaxed">{guide ? pkg.shortDescription : pkg.fullDescription}</p>
                 {guide && <p className="text-gray-700 mb-6 leading-relaxed">{guide.intro}</p>}
                 
                 <div className="mb-6">
@@ -213,31 +217,25 @@ export default function PackageDetail() {
                   </div>
                 </div>
 
-                {/* Read More Button */}
+                {/* Quote request */}
                 <Link
-                  to={guide ? "#enquiry" : `/packages/${pkg.slug}/details`}
+                  to={bookingLink}
                   className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
                 >
-                  {guide ? "Request a custom quote →" : "Read More Details →"}
+                  Request a custom quote →
                 </Link>
               </div>
 
-              {/* Quick Itinerary Preview */}
-              <div className="bg-white rounded-lg shadow-lg p-8">
-                <h2 className="text-2xl font-bold mb-4 text-gray-800">{guide ? `Sample ${guide.place} itinerary (${pkg.duration})` : "Quick Itinerary Preview"}</h2>
+              {/* Full itinerary */}
+              <div id="itinerary" className="scroll-mt-28 bg-white rounded-lg shadow-lg p-8">
+                <h2 className="text-2xl font-bold mb-4 text-gray-800">{guide ? `Sample ${guide.place} itinerary (${pkg.duration})` : `${pkg.duration} itinerary`}</h2>
                 <div className="space-y-4">
-                  {(guide ? pkg.itinerary : pkg.itinerary.slice(0, 3)).map((day, idx) => (
+                  {pkg.itinerary.map((day, idx) => (
                     <div key={idx} className="border-l-4 border-blue-600 pl-4">
                       <h3 className="font-semibold text-gray-800">Day {day.day}: {day.title}</h3>
                       <p className="text-gray-600 text-sm mt-1">{day.description}</p>
                     </div>
                   ))}
-                  {!guide && <Link
-                    to={`/packages/${pkg.slug}/details`}
-                    className="text-blue-600 hover:text-blue-700 font-semibold"
-                  >
-                    View Full Itinerary →
-                  </Link>}
                 </div>
               </div>
             </div>
@@ -269,22 +267,16 @@ export default function PackageDetail() {
                     to={bookingLink}
                     className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
                   >
-                    {guide?.quote ? "Request a custom quote" : "Book Now"}
+                    {guide ? "Request a custom quote" : "Book Now"}
                   </Link>
                   
                   <Link
-                    to={guide?.quote ? "#package-cost" : bookingLink}
+                    to={guide ? "#package-cost" : "#itinerary"}
                     className="block w-full bg-gray-200 text-gray-800 text-center py-3 rounded-lg hover:bg-gray-300 transition-colors font-semibold"
                   >
-                    {guide?.quote ? "Flight and cost guide" : "Get Quote"}
+                    {guide ? "Travel cost guide" : "View full itinerary"}
                   </Link>
 
-                  {!guide && <Link
-                    to={`/packages/${pkg.slug}/details`}
-                    className="block w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white text-center py-3 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-colors font-semibold"
-                  >
-                    View Full Details
-                  </Link>}
                 </div>
               </div>
             </div>
@@ -293,6 +285,8 @@ export default function PackageDetail() {
       </section>
 
       {guide && <HolidayGuideSections key={pkg.slug} pkg={pkg} guide={guide} />}
+
+      </main>
 
       <ImageLightbox
         images={pkg.images}

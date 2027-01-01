@@ -162,7 +162,7 @@ export default function BlogPost() {
                   <h2 className="text-xl font-bold text-gray-900">International holidays from Madhya Pradesh</h2>
                   <p className="my-3 text-gray-700">Compare flight connections from <Link className="text-blue-700 underline" to="/international-tour-packages-from-indore">Indore</Link> or <Link className="text-blue-700 underline" to="/international-tour-packages-from-bhopal">Bhopal</Link>, then check what each itinerary includes.</p>
                   <ul className="grid gap-3 sm:grid-cols-2">
-                    {Object.entries(holidayGuides).filter(([, guide]) => guide.quote).map(([slug, guide]) =>
+                    {Object.entries(holidayGuides).filter(([, guide]) => guide.place !== "Goa").map(([slug, guide]) =>
                       <li key={slug}><Link className="font-semibold text-blue-700 hover:underline" to={`/packages/${slug}#package-cost`}>{guide.place} package costs and flights</Link></li>
                     )}
                   </ul>

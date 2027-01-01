@@ -12,11 +12,13 @@ export interface SEOData {
   author?: string;
   publishedTime?: string;
   modifiedTime?: string;
+  noindex?: boolean;
 }
 
 export function generateSEOTags(data: SEOData) {
   const siteUrl = CONFIG.SITE_URL.replace(/\/+$/, "");
   const businessName = CONFIG.BUSINESS_NAME;
+  const robots = data.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   const defaultImage = `${siteUrl}/logo.png`;
   const path = data.url ? (data.url.startsWith("/") ? data.url : `/${data.url}`) : "/";
   const fullUrl = path === "/" ? `${siteUrl}/` : `${siteUrl}${path.replace(/\/+$/, "")}`;
@@ -30,8 +32,8 @@ export function generateSEOTags(data: SEOData) {
     { name: "author", content: data.author || businessName },
     { name: "application-name", content: businessName },
     { name: "apple-mobile-web-app-title", content: businessName },
-    { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-    { name: "googlebot", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+    { name: "robots", content: robots },
+    { name: "googlebot", content: robots },
     { name: "language", content: "English" },
     { name: "revisit-after", content: "7 days" },
     

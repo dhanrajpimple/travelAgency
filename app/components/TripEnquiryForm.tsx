@@ -5,6 +5,7 @@ import Button from "~/components/ui/Button";
 import type { ContactActionData } from "~/routes/contact";
 
 type TripEnquiryFormProps = {
+  children?: React.ReactNode;
   compact?: boolean;
   action?: string;
   tripName?: string;
@@ -12,7 +13,7 @@ type TripEnquiryFormProps = {
   onSuccess?: () => void;
 };
 
-export default function TripEnquiryForm({ compact = false, action = "/contact", tripName = "CPHI", initialMessage, onSuccess }: TripEnquiryFormProps) {
+export default function TripEnquiryForm({ children, compact = false, action = "/contact", tripName = "CPHI", initialMessage, onSuccess }: TripEnquiryFormProps) {
   const id = useId();
   const fetcher = useFetcher<ContactActionData>();
   const formRef = useRef<HTMLFormElement>(null);
@@ -139,6 +140,7 @@ export default function TripEnquiryForm({ compact = false, action = "/contact", 
         </div>
       </div>
 
+      {children}
       {/* Message Field */}
       <div>
         <label htmlFor={id+"-message"} className="block text-[11px] font-bold text-[#1A2B4A]/70 uppercase tracking-wider mb-1">

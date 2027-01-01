@@ -17,6 +17,7 @@ export default [
   route("cphi-2026", "routes/cphi-2026.tsx"),
   route("cphi-2027", "routes/cphi-2027.tsx"),
   route("cphi-milan-tour-packages", "routes/cphi-milan-tour-packages.tsx"),
+  route("cphi-frankfurt-tour-packages", "routes/cphi-frankfurt-tour-packages.tsx"),
   route("cphi-package-tour-from-india", "routes/cphi-package-tour-from-india.tsx"),
   route("chinaplas-tour-packages", "routes/chinaplas-tour-packages.tsx"),
   route("chinaplas-2027", "routes/chinaplas-2027.tsx"),

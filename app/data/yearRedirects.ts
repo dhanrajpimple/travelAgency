@@ -33,4 +33,18 @@ export const guideRedirects: Record<string, string> = {
   "milan-business-hotel-checklist-for-cphi-visitors": "cphi-2027-hotel-booking-guide",
   "business-visa-for-italy-from-india": "cphi-2027-visa-documents-for-indian-delegates",
   "cphi-milan-visa-appointment-tips": "cphi-2027-visa-documents-for-indian-delegates",
+  // Legacy Italy URLs now covered by Frankfurt guides.
+  "cphi-milan-travel-cost-from-india": "what-to-budget-for-cphi-2027",
+  "pharma-expo-milan-hotels": "cphi-2027-hotel-booking-guide",
+  "best-hotels-near-fiera-milano-for-cphi": "cphi-2027-hotel-booking-guide",
+  "italy-visa-processing-time-for-cphi-milan": "cphi-2027-visa-documents-for-indian-delegates",
+  "best-time-to-book-cphi-milan-flights": "cphi-frankfurt-flight-routes-from-india",
+  "cphi-exhibition-italy-packages": "cphi-2027-travel-package-from-india",
+  "cphi-milan-airport-transfer-guide": "cphi-frankfurt-airport-transfer-guide",
+  "milan-business-travel-checklist-for-pharma-teams": "frankfurt-business-travel-checklist-for-pharma-teams",
+  "milan-travel-packages-for-pharma-exhibitors": "frankfurt-travel-packages-for-pharma-exhibitors",
+  "cphi-milan-package-for-small-pharma-team": "cphi-frankfurt-package-for-small-pharma-team",
+  "cphi-milan-visitor-vs-exhibitor-travel-plan": "cphi-frankfurt-visitor-vs-exhibitor-travel-plan",
+  "cphi-milan-travel-agency-india": "cphi-frankfurt-travel-agency-india",
+  "italy-business-travel-mistakes-cphi-delegates-should-avoid": "germany-business-travel-mistakes-cphi-delegates-should-avoid",
 };

@@ -11,8 +11,8 @@ import { chinaplasSupportSeoPages } from "~/data/chinaplasSeo";
 
 export function meta({ }: Route.MetaArgs) {
   return generateSEOTags({
-    title: "Travel Blog - Expert Travel Tips & Guides | Flexi Global Holidays",
-    description: "Explore the Flexi Global Holidays travel blog for expert advice on international tours, domestic packages, and travel hacks. Get AI-powered travel insights and plan your perfect trip.",
+    title: "Holiday & Trade Fair Travel Guides | Flexi Global Holidays",
+    description: "Compare holiday destinations and plan trade fair visits from India with guides to CPHI Frankfurt, CHINAPLAS Shenzhen, hotels, transfers and group itineraries.",
     keywords: "travel blog, travel tips, international tours blog, domestic travel guide, AI travel suggestions, Flexi Global Holidays blog, holiday planning tips, Indian travel agency blog, best travel agency in India tips, travel hacks India, Hindi travel blog, international travel guide for Indians, budget travel tips, luxury travel guide",
     url: "/blog",
     type: "website"
@@ -29,7 +29,7 @@ export default function Blog() {
           <div className="text-center mb-16">
             <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Our Travel Blog</h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Expert insights, travel guides, and AI-powered recommendations to help you explore the world.
+              Plan a family holiday or prepare for a trade fair with our destination guides and travel checklists.
             </p>
           </div>
 
@@ -82,7 +82,7 @@ export default function Blog() {
               </div>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {supportSeoPages.slice(0, 6).map((post) => (
+              {supportSeoPages.map((post) => (
                 <Link key={post.slug} to={`/guides/${post.slug}`} className="rounded-2xl bg-white/8 p-4 text-sm font-semibold text-white hover:bg-white/12">
                   {post.title}
                 </Link>
@@ -107,7 +107,7 @@ export default function Blog() {
               </div>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {chinaplasSupportSeoPages.slice(0, 6).map((post) => (
+              {chinaplasSupportSeoPages.map((post) => (
                 <Link key={post.slug} to={`/guides/${post.slug}`} className="rounded-2xl bg-white/8 p-4 text-sm font-semibold text-white hover:bg-white/12">
                   {post.title}
                 </Link>

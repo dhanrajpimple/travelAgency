@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { CONFIG } from "~/config/constants";
-import { cityPages, departureCities, guidesReviewed, holidayGuides, type HolidayGuide } from "~/data/holidayGuides";
+import { cityPages, departureCities, guidesReviewed, holidayGuides, mpDepartures, type HolidayGuide } from "~/data/holidayGuides";
 import { tripPages } from "~/data/tripPages";
 import type { Package } from "~/data/packages";
 import FaqList, { breadcrumbSchema, faqSchema, PageGraph } from "./FaqList";
@@ -24,18 +24,18 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
       faqSchema(guide.faqs)
     ]} />
 
-    {guide.quote && <section id="package-cost" className={`${card} scroll-mt-28`}>
+    <section id="package-cost" className={`${card} scroll-mt-28`}>
       <h2 className={heading}>{place} tour package cost from Indore or Bhopal</h2>
       <p className="font-semibold text-blue-800">{guide.quote.route}</p>
-      <p className="mt-3 text-gray-700">The sample package excludes airfare. For a total price per person, send your departure city, dates, room sharing preference and children’s ages. Ask for flights and checked baggage to be shown separately.</p>
+      <p className="mt-3 text-gray-700">The sample package excludes {place === "Goa" ? "train and flight fares" : "airfare"}. For a total price per person, send your departure city, dates, room sharing preference and children’s ages. Ask for flights and checked baggage to be shown separately.</p>
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <div><h3 className="font-bold text-gray-800">What changes the price?</h3><p className="mt-2 leading-relaxed text-gray-700">{guide.quote.costs}</p></div>
-        <div><h3 className="font-bold text-gray-800">How flight times affect your itinerary</h3><p className="mt-2 leading-relaxed text-gray-700">{guide.quote.timing}</p></div>
+        <div><h3 className="font-bold text-gray-800">How arrival times affect your itinerary</h3><p className="mt-2 leading-relaxed text-gray-700">{guide.quote.timing}</p></div>
       </div>
       <div className="mt-5 flex flex-wrap gap-3">
         {["Indore", "Bhopal"].map(city => <a key={city} href="#enquiry" onClick={() => setDeparture(city)} className="rounded-full bg-blue-700 px-5 py-3 font-semibold text-white">Get a quote from {city}</a>)}
       </div>
-    </section>}
+    </section>
 
     <section id="trip-types" className={`${card} scroll-mt-28`}>
       <h2 className={heading}>Which {place} tour package is best for you?</h2>
@@ -49,9 +49,10 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
       </div>
     </section>
 
-    <section className={card}>
+    <section id="mp-departures" className={`${card} scroll-mt-28`}>
       <h2 className={heading}>{place} tour packages from Madhya Pradesh</h2>
-      <p className="mb-5 text-gray-700">Leaving from Ujjain, Jabalpur, Gwalior or another MP city? <Link to="/tour-packages-from-madhya-pradesh#departures" className="font-semibold text-blue-700 hover:underline">Compare starting points in Madhya Pradesh →</Link></p>
+      <p className="mb-4 leading-relaxed text-gray-700">{guide.quote.mp}</p>
+      <p className="mb-5 text-gray-700"><Link to="/tour-packages-from-madhya-pradesh#departures" className="font-semibold text-blue-700 hover:underline">Compare starting points in Madhya Pradesh →</Link></p>
       <p className="mb-5 flex flex-wrap gap-x-6 gap-y-2">{tripPages.filter(page => page.rows.some(([slug]) => slug === pkg.slug)).map(page => <Link key={page.path} to={page.path} className="font-semibold text-blue-600 hover:text-blue-700">{page.label} →</Link>)}</p>
       {[true, false].map(regional => <div key={String(regional)}>
         {!regional && <h2 className="my-5 text-xl font-bold text-gray-800">Other departure cities</h2>}
@@ -83,8 +84,20 @@ export default function HolidayGuideSections({ pkg, guide }: { pkg: Package; gui
 
     <section id="enquiry" className={`${card} mx-auto max-w-3xl scroll-mt-28`}>
       <h2 className={heading}>Get a {place} quote</h2>
-      {guide.quote && <p className="mb-4 text-gray-700" aria-live="polite">{departure || "Indore or Bhopal"} to {place} · {trip || guide.quote.route}</p>}
-      <TripEnquiryForm tripName={place} initialMessage={`I'm interested in a ${place} tour package.\nTrip type: ${trip}\nDeparture city: ${departure}\nTravel dates:\nNumber of travellers:`} />
+      <p className="mb-4 text-gray-700" aria-live="polite">{trip || guide.quote.route}</p>
+      <TripEnquiryForm tripName={place} initialMessage={`I'm interested in a ${place} tour package.\nTravel dates:\nNumber of travellers:`}>
+        <label className="block text-sm font-semibold text-gray-800">
+          Departure city
+          <input name="departureCity" list="departure-options" value={departure} onChange={event => setDeparture(event.target.value)}
+            placeholder="Choose or type your city" maxLength={80}
+            className="mt-2 block w-full rounded-xl border border-gray-200 px-3 py-2 text-sm font-normal" />
+        </label>
+        <datalist id="departure-options">
+          {mpDepartures.map(({ city }) => <option key={city} value={city} />)}
+          <option value="Delhi" /><option value="Mumbai" />
+        </datalist>
+        <input type="hidden" name="holidayPlan" value={trip || guide.quote.route} />
+      </TripEnquiryForm>
     </section>
 
     <nav aria-label="Other tour packages" className="flex flex-wrap gap-x-6 gap-y-3">

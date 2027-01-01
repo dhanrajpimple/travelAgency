@@ -13,7 +13,7 @@ export type HolidayGuide = {
   intro: string;
   trips: [name: string, length: string, plan: string][];
   stay: [area: string, why: string][];
-  quote?: { route: string; costs: string; timing: string };
+  quote: { mp: string; route: string; costs: string; timing: string };
   visa: string;
   entrySource?: string;
   reviewed?: string;
@@ -35,6 +35,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "bali-tour-packages": {
     place: "Bali",
     quote: {
+      mp: "For a honeymoon starting in Ujjain or Dewas, compare a same-day drive to Indore with staying near the airport. Check the local arrival date in Bali before reserving a private villa for the first night.",
       route: "Ubud and South Bali • 5 nights",
       costs: "Compare a standard room with a private pool villa for just the two Ubud nights. For a Nusa Penida day trip, check whether the boat fare includes hotel pickup, island transport and lunch.",
       timing: "If you land late in Denpasar, start at the beach and move to Ubud after breakfast. Keep the last night close enough to the airport for your return flight."
@@ -67,6 +68,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "sri-lanka-tour-packages": {
     place: "Sri Lanka",
     quote: {
+      mp: "If family members leave from Jabalpur and Indore, compare meeting at a connecting airport with meeting in Colombo. Ask whether a single car can collect both groups before the drive to Kandy.",
       route: "Kandy, Ella and Unawatuna • 6 nights",
       costs: "Compare the driver and vehicle charges for the whole route, including the final airport drop. List temple and garden admission separately, especially for a family travelling with children.",
       timing: "For a late Colombo arrival, price a separate night in Negombo against shortening the coast stay. A late return flight can preserve the second beach night."
@@ -97,6 +99,12 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   },
   "singapore-tour-packages": {
     place: "Singapore",
+    quote: {
+      mp: "For a family travelling from Gwalior via Delhi, include the station-to-airport transfer when comparing routes. If you reach Singapore in the evening, book your first park visit for the next full day.",
+      route: "Marina Bay, Universal Studios and Sentosa • 3 nights",
+      costs: "The sample includes Universal Studios and selected Sentosa attractions. Ask which admissions and transfers are covered. For a family, compare the total for each child’s age and check whether the room needs an extra bed.",
+      timing: "If a connection from Indore or Bhopal brings you in late, move Gardens by the Bay to another evening. Keep the two full days for the parks and check the airport pickup time before adding a city tour on day four."
+    },
     summary: "Plan around Sentosa and the Night Safari, or extend your stay with a cruise.",
     description: "Singapore tour packages from Indore and Bhopal with Universal Studios, Sentosa, Gardens by the Bay, hotels and visa support. Get a quote.",
     keywords: keywordsFor("Singapore", "Singapore Malaysia tour package, Universal Studios Singapore package, Sentosa tour, Singapore cruise package, Singapore visa for Indians"),
@@ -124,6 +132,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "vietnam-tour-packages": {
     place: "Vietnam",
     quote: {
+      mp: "If you start in Rewa or Satna, plan both ends of the journey. Compare a return ticket to Hanoi with flying home from Ho Chi Minh City, including the onward train or flight back to MP.",
       route: "Hanoi, Ha Long Bay, Da Nang and Ho Chi Minh City • 6 nights",
       costs: "Ask for the Hanoi to Da Nang and Da Nang to Ho Chi Minh City fares with luggage. Compare the overnight cruise cabin with a day cruise plus a second Hanoi hotel night.",
       timing: "Allow time for the road journey from Ha Long Bay before the Da Nang flight. If the last suitable flight leaves too early, move the cruise or add a night in Hanoi."
@@ -155,6 +164,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "malaysia-tour-packages": {
     place: "Malaysia",
     quote: {
+      mp: "For a group from Sagar, compare the full journey via Bhopal and Jabalpur. If you arrive in Kuala Lumpur on different flights, ask for separate pickup costs before choosing one shared transfer.",
       route: "Kuala Lumpur and Genting Highlands • 4 nights",
       costs: "A day trip to Genting keeps all four nights in Kuala Lumpur. Ask whether the cable car and theme park tickets are separate. For Langkawi, add island flights and checked bags to both sides of the comparison.",
       timing: "If you fly back from Langkawi via Kuala Lumpur, check terminal changes and baggage collection before choosing the connection to India."
@@ -187,6 +197,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "dubai-tour-packages": {
     place: "Dubai",
     quote: {
+      mp: "Travelling from Ratlam or Ujjain via Indore? Include your drive home in the return plan. Compare the cost of a late pickup with a daytime arrival before choosing the last flight from Dubai.",
       route: "Dubai and Abu Dhabi • 4 nights",
       costs: "Compare a shared desert safari with a private vehicle for your group. Check the Burj Khalifa floor and time slot on each quote and price Ferrari World separately from the Abu Dhabi transfer.",
       timing: "If the flight reaches Dubai after the dhow cruise pickup, move the cruise to the second evening and choose a daytime tower ticket."
@@ -218,6 +229,7 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   "thailand-tour-packages": {
     place: "Thailand",
     quote: {
+      mp: "If friends from Bhopal and Indore meet in Bangkok, check the arrival airport and time on both tickets. For a shared transfer to Pattaya, compare the wait for the second group with the cost of two cars.",
       route: "Bangkok and Pattaya • 4 nights",
       costs: "Check whether your quote covers both Bangkok airport transfers and the Pattaya drive. Separate the Coral Island boat trip from optional water sports. For Phuket and Krabi, request a separate beach itinerary.",
       timing: "Check which Bangkok airport appears on each ticket. With an early return flight, stay in Pattaya first and finish in Bangkok to avoid a long drive on departure day."
@@ -249,6 +261,12 @@ export const featuredGuides: Record<string, HolidayGuide> = {
   },
   "goa-tour-packages": {
     place: "Goa",
+    quote: {
+      mp: "For a group from Ratlam, compare train fares and a station pickup with the drive to Indore, flights and airport transfers. For a three-night stay, count the beach time left after the outward and return journeys.",
+      route: "North Goa beaches, Old Goa and Panjim • 3 nights",
+      costs: "Compare the train or flight fare plus the transfer to your hotel. Ask for pickup from your actual station or airport and check whether the quote covers the river cruise. Budget separately for water sports.",
+      timing: "With a morning train arrival, ask the hotel about bag storage or early check-in. For a late flight from Indore or Bhopal, keep the first evening near your hotel and start the North Goa tour the next morning."
+    },
     summary: "Stay near Anjuna for evenings out or choose a quieter beach resort around Benaulim.",
     description: "Goa tour packages from Indore and Bhopal for couples, families and groups. Compare North and South Goa stays and request a custom quote.",
     keywords: keywordsFor("Goa", "North Goa package, South Goa resort package, Goa beach resort booking, Goa bachelor trip, Goa flight package from Indore"),
@@ -280,6 +298,7 @@ export const holidayGuides: Record<string, HolidayGuide> = {
   "europe-tour-packages": {
     place: "Europe",
     quote: {
+      mp: "For travellers from Gwalior meeting an Indore group in Delhi, check the train arrival and terminal transfer before choosing the flight to Paris. Include any overnight stay when comparing the two routes.",
       route: "Paris and Lucerne • 6 nights",
       costs: "Compare the cost of returning to Paris by rail with flying home from Zurich. Ask for reserved train seats, mountain excursions and local taxes as separate items so you can compare a group tour with a private itinerary.",
       timing: "Check your Paris arrival date after the overnight flight. On the way back, compare the first train from Lucerne with your Zurich check-in time before paying for an airport hotel."
@@ -428,13 +447,13 @@ export const cityPages: CityPage[] = [
     id: "madhya-pradesh", city: "Madhya Pradesh", path: "/tour-packages-from-madhya-pradesh",
     title: "Tour Packages from Madhya Pradesh | Indore & Bhopal",
     heading: "International and Goa tour packages from Madhya Pradesh",
-    description: "Compare tour packages from Madhya Pradesh to Bali, Malaysia, Vietnam, Sri Lanka, Dubai, Europe and Thailand. Plan flights from Indore or Bhopal.",
+    description: "Compare Goa, Vietnam, Bali, Singapore, Sri Lanka, Dubai, Thailand and Malaysia tour packages from Madhya Pradesh. Plan departures from Indore, Bhopal and other MP cities.",
     keywords: cityKeywords("Madhya Pradesh") + ", MP travel agency, best travel agency in MP, tour packages from Ujjain, tour packages from Gwalior, tour packages from Jabalpur",
     intro: "Our Indore team compares the journey from your home to the airport, flight connections and hotel check-in times. Family members leaving from different MP cities can join the same holiday.",
     service: "Meet us in Indore, or plan online from Bhopal, Ujjain, Gwalior, Jabalpur, Sagar, Rewa, Ratlam or any other city in the state.",
     planning: [
-      ["Three or four nights", "For Goa, match your train station or arrival airport to the beach you want. For Dubai, check how much of the first and last day you can spend in the city."],
-      ["Five or six nights", "Choose Bali for a villa and beach stay or Thailand for Bangkok and Pattaya. Allow for a connection from MP before booking a boat trip or an early morning tour."],
+      ["Three or four nights", "For Goa, match your train station or arrival airport to the beach you want. For Dubai or Singapore, count the full days available for attractions after flight connections."],
+      ["Five or six nights", "Compare a Bali villa and beach stay with Bangkok and Pattaya in Thailand or Kuala Lumpur and Genting Highlands in Malaysia. Allow for a connection from MP before booking a boat trip or an early morning tour."],
       ["A week or longer", "In Vietnam, fly into Hanoi and return from Ho Chi Minh City to avoid backtracking. In Sri Lanka, allow two nights each for Kandy, Ella and the south coast."]
     ],
     faqs: [

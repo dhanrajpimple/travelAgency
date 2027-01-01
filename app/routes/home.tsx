@@ -43,8 +43,8 @@ import corporateTravelImg from "~/assets/corporate-travel.webp";
 
 export function meta({ }: Route.MetaArgs) {
   return generateSEOTags({
-    title: `${CONFIG.BUSINESS_NAME} - Best Travel Agency in Indore | Tour Packages India & International`,
-    description: `${CONFIG.BUSINESS_NAME}: Your top travel agency in Indore for domestic & international tour packages. Plan Bali, Singapore, Vietnam, Malaysia, Dubai, Thailand & Goa trips from Indore, Bhopal, Delhi & Mumbai.`,
+    title: `${CONFIG.BUSINESS_NAME} | Holiday & Trade Fair Packages`,
+    description: "Plan a holiday or trade fair trip with Flexi Global Holidays, a travel agency in Indore. Compare itineraries and request help with flights, hotels and visas.",
     keywords: "best travel agency in Indore, tour packages from India, international holiday packages, domestic tours India, Dubai tour packages, Thailand holiday packages, Europe tour agent, Bali vacation packages, Singapore tour packages, Vietnam tour packages, Malaysia tour packages, Goa tour packages, best travel agency in MP, travel agency in Bhopal, tour packages from Delhi, tour packages from Mumbai, travel agency near me, hotel booking services, visa assistance, MICE travel solutions, Flexi Global Holidays",
     url: "/",
     type: "website"
@@ -115,6 +115,10 @@ export default function Home() {
     {
       name: "Kerala Tour Packages",
       image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+    },
+    {
+      name: "Andaman Tour Packages",
+      image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80"
     },
     {
       name: "Kashmir Tour Packages",
@@ -236,21 +240,24 @@ export default function Home() {
 
       {/* Hero Section */}
       <section id="home" className="relative h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] lg:min-h-screen flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80)`,
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A2B4A]/85 via-[#1A2B4A]/70 to-[#1A2B4A]/50" />
-        </div>
+        <img
+          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80"
+          srcSet={[640, 960, 1280, 1920].map(width =>
+            `https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=${width}&q=80&auto=format ${width}w`
+          ).join(", ")}
+          sizes="100vw"
+          fetchPriority="high"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A2B4A]/85 via-[#1A2B4A]/70 to-[#1A2B4A]/50" />
 
         <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
           <h1 className="font-display text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-3 sm:mb-5 leading-tight animate-hero-fadeInScale">
             {CONFIG.BUSINESS_NAME}
           </h1>
           <p className="text-base sm:text-2xl md:text-3xl text-white/90 font-semibold mb-3 sm:mb-5 animate-hero-fadeIn">
-            Your Journey Begins Here
+            Holidays and trade fair travel from Indore and across India
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-5 sm:mb-8 text-[#D4AF37] animate-hero-fadeIn">
@@ -375,7 +382,7 @@ export default function Home() {
           <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-4 sm:mb-6 md:mb-8 lg:mb-12 text-gray-800 px-2">
             Domestic Destinations
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {domesticPackages.map((pkg) => (
               <div
                 key={pkg.name}
@@ -383,6 +390,7 @@ export default function Home() {
               >
                 <div className="h-48 sm:h-56 md:h-64 overflow-hidden">
                   <img
+                    loading="lazy"
                     src={pkg.image}
                     alt={pkg.name}
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
@@ -398,10 +406,10 @@ export default function Home() {
                   </div>
 
                   <Link
-                    to={`/packages/${pkg.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    to={`/packages/${nameToSlug(pkg.name)}`}
                     className="block w-full bg-blue-600 text-white text-center py-2.5 sm:py-3 md:py-2.5 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors text-xs sm:text-sm md:text-base font-semibold touch-manipulation"
                   >
-                    Book Now
+                    View {pkg.name}
                   </Link>
                 </div>
               </div>
@@ -485,6 +493,7 @@ export default function Home() {
               >
                 <div className="h-44 sm:h-48 md:h-52 overflow-hidden">
                   <img
+                    loading="lazy"
                     src={pkg.image}
                     alt={pkg.name}
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
@@ -521,6 +530,7 @@ export default function Home() {
               >
                 <div className="h-48 sm:h-56 md:h-64 overflow-hidden">
                   <img
+                    loading="lazy"
                     src={pkg.image}
                     alt={pkg.title}
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"

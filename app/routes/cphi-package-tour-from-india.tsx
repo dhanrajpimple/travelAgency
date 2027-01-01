@@ -511,11 +511,11 @@ export default function CphiPackageTourFromIndia() {
               </h2>
               <div className="space-y-3">
                 {[
-                  { title: "CPHI Frankfurt Travel Cost Guide", slug: "/guides/cphi-milan-travel-cost-from-india" },
-                  { title: "CPHI Germany Packages Info", slug: "/guides/cphi-exhibition-italy-packages" },
-                  { title: "Best Hotels Near Messe Frankfurt", slug: "/guides/pharma-expo-milan-hotels" },
+                  { title: "CPHI Frankfurt Travel Cost Guide", slug: "/guides/what-to-budget-for-cphi-2027" },
+                  { title: "CPHI Germany Packages Info", slug: "/guides/cphi-2027-travel-package-from-india" },
+                  { title: "Best Hotels Near Messe Frankfurt", slug: "/guides/cphi-2027-hotel-booking-guide" },
                   { title: "Business Visa for Germany Guide", slug: "/guides/cphi-2027-visa-documents-for-indian-delegates" },
-                  { title: "CPHI Frankfurt Transfer Guide", slug: "/guides/cphi-milan-airport-transfer-guide" }
+                  { title: "CPHI Frankfurt Transfer Guide", slug: "/guides/cphi-frankfurt-airport-transfer-guide" }
                 ].map((item) => (
                   <Link 
                     key={item.slug} 

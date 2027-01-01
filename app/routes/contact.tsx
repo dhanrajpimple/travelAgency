@@ -15,7 +15,12 @@ export type ContactActionData = {
 };
 
 export async function action({ request }: Route.ActionArgs): Promise<ContactActionData> {
-  return submitContact(await request.formData());
+  const form = await request.formData();
+  const field = (name: string) => String(form.get(name) || "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
+  const plan = field("holidayPlan");
+  const city = field("departureCity");
+  const context = [plan && `Holiday plan: ${plan}`, city && `Departure city: ${city}`].filter(Boolean).join("\n");
+  return submitContact(form, context);
 }
 
 export function meta({}: Route.MetaArgs) {

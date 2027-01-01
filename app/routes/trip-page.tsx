@@ -59,7 +59,7 @@ export default function TripPage() {
               <thead><tr className="border-b-2 border-gray-200 text-gray-800">{["Destination", ...page.columns].map(column => <th key={column} scope="col" className="py-3 pr-4 font-bold">{column}</th>)}</tr></thead>
               <tbody>{page.rows.map(([slug, ...cells]) => <tr key={slug} className="border-b border-gray-200 align-top">
                 <th scope="row" className="py-4 pr-4 font-semibold"><Link to={`/packages/${slug}`} className="text-blue-700 hover:underline">{holidayGuides[slug].place} tour packages</Link>
-                  {holidayGuides[slug].quote && (page.from === "Indore" || page.from === "Bhopal") && (
+                  {(page.from === "Indore" || page.from === "Bhopal") && (
                     <Link className="mt-2 block text-sm font-normal text-blue-700 underline" to={`/packages/${slug}#from-${page.from.toLowerCase()}`}>{page.from} to {holidayGuides[slug].place}</Link>
                   )}
                 </th>

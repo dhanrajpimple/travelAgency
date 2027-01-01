@@ -62,7 +62,7 @@ export const blogPosts: BlogPost[] = [
         author: "Flexi Trade Fair Desk",
         category: "Trade Fair Travel",
         aiInsight: "AI suggests: For CPHI 2027, Indian pharma teams should request a customized quote early because venue-area hotels and Schengen visa timelines can shape the full travel plan.",
-        relatedRoute: "/cphi-milan-tour-packages",
+        relatedRoute: "/cphi-frankfurt-tour-packages",
         relatedLabel: "View CPHI Frankfurt Tour Packages"
     },
     {
@@ -75,7 +75,7 @@ export const blogPosts: BlogPost[] = [
         author: "Flexi Trade Fair Desk",
         category: "Trade Fair Travel",
         aiInsight: "AI suggests: For CPHI 2027 hotels, compare total commute value before comparing room rate because event-week travel time can directly affect meeting productivity.",
-        relatedRoute: "/cphi-milan-tour-packages",
+        relatedRoute: "/cphi-frankfurt-tour-packages",
         relatedLabel: "View CPHI Frankfurt Hotel Packages",
         tags: ["CPHI 2027", "Frankfurt Hotels", "Messe Frankfurt", "Pharma Travel"],
         seoKeywords: "CPHI 2027 hotel booking from India, hotels near Messe Frankfurt for CPHI, CPHI Frankfurt hotel package, pharma expo Frankfurt hotels"
@@ -120,7 +120,7 @@ export const blogPosts: BlogPost[] = [
         author: "Flexi MICE Team",
         category: "Corporate Travel",
         aiInsight: "AI suggests: Group travel works best when rooming lists and passport details are collected early, even before every traveller is fully confirmed.",
-        relatedRoute: "/cphi-milan-tour-packages",
+        relatedRoute: "/cphi-frankfurt-tour-packages",
         relatedLabel: "Request Group CPHI Frankfurt Package",
         tags: ["CPHI Frankfurt Group Package", "Pharma Company Travel", "MICE Travel", "Corporate Travel"],
         seoKeywords: "CPHI 2027 group travel package, pharma company travel to CPHI Frankfurt, CPHI Frankfurt corporate package, CPHI Frankfurt MICE travel"
@@ -166,7 +166,7 @@ export const blogPosts: BlogPost[] = [
         author: "Flexi Trade Fair Desk",
         category: "Travel Budget",
         aiInsight: "AI suggests: Treat commute time, room location, and cancellation flexibility as budget items because they affect the real value of the CPHI Frankfurt trip.",
-        relatedRoute: "/cphi-milan-tour-packages",
+        relatedRoute: "/cphi-frankfurt-tour-packages",
         relatedLabel: "Get CPHI Frankfurt Cost Estimate",
         tags: ["CPHI Frankfurt Budget", "Travel Cost", "India to Frankfurt", "Pharma Delegates"],
         seoKeywords: "CPHI 2027 budget from India, CPHI Frankfurt travel cost, CPHI Frankfurt package cost, pharma delegate travel budget"
@@ -196,7 +196,7 @@ export const blogPosts: BlogPost[] = [
         author: "Flexi Europe Desk",
         category: "Europe Travel",
         aiInsight: "AI suggests: Add one post-event day if your team expects important follow-up meetings because the final exhibition afternoon often becomes rushed.",
-        relatedRoute: "/cphi-milan-tour-packages",
+        relatedRoute: "/cphi-frankfurt-tour-packages",
         relatedLabel: "Plan Frankfurt Extension",
         tags: ["CPHI Frankfurt Extension", "Frankfurt City Tour", "Germany Add-On", "Business Travel"],
         seoKeywords: "CPHI 2027 post event extension, Frankfurt city tour after CPHI, Germany extension after CPHI Frankfurt, CPHI Frankfurt travel add on"
